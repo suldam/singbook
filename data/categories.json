@@ -1,0 +1,54 @@
+{
+  "categories": [
+    {
+      "name": "랩/힙합",
+      "color": "#494d55",
+      "emoji": "🎤"
+    },
+    {
+      "name": "J-POP",
+      "color": "#d1a4fe",
+      "emoji": "🗾"
+    },
+    {
+      "name": "K-POP",
+      "color": "#ff85c2",
+      "emoji": "🌸"
+    },
+    {
+      "name": "발라드",
+      "color": "#a0dd46",
+      "emoji": "🌷"
+    },
+    {
+      "name": "인디",
+      "color": "#feb639",
+      "emoji": "🎸"
+    },
+    {
+      "name": "POP",
+      "color": "#2c6d45",
+      "emoji": "🌍"
+    },
+    {
+      "name": "애교곡",
+      "color": "#ffdd00",
+      "emoji": "🎀"
+    },
+    {
+      "name": "OST",
+      "color": "#653e3e",
+      "emoji": "🎬"
+    },
+    {
+      "name": "R&B",
+      "color": "#69d8d1",
+      "emoji": "🎷"
+    },
+    {
+      "name": "재즈",
+      "color": "#4a47ff",
+      "emoji": "🎺"
+    }
+  ]
+}
