@@ -3442,6 +3442,83 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/206680/20668034.jpg?version=20240903014246",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/6yLUVcmV8do?si=PXZMcszvAGGKCDP0"
+       },
+     {
+      "id": "연애의 조건-베스티",
+      "title": "연애의 조건",
+      "artist": "베스티",
+      "genre": "K-POP",
+      "difficulty": 4,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/3924/392458.jpg?version=20211216004711",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/Jg6YZYOJd2A?si=LN_JdrJyyMRqoDZG"
+       },
+     {
+      "id": "Zombie-MilliMax",
+      "title": "Zombie (미숙)",
+      "artist": "MilliMax",
+      "genre": "랩/힙합",
+      "difficulty": 3,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/207241/20724159.jpg?version=20260507022212",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/zkuNiBq9EsQ?si=WZBExy-bLbVAIOq5"
+       },
+     {
+      "id": "Skrr-김하온",
+      "title": "Skrr",
+      "artist": "김하온",
+      "genre": "랩/힙합",
+      "difficulty": 3,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/3924/392458.jpg?version=20211216004711",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/nzeRYxOApTI?si=id1R47klal2DufEZ"
+       },
+     {
+      "id": "KISS KISS KISS-나우아임영/Royal 44",
+      "title": "KISS KISS KISS (미숙)",
+      "artist": "나우아임영/Royal 44",
+      "genre": "랩/힙합",
+      "difficulty": 4,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/41435/4143579.jpg?version=20260805005002",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/JUGWfmF-sgQ?si=cJ1WkH6UZxM_GJZ0"
+        },
+     {
+      "id": "촌스럽게왜이래-케이윌",
+      "title": "촌스럽게왜이래",
+      "artist": "케이윌",
+      "genre": "발라드",
+      "difficulty": 3,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/3926/392698.jpg?version=20211216013754",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/3AU1t5KR8u0?si=6IeejUQTtOqa3sAv"
+        },
+     {
+      "id": "NOT SORRY-이영지",
+      "title": "NOT SORRY",
+      "artist": "이영지",
+      "genre": "랩/힙합",
+      "difficulty": 4,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/205352/20535217.jpg?version=20260805010341",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/aEnfo4O5-hE?si=RRg5bN779OCKuKRf"
+         },
+     {
+      "id": "빈집-기리보이",
+      "title": "빈집",
+      "artist": "기리보이",
+      "genre": "랩/힙합",
+      "difficulty": 5,
+      "price": 5000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/201691/20169113.jpg?version=20210421044738",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/PzhdwX1A5Xw?si=jchOHQPSjDSHQIzg"
     }
   ]
 }
