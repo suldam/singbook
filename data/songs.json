@@ -3531,6 +3531,61 @@
       "coverUrl": "https://mblogthumb-phinf.pstatic.net/MjAyMzA2MDZfMTQx/MDAxNjg2MDM0NjMzMDc5.KUzzgxXqd5LOCEbRku1qDIyw0yHxUv54Z7ER2z3ysV4g.Hen5wvx5ASup9zgrhFQ3cDO1IPodkPEtPDmhXmtdgIEg.JPEG.jiho8908/SE-897e72cf-6189-4061-b145-09b4dab400ed.jpg?type=w800",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/y7iYzzty0EM?si=O3fKJZQELnDHjN-t"
+        },
+     {
+      "id": "도망가지마(에이틴OST)-모트",
+      "title": "도망가지마(에이틴OST)",
+      "artist": "모트",
+      "genre": "K-POP",
+      "difficulty": 3,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/201944/20194472.jpg?version=20210421044912",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/9SOzcz6cQn4?si=XAUXd6GW0BgMR7BQ"
+       },
+     {
+      "id": "괴수의 꽃노래(미숙)-Vaunday",
+      "title": "괴수의 꽃노래(미숙)",
+      "artist": "Vaunday",
+      "genre": "ㅓ-POP",
+      "difficulty": 5,
+      "price": 5000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/203293/20329388.jpg?version=20240601013749",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/y7iYzzty0EM?si=DyzFAOug7Ff6IIQu"
+         },
+     {
+      "id": "Lost Stars (비긴어게인 OST)-Adam Levine",
+      "title": "Lost Stars (비긴어게인 OST)",
+      "artist": "Adam Levine",
+      "genre": "POP",
+      "difficulty": 4,
+      "price": 2000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/4398/439893.jpg?version=20250307154535",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/U8t4o59xgM8?si=hVWm_-lB_XEoIpWZ"
+        },
+     {
+      "id": "헤어져줘서고마워(삑사리 주의보 신청하지마세용ㅠ)-벤",
+      "title": "헤어져줘서고마워(삑사리 주의보 신청하지 마세용ㅠ)",
+      "artist": "벤",
+      "genre": "발라드",
+      "difficulty": 5,
+      "price": 5000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/202635/20263533.jpg?version=20250530012754",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/SaUcgj7n3QM?si=nR0DU6kiaqsOjv1H"
+         },
+     {
+      "id": "180도(삑사리 주의보 신청하지 마세용ㅠ)-벤",
+      "title": "180(삑사리 주의보 신청하지 마세용ㅠ)",
+      "artist": "벤",
+      "genre": "발라드",
+      "difficulty": 5,
+      "price": 5000,
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/202133/20213364.jpg?version=20250530015315",
+      "originalArtist": "",
+      "note": "🎵 가라오케: https://youtu.be/IHTGffbGIp4?si=ezXhZzTUyHk8YhEg"
     }
   ]
 }
