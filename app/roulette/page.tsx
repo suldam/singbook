@@ -1,11 +1,13 @@
 import { Suspense } from "react";
-import { getAllSongs, getCategories } from "@/lib/songs";
+import { getAllSongs, getMergedCategories } from "@/lib/songs";
 import RouletteView from "@/components/RouletteView";
 import GenreSelector from "@/components/GenreSelector";
 
+export const dynamic = "force-dynamic";
+
 export default function RoulettePage() {
   const songs = getAllSongs();
-  const categories = getCategories();
+  const categories = getMergedCategories(songs);
 
   return (
     <div className="flex flex-col items-center gap-8 py-6">

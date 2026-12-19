@@ -1899,7 +1899,7 @@
       "genre": "OST",
       "difficulty": 3,
       "price": 2000,
-      "coverUrl": "",
+      "coverUrl": "https://image.bugsm.co.kr/album/images/200/4398/439893.jpg?version=20250307154535",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/U8t4o59xgM8?si=1H385NBs1un1txHj"
     },
@@ -3388,7 +3388,7 @@
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/eoiZiKi5Pfo?si=wmbbjd_XDqlh42Xe"
     },
-     {
+    {
       "id": "눈이 멀었다-MC몽",
       "title": "눈이 멀었다",
       "artist": "MC몽",
@@ -3399,7 +3399,7 @@
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/iJV6KZZ-Its?si=j7Ixbxhxr1wEfPBW"
     },
-     {
+    {
       "id": "달이 예쁘다고 말해주고 싶어-카키자키 유타",
       "title": "달이 예쁘다고 말해주고 싶어",
       "artist": "카키자키 유타",
@@ -3410,7 +3410,7 @@
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/IcEtajJj1II?si=SOxTmWJfYQM0ouqp"
     },
-     {
+    {
       "id": "Pet-10cm",
       "title": "Pet",
       "artist": "10cm",
@@ -3421,18 +3421,18 @@
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/NKDEICiRvss?si=ETIFlQKT9Iey0bA4"
     },
-     {
+    {
       "id": "꿈속의 너-에이치코드",
       "title": "꿈속의 너",
       "artist": "에이치코드",
       "genre": "발라드",
       "difficulty": 5,
       "price": 10000,
-      "coverUrl": "https://music.bugs.co.kr/album/20028175?wl_ref=S_tr_01_01",
+      "coverUrl": "",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/DiYKLCa7ypQ?si=RA08hxy5pfEV9rvG"
-       },
-     {
+    },
+    {
       "id": "퇴근송-모찌멜로디",
       "title": "퇴근송",
       "artist": "모찌멜로디",
@@ -3442,8 +3442,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/206680/20668034.jpg?version=20240903014246",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/6yLUVcmV8do?si=PXZMcszvAGGKCDP0"
-       },
-     {
+    },
+    {
       "id": "연애의 조건-베스티",
       "title": "연애의 조건",
       "artist": "베스티",
@@ -3453,8 +3453,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/3924/392458.jpg?version=20211216004711",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/Jg6YZYOJd2A?si=LN_JdrJyyMRqoDZG"
-       },
-     {
+    },
+    {
       "id": "Zombie-MilliMax",
       "title": "Zombie (미숙)",
       "artist": "MilliMax",
@@ -3464,8 +3464,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/207241/20724159.jpg?version=20260507022212",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/zkuNiBq9EsQ?si=WZBExy-bLbVAIOq5"
-       },
-     {
+    },
+    {
       "id": "Skrr-김하온",
       "title": "Skrr",
       "artist": "김하온",
@@ -3475,8 +3475,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/3924/392458.jpg?version=20211216004711",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/nzeRYxOApTI?si=id1R47klal2DufEZ"
-       },
-     {
+    },
+    {
       "id": "KISS KISS KISS-나우아임영/Royal 44",
       "title": "KISS KISS KISS (미숙)",
       "artist": "나우아임영/Royal 44",
@@ -3486,8 +3486,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/41435/4143579.jpg?version=20260805005002",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/JUGWfmF-sgQ?si=cJ1WkH6UZxM_GJZ0"
-        },
-     {
+    },
+    {
       "id": "촌스럽게왜이래-케이윌",
       "title": "촌스럽게왜이래",
       "artist": "케이윌",
@@ -3497,8 +3497,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/3926/392698.jpg?version=20211216013754",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/3AU1t5KR8u0?si=6IeejUQTtOqa3sAv"
-        },
-     {
+    },
+    {
       "id": "NOT SORRY-이영지",
       "title": "NOT SORRY",
       "artist": "이영지",
@@ -3508,8 +3508,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/205352/20535217.jpg?version=20260805010341",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/aEnfo4O5-hE?si=RRg5bN779OCKuKRf"
-        },
-     {
+    },
+    {
       "id": "괴수의 꽃노래-Vandy",
       "title": "괴수의 꽃노래",
       "artist": "Vandy",
@@ -3519,8 +3519,8 @@
       "coverUrl": "https://mblogthumb-phinf.pstatic.net/MjAyMzA2MDZfMTQx/MDAxNjg2MDM0NjMzMDc5.KUzzgxXqd5LOCEbRku1qDIyw0yHxUv54Z7ER2z3ysV4g.Hen5wvx5ASup9zgrhFQ3cDO1IPodkPEtPDmhXmtdgIEg.JPEG.jiho8908/SE-897e72cf-6189-4061-b145-09b4dab400ed.jpg?type=w800",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/y7iYzzty0EM?si=O3fKJZQELnDHjN-t"
-        },
-     {
+    },
+    {
       "id": "도망가지마(에이틴OST)-모트",
       "title": "도망가지마(에이틴OST)",
       "artist": "모트",
@@ -3530,8 +3530,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/201944/20194472.jpg?version=20210421044912",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/9SOzcz6cQn4?si=XAUXd6GW0BgMR7BQ"
-       },
-     {
+    },
+    {
       "id": "괴수의 꽃노래(미숙)-Vaunday",
       "title": "괴수의 꽃노래(미숙)",
       "artist": "Vaunday",
@@ -3541,8 +3541,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/203293/20329388.jpg?version=20240601013749",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/y7iYzzty0EM?si=DyzFAOug7Ff6IIQu"
-         },
-     {
+    },
+    {
       "id": "Lost Stars (비긴어게인 OST)-Adam Levine",
       "title": "Lost Stars (비긴어게인 OST)",
       "artist": "Adam Levine",
@@ -3552,8 +3552,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/4398/439893.jpg?version=20250307154535",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/U8t4o59xgM8?si=hVWm_-lB_XEoIpWZ"
-         },
-     {
+    },
+    {
       "id": "180도(삑사리 주의보 신청하지 마세용ㅠ)-벤",
       "title": "180(삑사리 주의보 신청하지 마세용ㅠ)",
       "artist": "벤",
@@ -3563,18 +3563,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/202133/20213364.jpg?version=20250530015315",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/IHTGffbGIp4?si=ezXhZzTUyHk8YhEg"
-        },
-    {
-      "id": "보고싶어-걸스데이",
-      "title": "보고싶어",
-      "artist": "걸스데이",
-      "genre": "K-POP",
-      "difficulty": 4,
-      "price": 2000,
-      "coverUrl": "https://image.bugsm.co.kr/album/images/200/5159/515991.jpg?version=20250107023724",
-      "originalArtist": "",
-      "note": "🎵 가라오케: https://youtu.be/vTmXJaoQ2F4?si=9at9TrgiufoOPZtO"
-        },
+    },
     {
       "id": "나도 여자예요-민아",
       "title": "나도 여자예요",
@@ -3585,7 +3574,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/4900/490030.jpg?version=20221205161032",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/r_hLHva91oU?si=CDcfDoaJOg8uRL7g"
-       },
+    },
     {
       "id": "Uh-Oh-(랩X)-아이들",
       "title": "Uh-Oh-(랩X)",
@@ -3596,7 +3585,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/202625/20262506.jpg?version=20250503015319",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/y9da6TaiZvE?si=xay4xeav_2P0nfYI"
-       },
+    },
     {
       "id": "안녕(별에서온그대OST)-효린",
       "title": "안녕(별에서온그대OST)",
@@ -3607,7 +3596,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/4158/415888.jpg?version=20260106004356",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/rWL-EvkKKP4?si=8hFxD2fYWll2Scfg"
-      },
+    },
     {
       "id": "홍시-나훈아",
       "title": "홍시",
@@ -3618,7 +3607,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/201444/20144434.jpg?version=20220712060123",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/rWL-EvkKKP4?si=8hFxD2fYWll2Scfg"
-       },
+    },
     {
       "id": "누구없소-이하이",
       "title": "누구없소",
@@ -3629,8 +3618,8 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/202573/20257335.jpg?version=20250107005508",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/fBsveWAHYTI?si=UHiTNg3K55lfxl8V"
-         },
-     {
+    },
+    {
       "id": "Heu!(1절)-수퍼비",
       "title": "Heu!(1절)",
       "artist": "수퍼비",
@@ -3640,7 +3629,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/41108/4110846.jpg?version=20250524005147",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/w-GZkddkgNI?si=mvBHWvuvY7iNfRWE"
-        },
+    },
     {
       "id": "Rainy day-파테코",
       "title": "Rainy day",
@@ -3651,7 +3640,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/203385/20338584.jpg?version=20260703030537",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/5tlEwxBGzzE?si=9TjrxSmdYEHQPkA2"
-       },
+    },
     {
       "id": "열어줘-프로듀스 101",
       "title": "열어줘",
@@ -3662,7 +3651,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/201011/20101154.jpg?version=20251125060223",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/Q58bTesorgE?si=0ZuQCMFBx_BT5t2j"
-       },
+    },
     {
       "id": "거북이-다비치",
       "title": "거북이",
@@ -3673,7 +3662,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/3617/361785.jpg?version=20250530005146",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/NBYKaWsCk4Q?si=kv3mlA0nOBDiMG7d"
-        },
+    },
     {
       "id": "체포하겠어-아일릿",
       "title": "체포하겠어",
@@ -3684,7 +3673,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/41571/4157189.jpg?version=20261031010430",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/KFWcvtRN_Yc?si=uo6IopnTkvELFjGB"
-        },
+    },
     {
       "id": "Painkiller-Ruel",
       "title": "Painkiller",
@@ -3695,7 +3684,7 @@
       "coverUrl": "https://image.bugsm.co.kr/album/images/200/8783/878393.jpg?version=20250402021101",
       "originalArtist": "",
       "note": "🎵 가라오케: https://youtu.be/GjHYNA1-W3A?si=BxYJ7LjyEHh979fk"
-       },
+    },
     {
       "id": "IRIS OUT(1절만)-요네즈 켄시",
       "title": "IRIS OUT(1절만)",

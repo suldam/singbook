@@ -8,8 +8,6 @@ interface Props {
   categories: Category[];
 }
 
-const DEFAULT_COLOR = "#A5AEE0";
-
 export default function GenreSelector({ categories }: Props) {
   const router = useRouter();
   const params = useSearchParams();
@@ -24,7 +22,7 @@ export default function GenreSelector({ categories }: Props) {
       if (v) sp.set(key, v);
       else sp.delete(key);
       const qs = sp.toString();
-      router.replace(qs ? `/roulette?${qs}` : "/roulette");
+      router.replace(qs ? `/roulette?${qs}` : "/roulette", { scroll: false });
     },
     [params, router]
   );

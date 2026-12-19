@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const NAV_ITEMS = [
   { href: "/", label: "노래책", icon: "🎶" },
   { href: "/roulette", label: "랜덤 뽑기", icon: "🎡" },
+  { href: "/admin", label: "곡 관리", icon: "🔒" },
 ];
 
 export default function Header() {

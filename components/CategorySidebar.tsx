@@ -28,7 +28,7 @@ export default function CategorySidebar({ categories, songs }: Props) {
       if (v) sp.set(key, v);
       else sp.delete(key);
       const qs = sp.toString();
-      router.replace(qs ? `/?${qs}` : "/");
+      router.replace(qs ? `/?${qs}` : "/", { scroll: false });
     },
     [params, router]
   );

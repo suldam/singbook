@@ -31,20 +31,20 @@ body {
 .bg-dreamy {
   position: relative;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 .bg-dreamy::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
+  pointer-events: none;
   background-color: #fff9f5;
   background-image:
     radial-gradient(circle at 12% 12%, rgba(255, 181, 167, 0.45) 0px, transparent 38%),
     radial-gradient(circle at 88% 8%, rgba(197, 206, 234, 0.42) 0px, transparent 40%),
     radial-gradient(circle at 80% 88%, rgba(181, 234, 215, 0.4) 0px, transparent 42%),
     radial-gradient(circle at 18% 82%, rgba(255, 230, 128, 0.32) 0px, transparent 40%);
-  background-attachment: fixed;
 }
 
 /* 귀여운 스크롤바 */
@@ -76,7 +76,14 @@ a {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* 글래스모피즘 유틸 */
+  /* 대량 카드용 경량 표면 (backdrop-filter 미사용으로 GPU 부하 방지) */
+  .card-surface {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 22px -10px rgba(91, 74, 53, 0.16);
+  }
+
+  /* 글래스모피즘 유틸 (헤더/사이드바/모달 등 소수 요소 전용) */
   .glass {
     background: rgba(255, 255, 255, 0.55);
     backdrop-filter: blur(20px) saturate(160%);
