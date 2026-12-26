@@ -41,8 +41,8 @@ export function TrackTable({
   const [burstHeartId, setBurstHeartId] = useState<string | null>(null);
   const isLight = mode === 'light';
   const gridColsClass = compactDesktop
-    ? 'md:grid-cols-[36px_minmax(0,1fr)_84px_156px]'
-    : 'md:grid-cols-[36px_minmax(0,2.2fr)_minmax(0,1.1fr)_92px_156px]';
+    ? 'md:grid-cols-[36px_minmax(0,1fr)_86px_84px_148px]'
+    : 'md:grid-cols-[36px_minmax(0,2fr)_92px_minmax(0,1fr)_88px_148px]';
 
   const handleHeartClick = (e: React.MouseEvent, songId: string) => {
     e.stopPropagation();
@@ -102,6 +102,7 @@ export function TrackTable({
       >
         <span className="text-center">#</span>
         <span>제목</span>
+        <span className="text-center">난이도</span>
         {!compactDesktop && <span>장르 · 분위기</span>}
         <span className="text-center">치즈🧀</span>
         <span className="text-right pr-2">신청</span>
@@ -201,6 +202,15 @@ export function TrackTable({
                         aria-label="추천곡"
                       />
                     )}
+                    {song.difficulty ? (
+                      <span
+                        className="md:hidden text-[11px] tabular-nums shrink-0"
+                        style={{ color: 'var(--accent)' }}
+                        aria-label={`난이도 ${song.difficulty}점`}
+                      >
+                        · ★{song.difficulty}
+                      </span>
+                    ) : null}
                     {song.price ? (
                       <span
                         className="md:hidden text-[11px] tabular-nums shrink-0"
@@ -213,7 +223,27 @@ export function TrackTable({
                 </div>
               </div>
 
-              {/* Column 3: Clean Plain-Text Genre & Mood */}
+              {/* Column 3: Difficulty Stars (Right next to Title!) */}
+              <div
+                className="hidden md:flex items-center justify-center text-[12px] tracking-[0.5px] whitespace-nowrap select-none"
+                title={song.difficulty ? `난이도 ${song.difficulty} / 5` : '난이도 미설정'}
+                aria-label={song.difficulty ? `난이도 5점 중 ${song.difficulty}점` : '난이도 미설정'}
+              >
+                {song.difficulty ? (
+                  <span style={{ color: 'var(--accent)' }}>
+                    {'★'.repeat(Math.min(5, Math.max(1, song.difficulty)))}
+                    <span style={{ color: 'var(--text-muted)', opacity: 0.28 }}>
+                      {'★'.repeat(Math.max(0, 5 - Math.min(5, Math.max(1, song.difficulty))))}
+                    </span>
+                  </span>
+                ) : (
+                  <span className="text-xs" style={{ color: 'var(--text-muted)', opacity: 0.55 }}>
+                    -
+                  </span>
+                )}
+              </div>
+
+              {/* Column 4: Clean Plain-Text Genre & Mood */}
               {!compactDesktop && (
                 <div className="hidden md:flex items-center gap-1 min-w-0 text-[13px] truncate" style={{ color: 'var(--text-secondary)' }}>
                   <span className="truncate">{song.genres.slice(0, 2).join(', ')}</span>

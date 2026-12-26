@@ -20,6 +20,7 @@ interface PendingAddDraft {
   status: SongStatus;
   key: string;
   price: number;
+  difficulty: number;
 }
 
 const QUICK_KEYS = ['원키', '+1', '+2', '+3', '-1', '-2'];
@@ -122,6 +123,7 @@ export function QuickAddSongBar({
       status: 'ready',
       key: '원키',
       price: 2000,
+      difficulty: 3,
     });
   };
 
@@ -129,7 +131,7 @@ export function QuickAddSongBar({
     e.preventDefault();
     if (!pending || !pending.title.trim() || !pending.artist.trim()) return;
 
-    const { candidate, title, artist, mrUrl, status, key, price } = pending;
+    const { candidate, title, artist, mrUrl, status, key, price, difficulty } = pending;
     const today = new Date().toISOString().slice(0, 10);
     const searchTokens = query.trim();
     const aliases = new Set<string>();
@@ -159,6 +161,7 @@ export function QuickAddSongBar({
       status: price >= 5000 ? 'special' : status,
       key: key || '원키',
       price,
+      ...(difficulty > 0 ? { difficulty } : {}),
       isRecommended: false,
       isNew: true,
       ...(mrUrl.trim() ? { mrUrl: mrUrl.trim() } : {}),
@@ -622,6 +625,29 @@ export function QuickAddSongBar({
                       color: 'var(--text-primary)',
                     }}
                   />
+                </div>
+
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <span className="text-[11px] font-semibold shrink-0 mr-1" style={{ color: 'var(--text-muted)' }}>
+                    난이도
+                  </span>
+                  {[1, 2, 3, 4, 5].map((lv) => (
+                    <button
+                      key={lv}
+                      type="button"
+                      onClick={() =>
+                        setPending({ ...pending, difficulty: pending.difficulty === lv ? 0 : lv })
+                      }
+                      aria-label={`난이도 ${lv}`}
+                      className="px-2 py-1 rounded-full text-xs font-bold cursor-pointer shrink-0 transition-colors"
+                      style={{
+                        backgroundColor: pending.difficulty >= lv ? 'rgba(var(--accent-rgb), 0.16)' : 'var(--chip-bg)',
+                        color: pending.difficulty >= lv ? 'var(--accent)' : 'var(--text-muted)',
+                      }}
+                    >
+                      ★{lv}
+                    </button>
+                  ))}
                 </div>
 
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">

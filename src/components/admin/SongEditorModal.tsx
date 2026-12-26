@@ -45,6 +45,7 @@ export function SongEditorModal({
   const [priceText, setPriceText] = useState(
     initialSong?.price !== undefined ? String(initialSong.price) : '2000',
   );
+  const [difficulty, setDifficulty] = useState<number>(initialSong?.difficulty ?? 0);
   const [keyVal, setKeyVal] = useState(initialSong?.key ?? '원키');
   const [isRecommended, setIsRecommended] = useState(Boolean(initialSong?.isRecommended));
   const [note, setNote] = useState(initialSong?.note ?? '');
@@ -141,7 +142,7 @@ export function SongEditorModal({
       status,
       ...(keyVal.trim() ? { key: keyVal.trim() } : {}),
       ...(validPrice !== undefined ? { price: validPrice } : {}),
-      ...(initialSong?.difficulty !== undefined ? { difficulty: initialSong.difficulty } : {}),
+      ...(difficulty > 0 ? { difficulty } : {}),
       isRecommended,
       isNew,
       ...(note.trim() ? { note: note.trim() } : {}),
@@ -383,6 +384,44 @@ export function SongEditorModal({
                     🧀
                   </span>
                 </div>
+              </div>
+            </div>
+
+            {/* Difficulty (1~5 stars) */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                  난이도 (1~5)
+                </span>
+                {difficulty > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setDifficulty(0)}
+                    className="text-[11px] cursor-pointer hover:underline"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    미설정으로
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5">
+                {[1, 2, 3, 4, 5].map((lv) => {
+                  const active = difficulty >= lv;
+                  return (
+                    <button
+                      key={lv}
+                      type="button"
+                      onClick={() => setDifficulty(difficulty === lv ? 0 : lv)}
+                      className="flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors"
+                      style={{
+                        backgroundColor: active ? 'rgba(var(--accent-rgb), 0.16)' : 'var(--chip-bg)',
+                        color: active ? 'var(--accent)' : 'var(--text-muted)',
+                      }}
+                    >
+                      {'★'.repeat(lv)}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
