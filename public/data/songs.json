@@ -1,5 +1,27 @@
 [
   {
+    "id": "김승민-경북-경산시-wm14",
+    "title": "경북 경산시",
+    "artist": "김승민",
+    "aliases": [
+      "경북경산시",
+      "PROTOTYPE RESEARCH #0063"
+    ],
+    "language": "KR",
+    "genres": [
+      "랩/힙합"
+    ],
+    "status": "ready",
+    "key": "+2",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/NQZp79zglw4?si=q38MX_hBa3-4PPpS",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/006/520/6520128.jpg?type=r480Fll&v=20240205181015",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "lay-bn-ko6i",
     "title": "℃",
     "artist": "Lay.bn",
