@@ -1,5 +1,27 @@
 [
   {
+    "id": "효린-너-밖에-몰라-one-way-love-qpct",
+    "title": "너 밖에 몰라 (One Way Love)",
+    "artist": "효린",
+    "aliases": [
+      "너밖에몰라",
+      "LOVE & HATE"
+    ],
+    "language": "KR",
+    "genres": [
+      "랩/힙합"
+    ],
+    "status": "ready",
+    "key": "-2",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/AkkHmjKO0W4?si=Sq0u3XWKb4sQZTqm",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/000/405/405321.jpg?type=r480Fll&v=20230307033512",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "로꼬-화사-hwasa-주지마-32x8",
     "title": "주지마",
     "artist": "로꼬, 화사(HWASA)",
