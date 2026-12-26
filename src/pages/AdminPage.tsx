@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowUpDown,
+  Check,
+  ChevronDown,
   Cloud,
   CloudUpload,
   Download,
@@ -50,6 +53,15 @@ interface AdminPageProps {
 }
 
 type AdminTab = 'songs' | 'csv' | 'profile' | 'publish';
+type AdminSortOption = 'recent' | 'title' | 'artist' | 'price_desc' | 'difficulty_desc';
+
+const ADMIN_SORT_OPTIONS: Array<{ value: AdminSortOption; label: string }> = [
+  { value: 'recent', label: '최근 추가순' },
+  { value: 'title', label: '제목순' },
+  { value: 'artist', label: '아티스트순' },
+  { value: 'price_desc', label: '치즈 높은순' },
+  { value: 'difficulty_desc', label: '난이도 높은순' },
+];
 
 export default function AdminPage({
   profile,
@@ -64,6 +76,9 @@ export default function AdminPage({
   const [authState, setAuthState] = useState<AdminAuthState | null>(null);
   const [tab, setTab] = useState<AdminTab>('songs');
   const [query, setQuery] = useState('');
+  const [adminSort, setAdminSort] = useState<AdminSortOption>('recent');
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
+  const sortMenuRef = useRef<HTMLDivElement | null>(null);
   const [editingSong, setEditingSong] = useState<Song | null | undefined>(undefined);
   const [enrichProgress, setEnrichProgress] = useState<{ done: number; total: number } | null>(null);
   const [quickPublishing, setQuickPublishing] = useState(false);
@@ -80,6 +95,24 @@ export default function AdminPage({
     };
   }, []);
 
+  useEffect(() => {
+    if (!sortMenuOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (sortMenuRef.current && !sortMenuRef.current.contains(e.target as Node)) {
+        setSortMenuOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSortMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [sortMenuOpen]);
+
   const notify = (msg: string) => {
     setToastMsg(msg);
     if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
@@ -92,9 +125,30 @@ export default function AdminPage({
   );
 
   const filteredSongs = useMemo(() => {
-    if (!query.trim()) return songs;
-    return songs.filter((s) => matchesSearch(s, query));
-  }, [query, songs]);
+    const base = query.trim() ? songs.filter((s) => matchesSearch(s, query)) : [...songs];
+    switch (adminSort) {
+      case 'title':
+        return [...base].sort((a, b) => a.title.localeCompare(b.title, 'ko-KR'));
+      case 'artist':
+        return [...base].sort((a, b) => {
+          const ad = a.artist.localeCompare(b.artist, 'ko-KR');
+          return ad !== 0 ? ad : a.title.localeCompare(b.title, 'ko-KR');
+        });
+      case 'price_desc':
+        return [...base].sort((a, b) => {
+          const pd = (b.price ?? 0) - (a.price ?? 0);
+          return pd !== 0 ? pd : a.title.localeCompare(b.title, 'ko-KR');
+        });
+      case 'difficulty_desc':
+        return [...base].sort((a, b) => {
+          const dd = (b.difficulty ?? 0) - (a.difficulty ?? 0);
+          return dd !== 0 ? dd : a.title.localeCompare(b.title, 'ko-KR');
+        });
+      case 'recent':
+      default:
+        return base;
+    }
+  }, [adminSort, query, songs]);
 
   const handleUpsertSong = (saved: Song) => {
     const exists = songs.some((s) => s.id === saved.id);
@@ -417,7 +471,7 @@ export default function AdminPage({
             />
 
             <section
-              className="rounded-2xl overflow-hidden"
+              className="rounded-2xl"
               style={{ backgroundColor: 'var(--bg-panel)' }}
             >
               <div
@@ -442,29 +496,95 @@ export default function AdminPage({
                   />
                 </div>
 
-                {missingCoverCount > 0 && (
-                  <button
-                    type="button"
-                    disabled={Boolean(enrichProgress)}
-                    onClick={() => void handleBulkEnrichCovers()}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-50"
-                    style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-primary)' }}
-                  >
-                    {enrichProgress ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>
-                          커버 채우는 중 ({enrichProgress.done}/{enrichProgress.total})
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <ImagePlus className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-                        <span>없는 커버 자동 채우기 ({missingCoverCount}곡)</span>
-                      </>
+                <div className="flex items-center gap-2 shrink-0">
+                  {/* Custom Admin Sort Dropdown */}
+                  <div ref={sortMenuRef} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setSortMenuOpen((prev) => !prev)}
+                      aria-haspopup="listbox"
+                      aria-expanded={sortMenuOpen}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap hover:bg-[var(--chip-hover)]"
+                      style={{
+                        backgroundColor: sortMenuOpen ? 'var(--bg-panel)' : 'var(--bg-elevated)',
+                        borderColor: sortMenuOpen ? 'rgba(var(--accent-rgb), 0.55)' : 'var(--border-subtle)',
+                        color: 'var(--text-primary)',
+                      }}
+                    >
+                      <ArrowUpDown className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                      <span>
+                        {ADMIN_SORT_OPTIONS.find((o) => o.value === adminSort)?.label ?? '최근 추가순'}
+                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                          sortMenuOpen ? 'rotate-180' : ''
+                        }`}
+                        style={{ color: 'var(--text-muted)' }}
+                      />
+                    </button>
+
+                    {sortMenuOpen && (
+                      <div
+                        role="listbox"
+                        aria-label="관리자 곡 정렬"
+                        className="absolute right-0 mt-2 w-44 rounded-2xl p-1.5 border z-40 animate-modal-in"
+                        style={{
+                          backgroundColor: 'var(--bg-panel)',
+                          borderColor: 'var(--border-strong)',
+                          boxShadow: 'var(--shadow-soft)',
+                        }}
+                      >
+                        {ADMIN_SORT_OPTIONS.map((opt) => {
+                          const active = opt.value === adminSort;
+                          return (
+                            <button
+                              key={opt.value}
+                              type="button"
+                              role="option"
+                              aria-selected={active}
+                              onClick={() => {
+                                setAdminSort(opt.value);
+                                setSortMenuOpen(false);
+                              }}
+                              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-left transition-colors cursor-pointer hover:bg-[var(--bg-hover)]"
+                              style={{
+                                backgroundColor: active ? 'rgba(var(--accent-rgb), 0.12)' : undefined,
+                                color: active ? 'var(--accent)' : 'var(--text-primary)',
+                              }}
+                            >
+                              <span>{opt.label}</span>
+                              {active && <Check className="w-3.5 h-3.5 shrink-0 stroke-[2.5]" />}
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
-                  </button>
-                )}
+                  </div>
+
+                  {missingCoverCount > 0 && (
+                    <button
+                      type="button"
+                      disabled={Boolean(enrichProgress)}
+                      onClick={() => void handleBulkEnrichCovers()}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer disabled:opacity-50"
+                      style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-primary)' }}
+                    >
+                      {enrichProgress ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>
+                            커버 채우는 중 ({enrichProgress.done}/{enrichProgress.total})
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <ImagePlus className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                          <span>없는 커버 자동 채우기 ({missingCoverCount}곡)</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
@@ -490,6 +610,11 @@ export default function AdminPage({
                               · {song.price.toLocaleString()}🧀
                             </span>
                           )}
+                          {song.difficulty ? (
+                            <span className="shrink-0 font-semibold" style={{ color: 'var(--accent)' }}>
+                              · ★{song.difficulty}
+                            </span>
+                          ) : null}
                           <span className="shrink-0" style={{ color: 'var(--text-secondary)' }}>
                             · 키 {song.key || '원키'}
                           </span>
