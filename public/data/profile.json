@@ -14,22 +14,22 @@
     {
       "label": "치지직",
       "type": "chzzk",
-      "url": "https://chzzk.naver.com"
+      "url": "https://chzzk.naver.com/b3f6e84450055948f1e9faea3fa6f870"
     },
     {
       "label": "유튜브",
       "type": "youtube",
-      "url": "https://youtube.com"
+      "url": "https://www.youtube.com/@Sul_damm"
     },
     {
       "label": "X (@suldam)",
       "type": "x",
-      "url": "https://x.com/suldam"
+      "url": "https://x.com/Suldam_"
     },
     {
       "label": "팬카페",
       "type": "cafe",
-      "url": "https://cafe.naver.com"
+      "url": "https://cafe.naver.com/suldamm"
     }
   ],
   "requestFormats": [
@@ -50,11 +50,11 @@
     }
   ],
   "rules": [
-    "노래책 신청: 기본 2,000치즈 · 스페셜/고난도 곡은 5,000~10,000치즈로 표기된 금액을 확인해 주세요.",
+    "노래책 신청: 기본 2,000치즈 · 고음곡  5,000치즈 ㅣ 애교곡 10,000 치즈",
     "숙제곡 신청(기본 한국곡): 3만 치즈 / 추가 조건(외국곡 +1만, 초고음곡 +1만, 4분 이상곡 +1만 — 중복 합산)",
     "숙제곡 순서: ① 라이브 채팅으로 “숙제곡 신청하고 싶어요!” 말하기 → ② 설담이 들어본 뒤 OK 대기 → ③ OK 사인 후 치즈 후원!",
-    "OK 사인 전에 먼저 주신 치즈는 그대로 쌀먹합니다!",
-    "고음 곡이나 목 컨디션에 따라 키 조절 또는 1절 진행이 될 수 있어요."
+    "OK 사인 전에 먼저 주신 치즈는 그대로 쌀먹!",
+    "고음 곡이나 목 컨디션에 따라 거절할 수 있습니다"
   ],
   "playlists": [
     {
