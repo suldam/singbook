@@ -1,7 +1,11 @@
 import {
   Clock,
+  Disc3,
+  Film,
   Flame,
   Flower2,
+  Guitar,
+  Headphones,
   Heart,
   Mic2,
   Moon,
@@ -31,6 +35,14 @@ export function PlaylistIcon({ name, className = 'w-4 h-4' }: PlaylistIconProps)
       return <Flame className={className} />;
     case 'mic':
       return <Mic2 className={className} />;
+    case 'guitar':
+      return <Guitar className={className} />;
+    case 'disc':
+      return <Disc3 className={className} />;
+    case 'headphones':
+      return <Headphones className={className} />;
+    case 'film':
+      return <Film className={className} />;
     case 'music':
     default:
       return <Music2 className={className} />;

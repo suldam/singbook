@@ -174,7 +174,7 @@ export function RulesModal({ modalMode, profile, mode, onClose }: RulesModalProp
                   <span>노래책 일반 신청 안내</span>
                 </h3>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div
                     className="rounded-xl p-4 border space-y-1"
                     style={{
@@ -186,21 +186,35 @@ export function RulesModal({ modalMode, profile, mode, onClose }: RulesModalProp
                       기본 노래책 곡
                     </div>
                     <div className="text-lg font-extrabold tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                      2,000치즈 🧀
+                      2,000🧀
                     </div>
                   </div>
                   <div
                     className="rounded-xl p-4 border space-y-1"
                     style={{
-                      backgroundColor: 'rgba(var(--accent-rgb), 0.12)',
-                      borderColor: 'rgba(var(--accent-rgb), 0.35)',
+                      backgroundColor: 'rgba(var(--accent-rgb), 0.1)',
+                      borderColor: 'rgba(var(--accent-rgb), 0.3)',
                     }}
                   >
                     <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                      스페셜 · 애교곡
+                      고음곡
                     </div>
                     <div className="text-lg font-extrabold tabular-nums" style={{ color: 'var(--accent)' }}>
-                      5,000~10,000치즈 🧀
+                      5,000🧀
+                    </div>
+                  </div>
+                  <div
+                    className="rounded-xl p-4 border space-y-1"
+                    style={{
+                      backgroundColor: 'rgba(var(--accent-rgb), 0.14)',
+                      borderColor: 'rgba(var(--accent-rgb), 0.4)',
+                    }}
+                  >
+                    <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                      애교곡
+                    </div>
+                    <div className="text-lg font-extrabold tabular-nums" style={{ color: 'var(--accent)' }}>
+                      10,000🧀
                     </div>
                   </div>
                 </div>
@@ -210,10 +224,11 @@ export function RulesModal({ modalMode, profile, mode, onClose }: RulesModalProp
                   style={{ backgroundColor: 'var(--bg-panel-alt)', color: 'var(--text-secondary)' }}
                 >
                   <p>
-                    • 기본 노래책 곡은 <strong style={{ color: 'var(--text-primary)' }}>2,000치즈</strong>, 스페셜·애교곡은{' '}
-                    <strong style={{ color: 'var(--accent)' }}>5,000~10,000치즈</strong>로 곡 옆 금액을 확인해 주세요.
+                    • 기본 <strong style={{ color: 'var(--text-primary)' }}>2,000🧀</strong> · 고음곡{' '}
+                    <strong style={{ color: 'var(--accent)' }}>5,000🧀</strong> · 애교곡{' '}
+                    <strong style={{ color: 'var(--accent)' }}>10,000🧀</strong> (곡 옆 금액을 확인해 주세요!)
                   </p>
-                  <p>• 고음 곡이나 당일 목 컨디션에 따라 키 조절 또는 1절 진행이 될 수 있어요.</p>
+                  <p>• 고음 곡이나 목 컨디션에 따라 거절할 수 있습니다.</p>
                 </div>
               </section>
 

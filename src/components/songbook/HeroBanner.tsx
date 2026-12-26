@@ -71,7 +71,7 @@ export function HeroBanner({
       ? profile.tagline
       : activePlaylist?.subtitle ?? profile.tagline;
 
-  const quickPickPlaylists = profile.playlists.filter((p) => p.id !== 'all').slice(0, 6);
+  const quickPickPlaylists = profile.playlists.filter((p) => p.id !== 'all');
 
   const handleAvatarTap = () => {
     setSquishKey((prev) => prev + 1);
@@ -310,10 +310,10 @@ export function HeroBanner({
         </div>
       </div>
 
-      {/* Genre 6-Tile Quick Picks Grid with Crisp Vector Icons */}
+      {/* Genre Quick Picks Grid (Icons hidden on mobile so full genre names never truncate) */}
       {isMainAll && showQuickPicks && quickPickPlaylists.length > 0 && (
         <div className="relative z-10 px-5 sm:px-8 pb-5">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
             {quickPickPlaylists.map((pl) => {
               const [gFrom, gTo] = pl.gradient ?? ['#4A4D57', '#262830'];
               const count = playlistCounts[pl.id] ?? 0;
@@ -323,16 +323,16 @@ export function HeroBanner({
                   key={pl.id}
                   type="button"
                   onClick={() => onSelectPlaylist(pl.id)}
-                  className="group relative flex items-center gap-3 pr-3 h-14 rounded-[8px] overflow-hidden text-left transition-[background-color,transform] duration-150 enabled:active:scale-[0.98] cursor-pointer hover:bg-[var(--chip-hover)]"
+                  className="group relative flex items-center justify-between sm:justify-start gap-2 sm:gap-2.5 px-3.5 py-2.5 sm:py-0 sm:pl-0 sm:pr-2.5 sm:h-12 rounded-[10px] sm:rounded-[8px] overflow-hidden text-left transition-[background-color,transform] duration-150 enabled:active:scale-[0.98] cursor-pointer hover:bg-[var(--chip-hover)]"
                   style={{ backgroundColor: 'var(--chip-bg)' }}
                 >
                   <span
-                    className="w-14 h-14 shrink-0 flex items-center justify-center text-white"
+                    className="hidden sm:flex w-12 h-12 shrink-0 items-center justify-center text-white"
                     style={{ background: `linear-gradient(145deg, ${gFrom}, ${gTo})` }}
                   >
                     <PlaylistIcon
                       name={pl.icon}
-                      className="w-5 h-5 transition-transform duration-200 group-hover:scale-110"
+                      className="w-[18px] h-[18px] transition-transform duration-200 group-hover:scale-110"
                     />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -340,19 +340,19 @@ export function HeroBanner({
                       {pl.title}
                     </div>
                     <div className="text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                      장르 · {count}곡
+                      {count}곡
                     </div>
                   </div>
                   <span
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 opacity-0 translate-y-1.5 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-[opacity,transform] duration-200 ease-out"
+                    className="hidden sm:flex w-7 h-7 rounded-full items-center justify-center shrink-0 opacity-0 translate-y-1 scale-90 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-[opacity,transform] duration-200 ease-out"
                     style={{
                       backgroundColor: 'var(--accent)',
                       color: 'var(--accent-on)',
-                      boxShadow: '0 6px 16px rgba(0, 0, 0, 0.3)',
+                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.25)',
                     }}
                     aria-hidden="true"
                   >
-                    <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                    <Play className="w-3 h-3 fill-current ml-0.5" />
                   </span>
                 </button>
               );

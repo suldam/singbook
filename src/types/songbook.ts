@@ -10,7 +10,11 @@ export type PlaylistIconName =
   | 'heart'
   | 'moon'
   | 'flame'
-  | 'mic';
+  | 'mic'
+  | 'guitar'
+  | 'disc'
+  | 'headphones'
+  | 'film';
 
 export type PorongiMood =
   | 'idle'
