@@ -300,30 +300,22 @@ export function DetailPanel({
               </div>
             </div>
             <div>
-              <div style={{ color: 'var(--text-muted)' }}>{song.price ? '치즈 신청' : '가창 키'}</div>
+              <div style={{ color: 'var(--text-muted)' }}>치즈🧀</div>
               <div
                 className="font-semibold mt-0.5 tabular-nums"
                 style={{ color: song.price && song.price >= 5000 ? 'var(--accent)' : 'var(--text-primary)' }}
               >
-                {song.price ? `${song.price.toLocaleString()}원` : song.key ?? '원키'}
+                {song.price ? `${song.price.toLocaleString()}원` : '2,000원'}
               </div>
             </div>
             {song.difficulty && (
-              <div>
+              <div className="col-span-2">
                 <div style={{ color: 'var(--text-muted)' }}>난이도</div>
                 <div className="font-semibold mt-0.5 tracking-wider" style={{ color: 'var(--accent)' }}>
                   {'★'.repeat(Math.min(5, Math.max(1, song.difficulty)))}
                   <span style={{ color: 'var(--text-muted)', opacity: 0.35 }}>
                     {'★'.repeat(Math.max(0, 5 - song.difficulty))}
                   </span>
-                </div>
-              </div>
-            )}
-            {song.price && song.key && (
-              <div>
-                <div style={{ color: 'var(--text-muted)' }}>가창 키</div>
-                <div className="font-semibold mt-0.5 tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                  {song.key}
                 </div>
               </div>
             )}

@@ -103,7 +103,7 @@ export function TrackTable({
         <span className="text-center">#</span>
         <span>제목</span>
         {!compactDesktop && <span>장르 · 분위기</span>}
-        <span className="text-center">치즈 · 키</span>
+        <span className="text-center">치즈🧀</span>
         <span className="text-right pr-2">신청</span>
       </div>
 
@@ -203,14 +203,7 @@ export function TrackTable({
                       >
                         · {song.price.toLocaleString()}원
                       </span>
-                    ) : (
-                      song.key &&
-                      song.key !== '원키' && (
-                        <span className="md:hidden text-[11px] tabular-nums shrink-0" style={{ color: 'var(--text-muted)' }}>
-                          · {song.key}
-                        </span>
-                      )
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </div>
@@ -238,19 +231,19 @@ export function TrackTable({
                 </div>
               )}
 
-              {/* Column 4: Quiet Cheese Price or Key Indicator */}
+              {/* Column 4: Quiet Cheese Price Indicator */}
               <div
                 className="hidden md:block text-center text-xs tabular-nums whitespace-nowrap font-medium"
                 style={{
                   color:
                     song.price && song.price >= 5000
                       ? 'var(--accent)'
-                      : song.price || (song.key && song.key !== '원키')
+                      : song.price
                         ? 'var(--text-secondary)'
                         : 'var(--text-muted)',
                 }}
               >
-                {song.price ? `${song.price.toLocaleString()}원` : song.key ?? '원키'}
+                {song.price ? `${song.price.toLocaleString()}원` : '-'}
               </div>
 
               {/* Column 5: Minimal Restrained Actions with Sparkle Heart Burst */}

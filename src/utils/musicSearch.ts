@@ -26,30 +26,49 @@ interface RawItunesTrack {
   releaseDate?: string;
 }
 
+interface RawMelonSong {
+  SONGID?: string;
+  SONGNAME?: string;
+  ARTISTNAME?: string;
+  ALBUMNAME?: string;
+  ALBUMIMG?: string;
+}
+
 function upscaleArtwork(url?: string): string {
   if (!url) return '';
   return url.replace(/\d+x\d+bb(\.\w+)$/i, '600x600bb$1');
 }
 
+function decodeHtml(input: string): string {
+  return input
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\u00a0/g, ' ')
+    .trim();
+}
+
 function mapGenreToKorean(rawGenre?: string, store?: 'US' | 'JP'): string {
   const g = (rawGenre ?? '').toLowerCase();
   if (g.includes('k-pop') || g.includes('korean')) return 'K-POP';
-  if (g.includes('j-pop') || g.includes('kayokyoku')) return 'J-POP';
-  if (g.includes('anime')) return '애니송';
+  if (g.includes('j-pop') || g.includes('kayokyoku') || g.includes('anime')) return 'J-POP';
+  if (g.includes('hip-hop') || g.includes('rap')) return '랩/힙합';
   if (g.includes('ballad')) return '발라드';
-  if (g.includes('rock') || g.includes('alternative')) return '록';
   if (g.includes('r&b') || g.includes('soul')) return 'R&B';
   if (g.includes('jazz')) return '재즈';
   if (g.includes('indie')) return '인디';
-  if (g.includes('electronic') || g.includes('dance')) return '일렉트로닉';
   if (g.includes('soundtrack')) return 'OST';
-  if (g.includes('pop')) return store === 'JP' ? 'J-POP' : '팝';
+  if (g.includes('rock') || g.includes('alternative')) return store === 'JP' ? 'J-POP' : 'K-POP';
+  if (g.includes('pop')) return store === 'JP' ? 'J-POP' : 'POP';
   return rawGenre?.trim() || '기타';
 }
 
-function inferLanguage(title: string, artist: string, genre: string, store: 'US' | 'JP'): SongLanguage {
+function inferLanguage(title: string, artist: string, genre: string, store?: 'US' | 'JP'): SongLanguage {
   const combined = `${title} ${artist}`;
-  if (/[ぁ-ゔァ-ヴー]/.test(combined) || genre === 'J-POP' || genre === '애니송') return 'JP';
+  if (/[ぁ-ゔァ-ヴー\u4E00-\u9FFF]/.test(combined) || genre === 'J-POP') return 'JP';
   if (/[가-힣]/.test(combined) || genre === 'K-POP') return 'KR';
   if (store === 'JP') return 'JP';
   return 'EN';
@@ -83,9 +102,9 @@ function parseItunesResults(
   return list;
 }
 
-function fetchItunesJsonp(url: string): Promise<{ results?: RawItunesTrack[] }> {
+function fetchJsonp<T>(url: string, callbackParam = 'callback'): Promise<T> {
   return new Promise((resolve, reject) => {
-    const callbackName = `__itunesCb_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    const callbackName = `__musicCb_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const script = document.createElement('script');
     const win = window as unknown as Record<string, unknown>;
 
@@ -99,7 +118,7 @@ function fetchItunesJsonp(url: string): Promise<{ results?: RawItunesTrack[] }> 
       reject(new Error('앨범 검색 응답 시간이 초과되었습니다.'));
     }, 8000);
 
-    win[callbackName] = (data: { results?: RawItunesTrack[] }) => {
+    win[callbackName] = (data: T) => {
       window.clearTimeout(timer);
       cleanup();
       resolve(data);
@@ -111,18 +130,44 @@ function fetchItunesJsonp(url: string): Promise<{ results?: RawItunesTrack[] }> 
       reject(new Error('앨범 검색 서버에 연결하지 못했습니다.'));
     };
 
-    script.src = `${url}&callback=${callbackName}`;
+    const sep = url.includes('?') ? '&' : '?';
+    script.src = `${url}${sep}${callbackParam}=${callbackName}`;
     document.head.appendChild(script);
   });
 }
 
-async function querySingleStore(
+async function queryMelonJsonp(cleanQuery: string, limit: number): Promise<MusicSearchCandidate[]> {
+  try {
+    const url = `https://www.melon.com/search/keyword/index.json?query=${encodeURIComponent(cleanQuery)}`;
+    const data = await fetchJsonp<{ SONGCONTENTS?: RawMelonSong[] }>(url, 'jscallback');
+    const out: MusicSearchCandidate[] = [];
+    for (const s of data.SONGCONTENTS ?? []) {
+      const title = decodeHtml(s.SONGNAME ?? '');
+      const artist = decodeHtml(s.ARTISTNAME ?? '');
+      const coverUrl = (s.ALBUMIMG ?? '').replace(/\/melon\/resize\/\d+/i, '/melon/resize/500');
+      if (!title || !artist || !coverUrl) continue;
+      const language = inferLanguage(title, artist, '');
+      out.push({
+        trackId: Number(s.SONGID) || Math.floor(Math.random() * 1e9),
+        title,
+        artist,
+        album: decodeHtml(s.ALBUMNAME ?? ''),
+        coverUrl,
+        genre: language === 'JP' ? 'J-POP' : language === 'KR' ? 'K-POP' : 'POP',
+        language,
+      });
+    }
+    return out.slice(0, limit);
+  } catch {
+    return [];
+  }
+}
+
+async function querySingleItunesStore(
   cleanQuery: string,
   store: 'US' | 'JP',
   limit: number,
 ): Promise<MusicSearchCandidate[]> {
-  // Note: Apple iTunes Search API does not index music under country=KR.
-  // US and JP catalogs index Korean (Hangul), Japanese, and global tracks with official 600x600 art.
   const url = `https://itunes.apple.com/search?term=${encodeURIComponent(cleanQuery)}&media=music&entity=song&country=${store}&limit=${limit}`;
 
   try {
@@ -131,7 +176,7 @@ async function querySingleStore(
     const data = (await res.json()) as { results?: RawItunesTrack[] };
     return parseItunesResults(data.results ?? [], store);
   } catch {
-    const data = await fetchItunesJsonp(url);
+    const data = await fetchJsonp<{ results?: RawItunesTrack[] }>(url, 'callback');
     return parseItunesResults(data.results ?? [], store);
   }
 }
@@ -150,10 +195,29 @@ function dedupeCandidates(items: MusicSearchCandidate[]): MusicSearchCandidate[]
   return out;
 }
 
+async function queryServerMusicProxy(
+  cleanQuery: string,
+  limit: number,
+): Promise<MusicSearchCandidate[] | null> {
+  try {
+    const res = await fetch(
+      `/api/music-search?q=${encodeURIComponent(cleanQuery)}&limit=${limit}`,
+      { cache: 'no-store' },
+    );
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!res.ok || !contentType.includes('application/json')) return null;
+    const data = (await res.json()) as { results?: MusicSearchCandidate[] };
+    return Array.isArray(data.results) ? data.results : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Searches official Apple iTunes catalog (free, no API key required).
- * In 'ALL' mode, queries US and JP stores in parallel so Korean, Japanese, and global songs
- * all return crisp 600x600 official album artwork on the first try.
+ * Searches Korean + Japanese + Global official music catalogs:
+ * 1) Uses `/api/music-search` (NAVER VIBE + Melon + iTunes JP/US) on Cloudflare Pages & localhost
+ *    so Korean songs return real Korean titles and Japanese songs are found whether typed in Korean or Japanese.
+ * 2) Falls back cleanly to Melon JSONP + iTunes JP/US directly in the browser on static GitHub Pages.
  */
 export async function searchMusicMetadata(
   query: string,
@@ -164,23 +228,35 @@ export async function searchMusicMetadata(
   if (!clean) return [];
 
   if (country === 'ALL') {
-    const isJapanese = /[ぁ-ゔァ-ヴー]/.test(clean);
-    const primary: 'US' | 'JP' = isJapanese ? 'JP' : 'US';
-    const secondary: 'US' | 'JP' = isJapanese ? 'US' : 'JP';
+    const proxyHits = await queryServerMusicProxy(clean, limit);
+    if (proxyHits && proxyHits.length > 0) {
+      return dedupeCandidates(proxyHits).slice(0, limit);
+    }
 
-    const [a, b] = await Promise.allSettled([
-      querySingleStore(clean, primary, limit),
-      querySingleStore(clean, secondary, Math.min(4, limit)),
+    // Static fallback (e.g., GitHub Pages without Functions): Melon JSONP + iTunes JP & US
+    const hasJapanese = /[ぁ-ゔァ-ヴー\u4E00-\u9FFF]/.test(clean);
+    const hasHangul = /[가-힣]/.test(clean);
+
+    const [melonRes, jpRes, usRes] = await Promise.allSettled([
+      queryMelonJsonp(clean, limit),
+      querySingleItunesStore(clean, 'JP', limit),
+      querySingleItunesStore(clean, 'US', Math.min(4, limit)),
     ]);
 
-    const merged = [
-      ...(a.status === 'fulfilled' ? a.value : []),
-      ...(b.status === 'fulfilled' ? b.value : []),
-    ];
-    return dedupeCandidates(merged).slice(0, limit);
+    const melon = melonRes.status === 'fulfilled' ? melonRes.value : [];
+    const jp = jpRes.status === 'fulfilled' ? jpRes.value : [];
+    const us = usRes.status === 'fulfilled' ? usRes.value : [];
+
+    const ordered = hasJapanese
+      ? [...jp, ...melon, ...us]
+      : hasHangul
+        ? [...melon, ...jp, ...us]
+        : [...melon, ...us, ...jp];
+
+    return dedupeCandidates(ordered).slice(0, limit);
   }
 
-  return dedupeCandidates(await querySingleStore(clean, country, limit));
+  return dedupeCandidates(await querySingleItunesStore(clean, country, limit));
 }
 
 export async function findBestCoverForSong(
@@ -188,22 +264,23 @@ export async function findBestCoverForSong(
   artist: string,
   language: SongLanguage,
 ): Promise<MusicSearchCandidate | null> {
-  const store: 'US' | 'JP' = language === 'JP' ? 'JP' : 'US';
   const cleanTitle = title.replace(/\(.*?\)/g, '').trim();
   const cleanArtist = artist.replace(/\(.*?\)/g, '').trim();
 
-  const queries = [
-    `${cleanTitle} ${cleanArtist}`.trim(),
-    cleanTitle,
-  ];
+  const combined = `${cleanTitle} ${cleanArtist}`.trim();
+  if (combined) {
+    const proxyHits = await queryServerMusicProxy(combined, 3);
+    if (proxyHits && proxyHits.length > 0) return proxyHits[0];
+  }
 
-  for (const q of queries) {
+  const store: 'US' | 'JP' = language === 'JP' ? 'JP' : 'US';
+  for (const q of [combined, cleanTitle]) {
     if (!q) continue;
-    const hits = await querySingleStore(q, store, 3);
+    const hits = await querySingleItunesStore(q, store, 3);
     if (hits.length > 0) return hits[0];
   }
 
   const altStore: 'US' | 'JP' = store === 'JP' ? 'US' : 'JP';
-  const fallback = await querySingleStore(cleanTitle, altStore, 3);
+  const fallback = await querySingleItunesStore(cleanTitle, altStore, 3);
   return fallback[0] ?? null;
 }

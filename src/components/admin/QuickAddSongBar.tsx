@@ -59,12 +59,14 @@ export function QuickAddSongBar({
     return set;
   }, [existingSongs]);
 
+  const pendingTrackId = pending?.candidate.trackId ?? null;
+
   useEffect(() => {
-    if (pending) {
+    if (pendingTrackId !== null) {
       const raf = window.requestAnimationFrame(() => mrInputRef.current?.focus());
       return () => window.cancelAnimationFrame(raf);
     }
-  }, [pending]);
+  }, [pendingTrackId]);
 
   const runSearch = async (term: string) => {
     const trimmed = term.trim();
@@ -184,9 +186,10 @@ export function QuickAddSongBar({
       title: manualTitle.trim(),
       artist: manualArtist.trim(),
       language,
-      genres: [language === 'JP' ? 'J-POP' : language === 'KR' ? 'K-POP' : '팝'],
+      genres: [language === 'JP' ? 'J-POP' : language === 'KR' ? 'K-POP' : 'POP'],
       status: 'ready',
       key: '원키',
+      price: 2000,
       isNew: true,
       ...(manualMrUrl.trim() ? { mrUrl: manualMrUrl.trim() } : {}),
       addedAt: new Date().toISOString().slice(0, 10),
@@ -291,6 +294,7 @@ export function QuickAddSongBar({
                     <img
                       src={item.coverUrl}
                       alt={item.title}
+                      referrerPolicy="no-referrer"
                       className="w-12 h-12 rounded-[6px] object-cover shrink-0"
                       style={{ boxShadow: 'inset 0 0 0 1px var(--img-ring)' }}
                     />
@@ -469,6 +473,7 @@ export function QuickAddSongBar({
                 <img
                   src={pending.candidate.coverUrl}
                   alt={pending.title}
+                  referrerPolicy="no-referrer"
                   className="w-16 h-16 rounded-lg object-cover shrink-0"
                   style={{ boxShadow: 'inset 0 0 0 1px var(--img-ring)' }}
                 />
@@ -572,9 +577,9 @@ export function QuickAddSongBar({
                   ))}
                 </div>
 
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-[11px] font-semibold shrink-0 mr-1" style={{ color: 'var(--text-muted)' }}>
-                    치즈
+                    치즈🧀
                   </span>
                   {QUICK_PRICES.map((p) => (
                     <button
@@ -596,8 +601,32 @@ export function QuickAddSongBar({
                       {p.toLocaleString()}원
                     </button>
                   ))}
-                  <span className="text-[11px] font-semibold shrink-0 ml-2 mr-1" style={{ color: 'var(--text-muted)' }}>
-                    키
+                  <input
+                    type="number"
+                    min={0}
+                    step={100}
+                    value={pending.price}
+                    onChange={(e) => {
+                      const val = Math.max(0, Number(e.target.value) || 0);
+                      setPending({
+                        ...pending,
+                        price: val,
+                        status: val >= 5000 ? 'special' : pending.status === 'special' ? 'ready' : pending.status,
+                      });
+                    }}
+                    aria-label="치즈 금액 직접 입력"
+                    className="w-24 px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums border"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--text-primary)',
+                    }}
+                  />
+                </div>
+
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <span className="text-[11px] font-semibold shrink-0 mr-1" style={{ color: 'var(--text-muted)' }}>
+                    가창 키 (관리자용)
                   </span>
                   {QUICK_KEYS.map((k) => (
                     <button

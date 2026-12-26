@@ -433,9 +433,19 @@ export default function AdminPage({
                         <div className="text-sm font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
                           {song.title}
                         </div>
-                        <div className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
-                          {song.artist}
-                          {song.key && song.key !== '원키' ? ` · 키 ${song.key}` : ''}
+                        <div className="text-xs truncate flex items-center gap-1.5 tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                          <span className="truncate">{song.artist}</span>
+                          {song.price !== undefined && (
+                            <span
+                              className="shrink-0 font-semibold"
+                              style={{ color: song.price >= 5000 ? 'var(--accent)' : 'var(--text-secondary)' }}
+                            >
+                              · 🧀 {song.price.toLocaleString()}원
+                            </span>
+                          )}
+                          <span className="shrink-0" style={{ color: 'var(--text-secondary)' }}>
+                            · 키 {song.key || '원키'}
+                          </span>
                         </div>
                       </div>
                     </div>

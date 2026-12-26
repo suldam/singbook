@@ -26,7 +26,8 @@ interface SongEditorModalProps {
 }
 
 const KEY_PRESETS = ['원키', '+1', '+2', '+3', '+4', '-1', '-2', '-3'];
-const DEFAULT_GENRES = ['K-POP', 'J-POP', '애니송', '발라드', '밴드', '보컬로이드', '록', 'R&B', '팝', '어쿠스틱', '버튜버'];
+const PRICE_PRESETS = [2000, 5000, 10000];
+const DEFAULT_GENRES = ['K-POP', 'J-POP', '랩/힙합', '발라드', '인디', 'R&B', 'POP', 'OST', '재즈', '애교곡'];
 const DEFAULT_MOODS = ['새벽감성', '힐링', '떼창', '텐션업', '귀여움', '청량', '감성', '몽환', '시크', '고음주의'];
 
 export function SongEditorModal({
@@ -41,6 +42,10 @@ export function SongEditorModal({
   const [title, setTitle] = useState(initialSong?.title ?? '');
   const [artist, setArtist] = useState(initialSong?.artist ?? '');
   const [status, setStatus] = useState<SongStatus>(initialSong?.status ?? 'ready');
+  const [priceText, setPriceText] = useState(
+    initialSong?.price !== undefined ? String(initialSong.price) : '2000',
+  );
+  const [keyVal, setKeyVal] = useState(initialSong?.key ?? '원키');
   const [isRecommended, setIsRecommended] = useState(Boolean(initialSong?.isRecommended));
   const [note, setNote] = useState(initialSong?.note ?? '');
   const [mrUrl, setMrUrl] = useState(initialSong?.mrUrl ?? '');
@@ -49,7 +54,6 @@ export function SongEditorModal({
   // Advanced optional fields (collapsed by default so registration stays super clean!)
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [language, setLanguage] = useState<SongLanguage>(initialSong?.language ?? 'KR');
-  const [keyVal, setKeyVal] = useState(initialSong?.key ?? '원키');
   const [genresText, setGenresText] = useState((initialSong?.genres ?? ['K-POP']).join(', '));
   const [moodsText, setMoodsText] = useState((initialSong?.moods ?? []).join(', '));
   const [aliasesText, setAliasesText] = useState((initialSong?.aliases ?? []).join(', '));
@@ -120,6 +124,12 @@ export function SongEditorModal({
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const parsedPrice = priceText.trim() !== '' ? Number(priceText) : undefined;
+    const validPrice =
+      parsedPrice !== undefined && Number.isFinite(parsedPrice) && parsedPrice >= 0
+        ? Math.floor(parsedPrice)
+        : undefined;
+
     onSave({
       id: initialSong?.id ?? slugifyId(artist.trim(), title.trim()),
       title: title.trim(),
@@ -130,6 +140,8 @@ export function SongEditorModal({
       ...(aliases.length > 0 ? { aliases } : {}),
       status,
       ...(keyVal.trim() ? { key: keyVal.trim() } : {}),
+      ...(validPrice !== undefined ? { price: validPrice } : {}),
+      ...(initialSong?.difficulty !== undefined ? { difficulty: initialSong.difficulty } : {}),
       isRecommended,
       isNew,
       ...(note.trim() ? { note: note.trim() } : {}),
@@ -200,9 +212,19 @@ export function SongEditorModal({
                 }}
               >
                 {coverUrl.trim() ? (
-                  <img src={coverUrl.trim()} alt="커버" className="w-full h-full object-cover" />
+                  <img
+                    src={coverUrl.trim()}
+                    alt="커버"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
                 ) : ytPreview ? (
-                  <img src={ytPreview.thumbnailUrl} alt="썸네일" className="w-full h-full object-cover" />
+                  <img
+                    src={ytPreview.thumbnailUrl}
+                    alt="썸네일"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
                   <span>커버 없음</span>
                 )}
@@ -292,7 +314,12 @@ export function SongEditorModal({
                       style={{ boxShadow: 'inset 0 0 0 1px var(--img-ring)' }}
                       title={`${item.title} - ${item.artist}`}
                     >
-                      <img src={item.coverUrl} alt={item.title} className="w-full h-full object-cover" />
+                      <img
+                        src={item.coverUrl}
+                        alt={item.title}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
                     </button>
                   ))}
                 </div>
@@ -304,29 +331,122 @@ export function SongEditorModal({
             </div>
           )}
 
-          {/* Core 2: 1-Click Status & Recommended */}
-          <div className="space-y-2">
-            <span className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
-              어떻게 부를 수 있나요?
-            </span>
-            <div className="grid grid-cols-4 gap-1.5">
-              {(['ready', 'one_verse', 'practicing', 'special'] as SongStatus[]).map((st) => {
-                const active = status === st;
-                return (
-                  <button
-                    key={st}
-                    type="button"
-                    onClick={() => setStatus(st)}
-                    className="py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors"
+          {/* Core 2: Cheese Price + Singing Key (Admin-only) + Status */}
+          <div className="space-y-3">
+            {/* Cheese Price */}
+            <div className="space-y-1.5">
+              <span className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
+                치즈 가격 (원) 🧀
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {PRICE_PRESETS.map((p) => {
+                  const active = Number(priceText) === p;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => {
+                        setPriceText(String(p));
+                        if (p >= 5000) setStatus('special');
+                        else if (status === 'special') setStatus('ready');
+                      }}
+                      className="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer tabular-nums transition-colors"
+                      style={{
+                        backgroundColor: active ? 'var(--accent)' : 'var(--chip-bg)',
+                        color: active ? 'var(--accent-on)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {p.toLocaleString()}원
+                    </button>
+                  );
+                })}
+                <div className="relative flex-1 min-w-[120px]">
+                  <input
+                    type="number"
+                    min={0}
+                    step={100}
+                    value={priceText}
+                    onChange={(e) => setPriceText(e.target.value)}
+                    placeholder="직접 입력 (예: 2000)"
+                    aria-label="치즈 가격 직접 입력"
+                    className="w-full pl-3 pr-7 py-1.5 rounded-full text-xs font-bold tabular-nums border"
                     style={{
-                      backgroundColor: active ? 'var(--accent)' : 'var(--chip-bg)',
-                      color: active ? 'var(--accent-on)' : 'var(--text-secondary)',
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--text-primary)',
+                    }}
+                  />
+                  <span
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] pointer-events-none"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    원
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Admin-only Singing Key */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                  가창 키 <span className="text-[11px] font-normal opacity-75">(관리자 페이지 전용)</span>
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {KEY_PRESETS.map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setKeyVal(k)}
+                    className="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer"
+                    style={{
+                      backgroundColor: keyVal === k ? 'var(--text-primary)' : 'var(--chip-bg)',
+                      color: keyVal === k ? 'var(--bg-panel)' : 'var(--text-secondary)',
                     }}
                   >
-                    {STATUS_META[st].shortLabel}
+                    {k}
                   </button>
-                );
-              })}
+                ))}
+                <input
+                  type="text"
+                  value={keyVal}
+                  onChange={(e) => setKeyVal(e.target.value)}
+                  placeholder="직접 입력 (예: -2키)"
+                  aria-label="가창 키 직접 입력"
+                  className="w-24 px-2.5 py-1 rounded-full text-xs font-semibold border"
+                  style={{
+                    backgroundColor: 'var(--bg-elevated)',
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--text-primary)',
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <span className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
+                어떻게 부를 수 있나요?
+              </span>
+              <div className="grid grid-cols-4 gap-1.5">
+                {(['ready', 'one_verse', 'practicing', 'special'] as SongStatus[]).map((st) => {
+                  const active = status === st;
+                  return (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => setStatus(st)}
+                      className="py-2 rounded-lg text-xs font-bold cursor-pointer transition-colors"
+                      style={{
+                        backgroundColor: active ? 'var(--accent)' : 'var(--chip-bg)',
+                        color: active ? 'var(--accent-on)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {STATUS_META[st].shortLabel}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <button
@@ -406,7 +526,7 @@ export function SongEditorModal({
               className="w-full flex items-center justify-between py-1 text-xs font-bold cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
-              <span>세부 설정 더보기 (키 · 언어 · 장르 · 태그 · 유튜브 링크)</span>
+              <span>세부 설정 더보기 (언어 · 장르 · 태그 · 검색 별칭 · 유튜브 링크)</span>
               {showAdvanced ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
             </button>
 
@@ -451,29 +571,6 @@ export function SongEditorModal({
                       }}
                     />
                   </label>
-                </div>
-
-                {/* Key */}
-                <div className="space-y-1.5">
-                  <span className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
-                    가창 키
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {KEY_PRESETS.map((k) => (
-                      <button
-                        key={k}
-                        type="button"
-                        onClick={() => setKeyVal(k)}
-                        className="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer"
-                        style={{
-                          backgroundColor: keyVal === k ? 'var(--accent)' : 'var(--chip-bg)',
-                          color: keyVal === k ? 'var(--accent-on)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        {k}
-                      </button>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Genres */}

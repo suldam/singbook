@@ -218,12 +218,12 @@ export function RandomPickerModal({
 
               <div className="mt-3 flex items-center justify-center flex-wrap gap-1.5">
                 <StatusBadge status={picked.status} isLight={mode === 'light'} />
-                {picked.key && (
+                {picked.price && (
                   <span
                     className="text-[11px] font-medium px-2.5 py-0.5 rounded-full tabular-nums"
                     style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-secondary)' }}
                   >
-                    {picked.key}
+                    🧀 {picked.price.toLocaleString()}원
                   </span>
                 )}
               </div>
