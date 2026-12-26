@@ -71,11 +71,11 @@
     },
     {
       "id": "indie",
-      "title": "인디",
-      "subtitle": "담백하고 포근한 인디 · 어쿠스틱 선곡",
-      "icon": "guitar",
-      "gradient": ["#3A5E56", "#1A2E2A"],
-      "filter": { "genre": "인디" }
+      "title": "인디 · R&B · 재즈",
+      "subtitle": "담백하고 그루브한 인디 · R&B · 재즈 선곡",
+      "icon": "headphones",
+      "gradient": ["#5B3E78", "#251A33"],
+      "filter": { "genres": ["인디", "R&B", "재즈"] }
     },
     {
       "id": "pop",
@@ -86,28 +86,12 @@
       "filter": { "genre": "POP" }
     },
     {
-      "id": "rnb",
-      "title": "R&B",
-      "subtitle": "그루브하고 몽환적인 알앤비",
-      "icon": "headphones",
-      "gradient": ["#5B3E78", "#251A33"],
-      "filter": { "genre": "R&B" }
-    },
-    {
       "id": "ost",
       "title": "OST",
       "subtitle": "드라마 · 영화 · 애니 명곡 OST",
       "icon": "film",
       "gradient": ["#73493B", "#2E1D18"],
       "filter": { "genre": "OST" }
-    },
-    {
-      "id": "jazz",
-      "title": "재즈",
-      "subtitle": "분위기 있는 라운지 & 재즈 선곡",
-      "icon": "music",
-      "gradient": ["#5E4B3C", "#261F19"],
-      "filter": { "genre": "재즈" }
     },
     {
       "id": "special",

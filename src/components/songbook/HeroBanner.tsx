@@ -313,7 +313,7 @@ export function HeroBanner({
       {/* Genre Quick Picks Grid (Icons hidden on mobile so full genre names never truncate) */}
       {isMainAll && showQuickPicks && quickPickPlaylists.length > 0 && (
         <div className="relative z-10 px-5 sm:px-8 pb-5">
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {quickPickPlaylists.map((pl) => {
               const [gFrom, gTo] = pl.gradient ?? ['#4A4D57', '#262830'];
               const count = playlistCounts[pl.id] ?? 0;
