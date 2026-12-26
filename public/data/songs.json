@@ -1,5 +1,26 @@
 [
   {
+    "id": "로꼬-화사-hwasa-주지마-32x8",
+    "title": "주지마",
+    "artist": "로꼬, 화사(HWASA)",
+    "aliases": [
+      "건반 위의 하이에나 Part 4"
+    ],
+    "language": "KR",
+    "genres": [
+      "랩/힙합"
+    ],
+    "status": "ready",
+    "key": "-2",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/bP2g8cvO-BI?si=H1R1Tt_xSarsIGSR",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/002/447/2447879.jpg?type=r480Fll&v=20260708220013",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "김승민-경북-경산시-wm14",
     "title": "경북 경산시",
     "artist": "김승민",
