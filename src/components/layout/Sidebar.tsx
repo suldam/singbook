@@ -6,6 +6,7 @@ import {
   Library,
   Moon,
   Search,
+  Shuffle,
   Sparkles,
   Sun,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ interface SidebarProps {
   favoritesCount: number;
   mode: ThemeMode;
   onSelectPlaylist: (id: string) => void;
+  onOpenRandom: () => void;
   onFocusSearch: () => void;
   onToggleTheme: () => void;
   onOpenRules: () => void;
@@ -31,6 +33,7 @@ export function Sidebar({
   favoritesCount,
   mode,
   onSelectPlaylist,
+  onOpenRandom,
   onFocusSearch,
   onToggleTheme,
   onOpenRules,
@@ -56,6 +59,16 @@ export function Sidebar({
         >
           <Home className="w-5 h-5 shrink-0" />
           <span>홈 · 전체 노래책</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenRandom}
+          className="w-full flex items-center gap-3.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer hover:bg-[var(--bg-hover)]"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          <Shuffle className="w-5 h-5 shrink-0" style={{ color: 'var(--accent)' }} />
+          <span>랜덤 뽑기</span>
         </button>
 
         <button

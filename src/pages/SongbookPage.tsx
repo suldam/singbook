@@ -9,7 +9,6 @@ import type {
 import { copyTextToClipboard, formatCopyToast, formatRequestText } from '../utils/clipboard';
 import { matchesPlaylistFilter, matchesSearch, sortSongs } from '../utils/search';
 import { Toast } from '../components/common/Toast';
-import { BottomActionBar } from '../components/layout/BottomActionBar';
 import { DetailPanel } from '../components/layout/DetailPanel';
 import { MobileNav } from '../components/layout/MobileNav';
 import { Sidebar } from '../components/layout/Sidebar';
@@ -253,6 +252,7 @@ export function SongbookPage({
           favoritesCount={favoriteIds.length}
           mode={mode}
           onSelectPlaylist={handleSelectPlaylist}
+          onOpenRandom={() => setRandomOpen(true)}
           onFocusSearch={handleFocusSearch}
           onToggleTheme={onToggleTheme}
           onOpenRules={() => setGuideModal('homework')}
@@ -283,7 +283,6 @@ export function SongbookPage({
               hasLocalDraft={hasLocalDraft}
               showQuickPicks={!hasActiveFilters}
               onSelectPlaylist={handleSelectPlaylist}
-              onOpenRandom={() => setRandomOpen(true)}
               onOpenHomework={() => setGuideModal('homework')}
               onOpenGuide={() => setGuideModal('guide')}
               onShareUrl={handleShareUrl}
@@ -341,23 +340,6 @@ export function SongbookPage({
           />
         )}
       </div>
-
-      {/* Desktop Spotify Player Deck */}
-      <BottomActionBar
-        song={selectedSong}
-        requestFormats={profile.requestFormats}
-        activeFormatId={activeFormatId}
-        copied={Boolean(selectedSong && copiedSongId === selectedSong.id)}
-        isFavorite={Boolean(selectedSong && isFavorite(selectedSong.id))}
-        detailOpen={detailOpen}
-        mode={mode}
-        onSelectFormat={setActiveFormatId}
-        onCopy={handleCopySong}
-        onToggleFavorite={handleToggleFavoriteWithToast}
-        onPreviewYoutube={(song) => setPreviewSong(song)}
-        onOpenRandom={() => setRandomOpen(true)}
-        onToggleDetail={() => setDetailOpen((prev) => !prev)}
-      />
 
       {/* Mobile Bottom Tab Navigation */}
       <MobileNav

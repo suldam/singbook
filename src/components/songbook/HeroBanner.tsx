@@ -6,7 +6,6 @@ import {
   Moon,
   Play,
   Share2,
-  Shuffle,
   Sparkles,
   Sun,
 } from 'lucide-react';
@@ -25,7 +24,6 @@ interface HeroBannerProps {
   hasLocalDraft: boolean;
   showQuickPicks: boolean;
   onSelectPlaylist: (id: string) => void;
-  onOpenRandom: () => void;
   onOpenHomework: () => void;
   onOpenGuide: () => void;
   onShareUrl: () => void;
@@ -46,7 +44,6 @@ export function HeroBanner({
   hasLocalDraft,
   showQuickPicks,
   onSelectPlaylist,
-  onOpenRandom,
   onOpenHomework,
   onOpenGuide,
   onShareUrl,
@@ -253,34 +250,8 @@ export function HeroBanner({
         </div>
       </div>
 
-      {/* Action Bar: Shuffle + BIG Prominent "숙제곡 신청하기" CTA + Share */}
+      {/* Action Bar: Prominent "숙제곡 신청하기" + "일반 신청 안내" + Share */}
       <div className="relative z-10 px-5 sm:px-8 pt-5 pb-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onOpenRandom}
-          disabled={filteredCount === 0}
-          title="오늘 뭐 부르지? 랜덤 1곡 뽑기"
-          aria-label="오늘 뭐 부르지? 랜덤 1곡 뽑기"
-          className="group w-[52px] h-[52px] rounded-full flex items-center justify-center shrink-0 transition-[transform,box-shadow] duration-200 hover:scale-[1.06] enabled:active:scale-[0.96] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-          style={{
-            backgroundColor: 'var(--accent)',
-            color: 'var(--accent-on)',
-            boxShadow: 'var(--shadow-glow)',
-          }}
-        >
-          <Shuffle className="w-5 h-5 stroke-[2.5] transition-transform duration-300 group-hover:rotate-12" />
-        </button>
-
-        <button
-          type="button"
-          onClick={onOpenRandom}
-          disabled={filteredCount === 0}
-          className="text-sm font-bold transition-colors cursor-pointer hover:underline disabled:opacity-40 mr-1"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          랜덤 뽑기
-        </button>
-
         {/* Large, Unmistakable Prominent Homework Request Button */}
         <button
           type="button"
