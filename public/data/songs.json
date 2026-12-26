@@ -3,17 +3,18 @@
     "id": "이하이-어려워-ehs4",
     "title": "어려워",
     "artist": "이하이",
-    "aliases": [
-      "이하이 어려워",
-      "4 ONLY"
-    ],
     "language": "KR",
     "genres": [
       "발라드"
     ],
+    "aliases": [
+      "이하이 어려워",
+      "4 ONLY"
+    ],
     "status": "ready",
     "key": "원키",
     "price": 2000,
+    "difficulty": 3,
     "isRecommended": false,
     "isNew": true,
     "mrUrl": "https://youtu.be/N5t6kIz_3Lg?si=ve6Twplt05FcinYs",
@@ -24,19 +25,20 @@
     "id": "에이토-향수-z275",
     "title": "향수 (香水)",
     "artist": "에이토",
+    "language": "JP",
+    "genres": [
+      "J-POP"
+    ],
     "aliases": [
       "에이토 향수",
       "香水",
       "瑛人",
       "香水 - Single"
     ],
-    "language": "JP",
-    "genres": [
-      "J-POP"
-    ],
     "status": "ready",
     "key": "+1",
     "price": 2000,
+    "difficulty": 2,
     "isRecommended": false,
     "isNew": true,
     "mrUrl": "https://youtu.be/UJaQ3puXnfk?si=BuvfncuVfF3noE7U",
