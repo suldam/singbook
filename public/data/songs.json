@@ -5813,22 +5813,23 @@
   },
   {
     "id": "IRIS OUT(1절만)-요네즈 켄시",
-    "title": "IRIS OUT(1절만)",
+    "title": "IRIS OUT (1절만)",
     "artist": "요네즈 켄시",
-    "aliases": [
-      "1절만"
-    ],
     "language": "JP",
     "genres": [
       "J-POP"
     ],
-    "status": "ready",
+    "aliases": [
+      "1절만"
+    ],
+    "status": "one_verse",
     "key": "원키",
     "price": 2000,
     "difficulty": 4,
     "isRecommended": false,
     "isNew": false,
     "mrUrl": "https://youtu.be/cJ09vFettds?si=vzL165GCPghfNqIz",
-    "coverUrl": "https://image.bugsm.co.kr/album/images/200/387421/38742130.jpg?version=20260105184830"
+    "coverUrl": "https://image.bugsm.co.kr/album/images/200/387421/38742130.jpg?version=20260105184830",
+    "addedAt": "2026-12-26"
   }
 ]
