@@ -7,6 +7,7 @@ import {
   FileSpreadsheet,
   ImagePlus,
   Loader2,
+  Lock,
   Music2,
   Palette,
   Pencil,
@@ -22,6 +23,7 @@ import { findBestCoverForSong } from '../utils/musicSearch';
 import { matchesSearch } from '../utils/search';
 import { CoverThumbnail } from '../components/common/CoverThumbnail';
 import { Toast } from '../components/common/Toast';
+import { AdminLockScreen } from '../components/admin/AdminLockScreen';
 import { BulkCsvPanel } from '../components/admin/BulkCsvPanel';
 import { GitHubPublishPanel } from '../components/admin/GitHubPublishPanel';
 import { ProfileThemePanel } from '../components/admin/ProfileThemePanel';
@@ -40,6 +42,8 @@ interface AdminPageProps {
 
 type AdminTab = 'songs' | 'csv' | 'profile' | 'publish';
 
+const ADMIN_UNLOCK_KEY = 'vtuber_songbook_admin_unlocked_v1';
+
 export default function AdminPage({
   profile,
   songs,
@@ -48,6 +52,12 @@ export default function AdminPage({
   onClearDraft,
   onGoViewer,
 }: AdminPageProps) {
+  const expectedHash = profile.adminPassHash?.trim() ?? '';
+  const [unlocked, setUnlocked] = useState<boolean>(() => {
+    if (!expectedHash) return true;
+    return sessionStorage.getItem(ADMIN_UNLOCK_KEY) === expectedHash;
+  });
+
   const [tab, setTab] = useState<AdminTab>('songs');
   const [query, setQuery] = useState('');
   const [editingSong, setEditingSong] = useState<Song | null | undefined>(undefined);
@@ -153,6 +163,20 @@ export default function AdminPage({
     { id: 'publish', label: '무료 배포 · 저장', icon: <CloudUpload className="w-4 h-4" /> },
   ];
 
+  if (expectedHash && !unlocked) {
+    return (
+      <AdminLockScreen
+        vtuberName={profile.name}
+        expectedHash={expectedHash}
+        onUnlock={() => {
+          sessionStorage.setItem(ADMIN_UNLOCK_KEY, expectedHash);
+          setUnlocked(true);
+        }}
+        onGoViewer={onGoViewer}
+      />
+    );
+  }
+
   return (
     <div
       className="min-h-screen flex flex-col"
@@ -190,6 +214,21 @@ export default function AdminPage({
           </div>
 
           <div className="flex items-center gap-2">
+            {expectedHash && (
+              <button
+                type="button"
+                onClick={() => {
+                  sessionStorage.removeItem(ADMIN_UNLOCK_KEY);
+                  setUnlocked(false);
+                }}
+                title="관리자 화면 잠그기"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold cursor-pointer hover:bg-[var(--chip-hover)]"
+                style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-secondary)' }}
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>잠금</span>
+              </button>
+            )}
             {hasLocalDraft && (
               <button
                 type="button"

@@ -90,6 +90,7 @@ export interface VtuberProfile {
   avatarUrl: string;
   bannerUrl?: string;
   favoritesCoverUrl?: string;
+  adminPassHash?: string;
   copyToastTemplate: string;
   theme: {
     defaultMode: ThemeMode;
