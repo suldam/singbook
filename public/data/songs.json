@@ -1,5 +1,68 @@
 [
   {
+    "id": "christopher-bad-c5jh",
+    "title": "Bad",
+    "artist": "Christopher",
+    "aliases": [
+      "Under The Surface"
+    ],
+    "language": "EN",
+    "genres": [
+      "R&B"
+    ],
+    "status": "ready",
+    "key": "원키",
+    "price": 2000,
+    "difficulty": 4,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/_69DloxzG6U?si=xiCABMd-YXg391Hn",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/002/445/2445254.jpg?type=r480Fll&v=20240129165546",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "id": "시나몬즈x이브닝-시네마-summertime-wovq",
+    "title": "summertime",
+    "artist": "시나몬즈X이브닝 시네마",
+    "aliases": [
+      "cinnamons,evening cinema"
+    ],
+    "language": "EN",
+    "genres": [
+      "POP"
+    ],
+    "status": "ready",
+    "key": "+2",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/GoJ8Yi8ULRw?si=dE863LU3IdbIEymb",
+    "coverUrl": "https://cdnimg.melon.co.kr/cm2/album/images/114/98/092/11498092_20240527140203.jpg/melon/resize/500",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "id": "콜렉티브아츠-collective-arts-윤지영-나의-그늘-us9q",
+    "title": "나의 그늘",
+    "artist": "콜렉티브아츠(Collective Arts), 윤지영",
+    "aliases": [
+      "Note #2"
+    ],
+    "language": "KR",
+    "genres": [
+      "인디"
+    ],
+    "status": "ready",
+    "key": "+3",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/AxstgQ0o4PY?si=rkCXD9JGKQKQWr1h",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/002/115/2115622.jpg?type=r480Fll&v=20230804183040",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "이하이-어려워-ehs4",
     "title": "어려워",
     "artist": "이하이",
