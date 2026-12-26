@@ -1,5 +1,27 @@
 [
   {
+    "id": "d-ark-디아크-genius-feat-창모-ish7",
+    "title": "GENIUS (Feat. 창모)",
+    "artist": "D.Ark(디아크)",
+    "aliases": [
+      "GENIUS",
+      "EP1 GENIUS"
+    ],
+    "language": "KR",
+    "genres": [
+      "랩/힙합"
+    ],
+    "status": "ready",
+    "key": "+1",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/73aXzyGNVWw?si=ibdqHLkLkfcYEzMl",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/005/834/5834329.jpg?type=r480Fll&v=20230331130549",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "디핵-d-hack-pateko-파테코-ohayo-my-night-no5m",
     "title": "OHAYO MY NIGHT",
     "artist": "디핵(D-Hack), PATEKO(파테코)",
