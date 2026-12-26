@@ -11,15 +11,43 @@
     "secondaryColor": "#9B7BF7"
   },
   "links": [
-    { "label": "치지직", "type": "chzzk", "url": "https://chzzk.naver.com/b3f6e84450055948f1e9faea3fa6f870" },
-    { "label": "유튜브", "type": "youtube", "url": "https://www.youtube.com/@Sul_damm" },
-    { "label": "X (@suldam)", "type": "x", "url": "https://x.com/Suldam_" },
-    { "label": "팬카페", "type": "cafe", "url": "https://cafe.naver.com/suldamm" }
+    {
+      "label": "치지직",
+      "type": "chzzk",
+      "url": "https://chzzk.naver.com/b3f6e84450055948f1e9faea3fa6f870"
+    },
+    {
+      "label": "유튜브",
+      "type": "youtube",
+      "url": "https://www.youtube.com/@Sul_damm"
+    },
+    {
+      "label": "X (@suldam)",
+      "type": "x",
+      "url": "https://x.com/Suldam_"
+    },
+    {
+      "label": "팬카페",
+      "type": "cafe",
+      "url": "https://cafe.naver.com/suldamm"
+    }
   ],
   "requestFormats": [
-    { "id": "chat", "label": "채팅 신청", "template": "!신청 {artist} - {title}" },
-    { "id": "donate", "label": "치즈 후원", "template": "[노래신청] {title} - {artist}" },
-    { "id": "simple", "label": "곡명만", "template": "{title} - {artist}" }
+    {
+      "id": "chat",
+      "label": "채팅 신청",
+      "template": "!신청 {artist} - {title}"
+    },
+    {
+      "id": "donate",
+      "label": "치즈 후원",
+      "template": "[노래신청] {title} - {artist}"
+    },
+    {
+      "id": "simple",
+      "label": "곡명만",
+      "template": "{title} - {artist}"
+    }
   ],
   "rules": [
     "노래책 신청: 기본 2,000치즈 · 고음곡 5,000치즈 · 애교곡 10,000치즈",
@@ -34,7 +62,10 @@
       "title": "전체 노래책",
       "subtitle": "담이와 포롱이의 모든 레퍼토리",
       "icon": "music",
-      "gradient": ["#3B3D46", "#23252C"],
+      "gradient": [
+        "#3B3D46",
+        "#23252C"
+      ],
       "filter": {}
     },
     {
@@ -42,64 +73,108 @@
       "title": "K-POP",
       "subtitle": "설담의 대표 K-POP 노래 모음",
       "icon": "sparkles",
-      "gradient": ["#8E3A63", "#3B1C2D"],
-      "filter": { "genre": "K-POP" }
+      "gradient": [
+        "#8E3A63",
+        "#3B1C2D"
+      ],
+      "filter": {
+        "genre": "K-POP"
+      }
     },
     {
       "id": "hiphop",
       "title": "랩 · 힙합",
       "subtitle": "텐션 올리는 리듬감 있는 랩 & 힙합",
       "icon": "flame",
-      "gradient": ["#6E3040", "#2B171D"],
-      "filter": { "genre": "랩/힙합" }
+      "gradient": [
+        "#6E3040",
+        "#2B171D"
+      ],
+      "filter": {
+        "genre": "랩/힙합"
+      }
     },
     {
       "id": "ballad",
       "title": "발라드",
       "subtitle": "잔잔하고 촉촉한 감성 발라드",
       "icon": "moon",
-      "gradient": ["#3B4272", "#1B1E34"],
-      "filter": { "genre": "발라드" }
+      "gradient": [
+        "#3B4272",
+        "#1B1E34"
+      ],
+      "filter": {
+        "genre": "발라드"
+      }
     },
     {
       "id": "jpop",
       "title": "J-POP",
       "subtitle": "청량한 일본 밴드 사운드와 감성 J-POP",
       "icon": "mic",
-      "gradient": ["#7C3A5A", "#2C1824"],
-      "filter": { "genre": "J-POP" }
+      "gradient": [
+        "#7C3A5A",
+        "#2C1824"
+      ],
+      "filter": {
+        "genre": "J-POP"
+      }
     },
     {
       "id": "indie",
       "title": "인디 · R&B · 재즈",
       "subtitle": "담백하고 그루브한 인디 · R&B · 재즈 선곡",
       "icon": "headphones",
-      "gradient": ["#5B3E78", "#251A33"],
-      "filter": { "genres": ["인디", "R&B", "재즈"] }
+      "gradient": [
+        "#5B3E78",
+        "#251A33"
+      ],
+      "filter": {
+        "genres": [
+          "인디",
+          "R&B",
+          "재즈"
+        ]
+      }
     },
     {
       "id": "pop",
       "title": "POP",
       "subtitle": "세련된 해외 팝송 모음",
       "icon": "disc",
-      "gradient": ["#36527A", "#19263B"],
-      "filter": { "genre": "POP" }
+      "gradient": [
+        "#36527A",
+        "#19263B"
+      ],
+      "filter": {
+        "genre": "POP"
+      }
     },
     {
       "id": "ost",
       "title": "OST",
       "subtitle": "드라마 · 영화 · 애니 명곡 OST",
       "icon": "film",
-      "gradient": ["#73493B", "#2E1D18"],
-      "filter": { "genre": "OST" }
+      "gradient": [
+        "#73493B",
+        "#2E1D18"
+      ],
+      "filter": {
+        "genre": "OST"
+      }
     },
     {
       "id": "special",
       "title": "스페셜 · 애교곡",
       "subtitle": "5,000~10,000치즈 스페셜 & 애교곡",
       "icon": "heart",
-      "gradient": ["#9A456F", "#381B2B"],
-      "filter": { "status": "special" }
+      "gradient": [
+        "#9A456F",
+        "#381B2B"
+      ],
+      "filter": {
+        "status": "special"
+      }
     }
   ]
 }
