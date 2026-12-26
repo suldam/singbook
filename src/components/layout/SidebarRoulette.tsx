@@ -287,8 +287,52 @@ export function SidebarRoulette({
           </div>
         )}
 
-        {/* 60fps Vertical Moving Reel */}
-        {reel.length > 0 ? (
+        {/* 60fps Vertical Moving Reel (Mystery `?` slots when idle before first spin) */}
+        {phase === 'idle' ? (
+          <div className="h-full flex flex-col justify-center">
+            {[-1, 0, 1].map((offset) => {
+              const isCenter = offset === 0;
+              return (
+                <div
+                  key={offset}
+                  className="flex items-center gap-2.5 px-3 shrink-0"
+                  style={{
+                    height: `${ROW_HEIGHT}px`,
+                    opacity: isCenter ? 1 : 0.35,
+                  }}
+                >
+                  <div
+                    className="w-9 h-9 rounded-[7px] shrink-0 flex items-center justify-center font-display text-base font-extrabold"
+                    style={{
+                      backgroundColor: isCenter
+                        ? 'rgba(var(--accent-rgb), 0.16)'
+                        : 'var(--chip-bg)',
+                      color: isCenter ? 'var(--accent)' : 'var(--text-muted)',
+                    }}
+                  >
+                    ?
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div
+                      className="text-[13px] font-extrabold tracking-widest leading-tight"
+                      style={{
+                        color: isCenter ? 'var(--accent)' : 'var(--text-muted)',
+                      }}
+                    >
+                      {isCenter ? '? ? ?' : '· · ·'}
+                    </div>
+                    <div
+                      className="text-[11px] truncate leading-tight mt-0.5"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {isCenter ? '룰렛을 돌려 랜덤 곡 뽑기' : '???'}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : reel.length > 0 ? (
           <div
             key={`drum-${spinId}`}
             className="absolute inset-x-0 top-1/2 flex flex-col will-change-transform"

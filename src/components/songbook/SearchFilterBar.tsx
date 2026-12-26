@@ -6,6 +6,8 @@ interface SearchFilterBarProps {
   searchInputRef?: RefObject<HTMLInputElement | null>;
   query: string;
   onQueryChange: (val: string) => void;
+  difficultyFilter: number | null;
+  onDifficultyChange: (val: number | null) => void;
   moodFilter: string | null;
   onMoodChange: (val: string | null) => void;
   sortBy: SortOption;
@@ -14,6 +16,8 @@ interface SearchFilterBarProps {
   hasActiveFilters: boolean;
   onResetFilters: () => void;
 }
+
+const DIFFICULTY_LEVELS = [1, 2, 3, 4, 5] as const;
 
 const SORT_OPTIONS: Array<{ value: SortOption; label: string; desc: string }> = [
   { value: 'recommended', label: '추천 · 신곡순', desc: '최근 추가곡 우선' },
@@ -26,6 +30,8 @@ export function SearchFilterBar({
   searchInputRef,
   query,
   onQueryChange,
+  difficultyFilter,
+  onDifficultyChange,
   moodFilter,
   onMoodChange,
   sortBy,
@@ -62,7 +68,7 @@ export function SearchFilterBar({
 
   return (
     <div
-      className="sticky top-0 z-20 px-5 sm:px-8 py-3 backdrop-blur-xl transition-shadow duration-200"
+      className="sticky top-0 z-20 px-5 sm:px-8 py-3 space-y-2.5 backdrop-blur-xl transition-shadow duration-200"
       style={{
         backgroundColor: elevated ? 'var(--glass-bar)' : 'transparent',
         boxShadow: elevated ? '0 8px 24px rgba(0, 0, 0, 0.12)' : 'none',
@@ -214,6 +220,46 @@ export function SearchFilterBar({
             )}
           </div>
         </div>
+      </div>
+
+      {/* Dedicated Clean Difficulty Filter Buttons */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span
+          className="text-[11px] font-bold mr-1 shrink-0 select-none"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          난이도
+        </span>
+        <button
+          type="button"
+          onClick={() => onDifficultyChange(null)}
+          className="px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 hover:bg-[var(--chip-hover)]"
+          style={{
+            backgroundColor: difficultyFilter === null ? 'var(--text-primary)' : 'var(--chip-bg)',
+            color: difficultyFilter === null ? 'var(--bg-panel)' : 'var(--text-secondary)',
+          }}
+        >
+          전체
+        </button>
+        {DIFFICULTY_LEVELS.map((lv) => {
+          const active = difficultyFilter === lv;
+          return (
+            <button
+              key={lv}
+              type="button"
+              onClick={() => onDifficultyChange(active ? null : lv)}
+              aria-pressed={active}
+              aria-label={`난이도 ${lv}단계`}
+              className="px-2.5 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 hover:bg-[var(--chip-hover)]"
+              style={{
+                backgroundColor: active ? 'var(--accent)' : 'var(--chip-bg)',
+                color: active ? 'var(--accent-on)' : 'var(--accent)',
+              }}
+            >
+              {'★'.repeat(lv)}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

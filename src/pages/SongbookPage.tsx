@@ -50,6 +50,7 @@ export function SongbookPage({
 }: SongbookPageProps) {
   const [activePlaylistId, setActivePlaylistId] = useState<string>(initialPlaylistId || 'all');
   const [query, setQuery] = useState<string>(initialQuery || '');
+  const [difficultyFilter, setDifficultyFilter] = useState<number | null>(null);
   const [moodFilter, setMoodFilter] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<SortOption>('recommended');
 
@@ -123,6 +124,9 @@ export function SongbookPage({
       list = list.filter((s) => matchesPlaylistFilter(s, activePlaylist.filter));
     }
 
+    if (difficultyFilter !== null) {
+      list = list.filter((s) => s.difficulty === difficultyFilter);
+    }
     if (moodFilter) {
       list = list.filter(
         (s) => (s.moods ?? []).includes(moodFilter) || s.genres.includes(moodFilter),
@@ -138,6 +142,7 @@ export function SongbookPage({
     isFavoritesView,
     favoriteIds,
     activePlaylist,
+    difficultyFilter,
     moodFilter,
     query,
     sortBy,
@@ -148,15 +153,18 @@ export function SongbookPage({
     [songs, selectedSongId],
   );
 
-  const hasActiveFilters = Boolean(query.trim()) || moodFilter !== null;
+  const hasActiveFilters =
+    Boolean(query.trim()) || difficultyFilter !== null || moodFilter !== null;
 
   const handleResetFilters = useCallback(() => {
     setQuery('');
+    setDifficultyFilter(null);
     setMoodFilter(null);
   }, []);
 
   const handleSelectPlaylist = useCallback((id: string) => {
     setActivePlaylistId(id);
+    setDifficultyFilter(null);
     setMoodFilter(null);
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -284,7 +292,7 @@ export function SongbookPage({
               recommendedCount={recommendedCount}
               mode={mode}
               hasLocalDraft={hasLocalDraft}
-              showQuickPicks={!hasActiveFilters}
+              showQuickPicks={!query.trim()}
               onSelectPlaylist={handleSelectPlaylist}
               onOpenHomework={() => setGuideModal('homework')}
               onOpenGuide={() => setGuideModal('guide')}
@@ -298,6 +306,8 @@ export function SongbookPage({
               searchInputRef={searchInputRef}
               query={query}
               onQueryChange={setQuery}
+              difficultyFilter={difficultyFilter}
+              onDifficultyChange={setDifficultyFilter}
               moodFilter={moodFilter}
               onMoodChange={setMoodFilter}
               sortBy={sortBy}
