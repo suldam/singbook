@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, Info, Shuffle, Sparkles } from 'lucide-react';
 import type { Song, ThemeMode } from '../../types/songbook';
 import { CoverThumbnail } from '../common/CoverThumbnail';
-import { PorongiSticker } from '../common/PorongiSticker';
 
 interface SidebarRouletteProps {
   pool: Song[];
@@ -14,7 +13,7 @@ interface SidebarRouletteProps {
 
 type DrumPhase = 'idle' | 'ready' | 'spinning' | 'landed';
 
-const ROW_HEIGHT = 48;
+const ROW_HEIGHT = 54;
 const WINNER_INDEX = 22;
 const REEL_LENGTH = 26;
 const SPIN_DURATION_MS = 2400;
@@ -124,7 +123,7 @@ export function SidebarRoulette({
 
   const isSpinning = phase === 'ready' || phase === 'spinning';
   const isLanded = phase === 'landed';
-  const activeSlot = phase === 'idle' ? 1 : phase === 'ready' ? 0 : WINNER_INDEX;
+  const activeSlot = phase === 'idle' ? 2 : phase === 'ready' ? 0 : WINNER_INDEX;
   const currentSong = reel[activeSlot] ?? reel[0] ?? null;
   const translateY = -(ROW_HEIGHT / 2 + activeSlot * ROW_HEIGHT);
 
@@ -145,37 +144,22 @@ export function SidebarRoulette({
         boxShadow: mode === 'light' ? '0 1px 2px rgba(0,0,0,0.04)' : undefined,
       }}
     >
-      {/* Roulette Header */}
+      {/* Roulette Header (Clean Typography, No Sticker Icon) */}
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          <span
-            key={isSpinning ? `spin-${spinId}` : `idle-${spinId}-${phase}`}
-            className={`w-6 h-6 rounded-full overflow-hidden shrink-0 flex items-center justify-center ${
-              isSpinning
-                ? 'animate-spin-wobble'
-                : isLanded
-                  ? 'animate-porongi-squish'
-                  : ''
-            }`}
-            style={{ background: 'radial-gradient(circle at 35% 30%, #fff8fc, #ead9f6)' }}
-          >
-            <PorongiSticker mood={isSpinning ? 'bonk' : isLanded ? 'party' : 'idle'} className="w-5 h-5" />
-          </span>
-          <div className="min-w-0">
-            <div className="text-xs font-extrabold flex items-center gap-1 leading-tight" style={{ color: 'var(--text-primary)' }}>
-              <span>랜덤 룰렛</span>
-              {isLanded && (
-                <Sparkles className="w-3 h-3 animate-sparkle-float shrink-0" style={{ color: 'var(--accent)' }} />
-              )}
-            </div>
-            <div className="text-[10px] truncate tabular-nums" style={{ color: 'var(--text-muted)' }}>
-              {poolLabel} · {pool.length}곡
-            </div>
+        <div className="min-w-0">
+          <div className="text-[13px] font-extrabold flex items-center gap-1.5 leading-tight" style={{ color: 'var(--text-primary)' }}>
+            <span>랜덤 룰렛</span>
+            {isLanded && (
+              <Sparkles className="w-3.5 h-3.5 animate-sparkle-float shrink-0" style={{ color: 'var(--accent)' }} />
+            )}
+          </div>
+          <div className="text-[11px] truncate tabular-nums mt-0.5" style={{ color: 'var(--text-muted)' }}>
+            {poolLabel} · {pool.length}곡
           </div>
         </div>
 
         <span
-          className="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 transition-colors"
+          className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shrink-0 transition-colors"
           style={{
             backgroundColor: isLanded
               ? 'var(--accent)'
@@ -193,7 +177,7 @@ export function SidebarRoulette({
         </span>
       </div>
 
-      {/* Vertical Slot-Machine Drum Window */}
+      {/* Tall Vertical Slot-Machine Drum Window (Shows 4-5 rows for rich roulette feel) */}
       <div
         role="button"
         tabIndex={0}
@@ -205,7 +189,7 @@ export function SidebarRoulette({
           }
         }}
         title="클릭해서 랜덤 룰렛 돌리기"
-        className="relative h-[120px] rounded-xl overflow-hidden cursor-pointer border select-none"
+        className="relative h-[216px] rounded-xl overflow-hidden cursor-pointer border select-none"
         style={{
           backgroundColor: 'var(--bg-panel-alt)',
           borderColor: isLanded
@@ -217,23 +201,23 @@ export function SidebarRoulette({
       >
         {/* Top & Bottom Cylindrical Drum Fade Masks */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-8 z-20"
+          className="pointer-events-none absolute inset-x-0 top-0 h-14 z-20"
           style={{
-            background: 'linear-gradient(180deg, var(--bg-panel-alt) 10%, transparent 100%)',
+            background: 'linear-gradient(180deg, var(--bg-panel-alt) 12%, transparent 100%)',
           }}
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-8 z-20"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 z-20"
           style={{
-            background: 'linear-gradient(0deg, var(--bg-panel-alt) 10%, transparent 100%)',
+            background: 'linear-gradient(0deg, var(--bg-panel-alt) 12%, transparent 100%)',
           }}
           aria-hidden="true"
         />
 
         {/* Center Selection Window Band + Side Pointer Ticks */}
         <div
-          className="pointer-events-none absolute inset-x-1.5 top-1/2 -translate-y-1/2 h-[48px] rounded-lg z-10 transition-all duration-300"
+          className="pointer-events-none absolute inset-x-1.5 top-1/2 -translate-y-1/2 h-[54px] rounded-lg z-10 transition-all duration-300"
           style={{
             backgroundColor: isLanded
               ? 'rgba(var(--accent-rgb), 0.14)'
@@ -317,18 +301,27 @@ export function SidebarRoulette({
             }}
           >
             {reel.map((song, idx) => {
-              const isSelected = idx === activeSlot && !isSpinning;
+              const dist = Math.abs(idx - activeSlot);
+              const isSelected = dist === 0 && !isSpinning;
+              const rowOpacity = isSpinning
+                ? 0.92
+                : dist === 0
+                  ? 1
+                  : dist === 1
+                    ? 0.55
+                    : 0.25;
+
               return (
                 <div
                   key={`${spinId}-${idx}`}
-                  className="flex items-center gap-2 px-3 shrink-0"
+                  className="flex items-center gap-2.5 px-3 shrink-0"
                   style={{
                     height: `${ROW_HEIGHT}px`,
-                    opacity: isSpinning ? 0.92 : isSelected ? 1 : 0.42,
+                    opacity: rowOpacity,
                     transition: 'opacity 250ms ease',
                   }}
                 >
-                  <div className="w-8 h-8 rounded-[6px] overflow-hidden shrink-0">
+                  <div className="w-9 h-9 rounded-[7px] overflow-hidden shrink-0">
                     <CoverThumbnail song={song} size="sm" />
                   </div>
                   <div className="min-w-0 flex-1">
