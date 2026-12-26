@@ -45,7 +45,7 @@ export function Sidebar({
   onInspectSong,
 }: SidebarProps) {
   return (
-    <aside className="hidden lg:flex flex-col w-[264px] shrink-0 gap-2 h-full min-h-0 select-none">
+    <aside className="hidden lg:flex flex-col w-[304px] xl:w-[316px] shrink-0 gap-2 h-full min-h-0 select-none">
       {/* Top Navigation Card (Home + Search + Prominent Homework CTA) */}
       <div
         className="rounded-xl px-3 py-2.5 space-y-1"
@@ -192,74 +192,9 @@ export function Sidebar({
               );
             })}
         </nav>
-
-        {/* Artist Profile & Theme Switcher Footer */}
-        <div
-          className="px-3.5 py-3 border-t space-y-2.5 shrink-0"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => onSelectPlaylist('all')}
-              className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group"
-            >
-              <span
-                className="w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-white"
-                style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)' }}
-              >
-                <img
-                  src={profile.avatarUrl}
-                  alt={profile.name}
-                  className="w-full h-full object-cover"
-                />
-              </span>
-              <div className="min-w-0">
-                <div className="text-xs font-bold truncate group-hover:underline" style={{ color: 'var(--text-primary)' }}>
-                  {profile.name}
-                </div>
-                <div className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
-                  {profile.handle}
-                </div>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              title={mode === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
-              aria-label="테마 모드 전환"
-              className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer hover:bg-[var(--chip-hover)]"
-              style={{
-                backgroundColor: 'var(--chip-bg)',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              {mode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          </div>
-
-          {profile.links.length > 0 && (
-            <div className="flex flex-wrap gap-x-3 gap-y-1">
-              {profile.links.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-0.5 text-[11px] font-medium transition-colors hover:underline"
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  <span>{link.label}</span>
-                  <ExternalLink className="w-2.5 h-2.5 opacity-60" />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
 
-      {/* Embedded Vertical Slot-Machine Random Roulette directly under Genre Menu */}
+      {/* Embedded Vertical Slot-Machine Random Roulette directly above Artist Profile Footer */}
       <SidebarRoulette
         pool={roulettePool}
         poolLabel={roulettePoolLabel}
@@ -267,6 +202,74 @@ export function Sidebar({
         onCopySong={onCopySong}
         onInspectSong={onInspectSong}
       />
+
+      {/* Artist Profile & Theme Switcher Footer at the Very Bottom */}
+      <div
+        className="rounded-xl px-4 py-3 space-y-2.5 shrink-0"
+        style={{
+          backgroundColor: 'var(--bg-panel)',
+          boxShadow: mode === 'light' ? '0 1px 2px rgba(0,0,0,0.04)' : undefined,
+        }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => onSelectPlaylist('all')}
+            className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group"
+          >
+            <span
+              className="w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-white"
+              style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)' }}
+            >
+              <img
+                src={profile.avatarUrl}
+                alt={profile.name}
+                className="w-full h-full object-cover"
+              />
+            </span>
+            <div className="min-w-0">
+              <div className="text-xs font-bold truncate group-hover:underline" style={{ color: 'var(--text-primary)' }}>
+                {profile.name}
+              </div>
+              <div className="text-[11px] truncate" style={{ color: 'var(--text-muted)' }}>
+                {profile.handle}
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title={mode === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+            aria-label="테마 모드 전환"
+            className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer hover:bg-[var(--chip-hover)]"
+            style={{
+              backgroundColor: 'var(--chip-bg)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {mode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {profile.links.length > 0 && (
+          <div className="flex flex-wrap gap-x-3 gap-y-1">
+            {profile.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 text-[11px] font-medium transition-colors hover:underline"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                <span>{link.label}</span>
+                <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
     </aside>
   );
 }

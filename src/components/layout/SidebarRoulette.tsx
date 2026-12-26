@@ -14,7 +14,7 @@ interface SidebarRouletteProps {
 
 type DrumPhase = 'idle' | 'ready' | 'spinning' | 'landed';
 
-const ROW_HEIGHT = 44;
+const ROW_HEIGHT = 48;
 const WINNER_INDEX = 22;
 const REEL_LENGTH = 26;
 const SPIN_DURATION_MS = 2400;
@@ -139,7 +139,7 @@ export function SidebarRoulette({
   return (
     <section
       aria-label="랜덤 노래 룰렛"
-      className="rounded-xl p-3 space-y-2.5 shrink-0"
+      className="rounded-xl p-3.5 space-y-2.5 shrink-0"
       style={{
         backgroundColor: 'var(--bg-panel)',
         boxShadow: mode === 'light' ? '0 1px 2px rgba(0,0,0,0.04)' : undefined,
@@ -205,7 +205,7 @@ export function SidebarRoulette({
           }
         }}
         title="클릭해서 랜덤 룰렛 돌리기"
-        className="relative h-[108px] rounded-xl overflow-hidden cursor-pointer border select-none"
+        className="relative h-[120px] rounded-xl overflow-hidden cursor-pointer border select-none"
         style={{
           backgroundColor: 'var(--bg-panel-alt)',
           borderColor: isLanded
@@ -233,7 +233,7 @@ export function SidebarRoulette({
 
         {/* Center Selection Window Band + Side Pointer Ticks */}
         <div
-          className="pointer-events-none absolute inset-x-1.5 top-1/2 -translate-y-1/2 h-[44px] rounded-lg z-10 transition-all duration-300"
+          className="pointer-events-none absolute inset-x-1.5 top-1/2 -translate-y-1/2 h-[48px] rounded-lg z-10 transition-all duration-300"
           style={{
             backgroundColor: isLanded
               ? 'rgba(var(--accent-rgb), 0.14)'
@@ -328,19 +328,19 @@ export function SidebarRoulette({
                     transition: 'opacity 250ms ease',
                   }}
                 >
-                  <div className="w-7 h-7 rounded-[6px] overflow-hidden shrink-0">
+                  <div className="w-8 h-8 rounded-[6px] overflow-hidden shrink-0">
                     <CoverThumbnail song={song} size="sm" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div
-                      className="text-[12px] font-bold truncate leading-tight"
+                      className="text-[13px] font-bold truncate leading-tight"
                       style={{
                         color: isSelected && isLanded ? 'var(--accent)' : 'var(--text-primary)',
                       }}
                     >
                       {song.title}
                     </div>
-                    <div className="text-[10px] truncate leading-tight mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                    <div className="text-[11px] truncate leading-tight mt-0.5" style={{ color: 'var(--text-muted)' }}>
                       {song.artist}
                       {song.price ? ` · ${song.price.toLocaleString()}🧀` : ''}
                     </div>
