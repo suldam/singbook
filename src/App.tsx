@@ -11,7 +11,7 @@ const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 export function App() {
   const { location, navigate, updateQuery } = useHashRoute();
-  const { profile, songs, loading, error, hasLocalDraft, reload, saveDraft, clearDraft } =
+  const { profile, songs, loading, error, hasLocalDraft, reload, saveDraft, clearDraft, markPublished } =
     useSongbookData();
   const { mode, toggleMode } = useTheme(profile);
   const { favoriteIds, isFavorite, toggleFavorite } = useFavorites();
@@ -75,6 +75,7 @@ export function App() {
           hasLocalDraft={hasLocalDraft}
           onSaveDraft={saveDraft}
           onClearDraft={clearDraft}
+          onMarkPublished={markPublished}
           onGoViewer={() => navigate('/')}
         />
       </Suspense>

@@ -223,7 +223,7 @@ export function RandomPickerModal({
                     className="text-[11px] font-medium px-2.5 py-0.5 rounded-full tabular-nums"
                     style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-secondary)' }}
                   >
-                    🧀 {picked.price.toLocaleString()}원
+                    {picked.price.toLocaleString()}🧀
                   </span>
                 )}
               </div>

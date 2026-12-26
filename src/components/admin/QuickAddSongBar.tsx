@@ -598,7 +598,7 @@ export function QuickAddSongBar({
                         color: pending.price === p ? 'var(--accent-on)' : 'var(--text-secondary)',
                       }}
                     >
-                      {p.toLocaleString()}원
+                      {p.toLocaleString()}🧀
                     </button>
                   ))}
                   <input

@@ -23,6 +23,7 @@ import { STATUS_META } from '../types/songbook';
 import {
   logoutAdminSession,
   probeAdminAuth,
+  publishViaCloudflareServer,
   type AdminAuthState,
 } from '../utils/adminAuth';
 import { downloadTextFile } from '../utils/csv';
@@ -44,6 +45,7 @@ interface AdminPageProps {
   hasLocalDraft: boolean;
   onSaveDraft: (nextProfile: VtuberProfile, nextSongs: Song[]) => void;
   onClearDraft: () => Promise<void>;
+  onMarkPublished: () => void;
   onGoViewer: () => void;
 }
 
@@ -56,6 +58,7 @@ export default function AdminPage({
   hasLocalDraft,
   onSaveDraft,
   onClearDraft,
+  onMarkPublished,
   onGoViewer,
 }: AdminPageProps) {
   const [authState, setAuthState] = useState<AdminAuthState | null>(null);
@@ -63,6 +66,7 @@ export default function AdminPage({
   const [query, setQuery] = useState('');
   const [editingSong, setEditingSong] = useState<Song | null | undefined>(undefined);
   const [enrichProgress, setEnrichProgress] = useState<{ done: number; total: number } | null>(null);
+  const [quickPublishing, setQuickPublishing] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
 
@@ -171,6 +175,30 @@ export default function AdminPage({
     if (!authState) return;
     await logoutAdminSession(authState.mode);
     setAuthState({ ...authState, authenticated: false });
+  };
+
+  const handleQuickServerPublish = async () => {
+    if (!authState || quickPublishing) return;
+    setQuickPublishing(true);
+    try {
+      const res = await publishViaCloudflareServer(
+        profile,
+        songs,
+        `노래책 업데이트 (${songs.length}곡)`,
+      );
+      if (res.unauthorized) {
+        setAuthState({ ...authState, authenticated: false });
+        return;
+      }
+      if (res.ok) {
+        onMarkPublished();
+        notify('저장 & 배포 완료! 약 20~40초 뒤 시청자 사이트에 반영됩니다.');
+      } else {
+        notify(res.error || '서버 저장에 실패했어요. 무료 배포 탭에서 확인해 주세요.');
+      }
+    } finally {
+      setQuickPublishing(false);
+    }
   };
 
   const tabs: Array<{ id: AdminTab; label: string; icon: React.ReactNode }> = [
@@ -323,18 +351,37 @@ export default function AdminPage({
                 mode === 'light' ? 'text-amber-900' : 'text-amber-200'
               }`}
             >
-              지금 수정한 내용은 <strong>내 브라우저 임시 미리보기</strong>에만 저장되어 있어요. 시청자 화면에 반영하려면{' '}
-              <strong>무료 배포 · 저장</strong>에서 GitHub로 전송(자동 커밋)해야 합니다!
+              지금 수정한 내용은 <strong>임시 저장</strong> 상태예요.{' '}
+              {authState.mode === 'cloudflare' && authState.canPublish
+                ? '오른쪽 버튼을 한 번 누르면 바로 저장 & 배포됩니다!'
+                : '시청자 화면에 반영하려면 무료 배포 · 저장에서 전송해 주세요!'}
             </p>
-            <button
-              type="button"
-              onClick={() => setTab('publish')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold cursor-pointer shrink-0 transition-transform active:scale-[0.96]"
-              style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-on)' }}
-            >
-              <CloudUpload className="w-3.5 h-3.5" />
-              <span>저장 & 배포하러 가기</span>
-            </button>
+            {authState.mode === 'cloudflare' && authState.canPublish ? (
+              <button
+                type="button"
+                disabled={quickPublishing}
+                onClick={() => void handleQuickServerPublish()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer shrink-0 transition-transform enabled:active:scale-[0.96] disabled:opacity-55"
+                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-on)' }}
+              >
+                {quickPublishing ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <CloudUpload className="w-3.5 h-3.5" />
+                )}
+                <span>{quickPublishing ? '저장 & 배포 중...' : `지금 바로 저장 & 배포 (${songs.length}곡)`}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setTab('publish')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold cursor-pointer shrink-0 transition-transform active:scale-[0.96]"
+                style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-on)' }}
+              >
+                <CloudUpload className="w-3.5 h-3.5" />
+                <span>저장 & 배포하러 가기</span>
+              </button>
+            )}
           </div>
         )}
 
@@ -440,7 +487,7 @@ export default function AdminPage({
                               className="shrink-0 font-semibold"
                               style={{ color: song.price >= 5000 ? 'var(--accent)' : 'var(--text-secondary)' }}
                             >
-                              · 🧀 {song.price.toLocaleString()}원
+                              · {song.price.toLocaleString()}🧀
                             </span>
                           )}
                           <span className="shrink-0" style={{ color: 'var(--text-secondary)' }}>
@@ -554,7 +601,7 @@ export default function AdminPage({
             profile={profile}
             songs={songs}
             authState={authState}
-            onPublished={() => {}}
+            onPublished={onMarkPublished}
             onSessionExpired={() => setAuthState({ ...authState, authenticated: false })}
             onNotify={notify}
           />

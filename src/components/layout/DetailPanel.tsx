@@ -305,7 +305,7 @@ export function DetailPanel({
                 className="font-semibold mt-0.5 tabular-nums"
                 style={{ color: song.price && song.price >= 5000 ? 'var(--accent)' : 'var(--text-primary)' }}
               >
-                {song.price ? `${song.price.toLocaleString()}원` : '2,000원'}
+                {song.price ? `${song.price.toLocaleString()}🧀` : '2,000🧀'}
               </div>
             </div>
             {song.difficulty && (

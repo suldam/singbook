@@ -1,61 +1,75 @@
-import { ArrowUpDown, RotateCcw, Search, X } from 'lucide-react';
-import type { RefObject } from 'react';
-import type { SongLanguage, SongStatus, SortOption, ThemeMode } from '../../types/songbook';
-import { LANGUAGE_LABELS, STATUS_META } from '../../types/songbook';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { ArrowUpDown, Check, ChevronDown, RotateCcw, Search, X } from 'lucide-react';
+import type { SortOption } from '../../types/songbook';
 
 interface SearchFilterBarProps {
   searchInputRef?: RefObject<HTMLInputElement | null>;
   query: string;
   onQueryChange: (val: string) => void;
-  languageFilter: SongLanguage | 'ALL';
-  onLanguageChange: (val: SongLanguage | 'ALL') => void;
-  statusFilter: SongStatus | 'ALL';
-  onStatusChange: (val: SongStatus | 'ALL') => void;
   moodFilter: string | null;
   onMoodChange: (val: string | null) => void;
-  availableMoods: string[];
   sortBy: SortOption;
   onSortChange: (val: SortOption) => void;
-  mode: ThemeMode;
   elevated?: boolean;
   hasActiveFilters: boolean;
   onResetFilters: () => void;
 }
 
-const LANGUAGES: Array<SongLanguage | 'ALL'> = ['ALL', 'KR', 'JP', 'EN', 'ETC'];
-const STATUSES: SongStatus[] = ['ready', 'one_verse', 'practicing', 'special'];
+const SORT_OPTIONS: Array<{ value: SortOption; label: string; desc: string }> = [
+  { value: 'recommended', label: '추천 · 신곡순', desc: '최근 추가곡 우선' },
+  { value: 'newest', label: '최신 추가순', desc: '최근 등록한 순' },
+  { value: 'title', label: '제목순', desc: '가나다 / ABC' },
+  { value: 'artist', label: '아티스트순', desc: '가수 이름순' },
+];
 
 export function SearchFilterBar({
   searchInputRef,
   query,
   onQueryChange,
-  languageFilter,
-  onLanguageChange,
-  statusFilter,
-  onStatusChange,
   moodFilter,
   onMoodChange,
-  availableMoods,
   sortBy,
   onSortChange,
-  mode,
   elevated = false,
   hasActiveFilters,
   onResetFilters,
 }: SearchFilterBarProps) {
-  const activePillBg = mode === 'dark' ? '#ffffff' : '#18181b';
-  const activePillFg = mode === 'dark' ? '#121212' : '#ffffff';
+  const [sortOpen, setSortOpen] = useState(false);
+  const sortMenuRef = useRef<HTMLDivElement | null>(null);
+
+  const currentSort =
+    SORT_OPTIONS.find((opt) => opt.value === sortBy) ?? SORT_OPTIONS[0];
+
+  useEffect(() => {
+    if (!sortOpen) return;
+
+    const handlePointerDown = (e: MouseEvent) => {
+      if (sortMenuRef.current && !sortMenuRef.current.contains(e.target as Node)) {
+        setSortOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSortOpen(false);
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [sortOpen]);
 
   return (
     <div
-      className="sticky top-0 z-20 px-5 sm:px-8 py-3 backdrop-blur-xl space-y-2.5 transition-shadow duration-200"
+      className="sticky top-0 z-20 px-5 sm:px-8 py-3 backdrop-blur-xl transition-shadow duration-200"
       style={{
         backgroundColor: elevated ? 'var(--glass-bar)' : 'transparent',
-        boxShadow: elevated ? '0 8px 24px rgba(0, 0, 0, 0.24)' : 'none',
+        boxShadow: elevated ? '0 8px 24px rgba(0, 0, 0, 0.12)' : 'none',
       }}
     >
-      {/* Top Row: Clean Spotify Search + Quiet Sort */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+      <div className="flex items-center gap-2.5">
+        {/* Clean Spotify-Grade Search Input */}
         <div className="relative flex-1 max-w-md">
           <Search
             className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -68,7 +82,7 @@ export function SearchFilterBar({
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="곡명, 가수, 초성(ㅂㅍㅈ), 원제 검색"
             aria-label="노래 검색"
-            className="w-full pl-10 pr-9 py-2 rounded-full text-[13px] transition-colors border border-transparent focus:border-[var(--border-strong)]"
+            className="w-full h-10 pl-10 pr-9 rounded-full text-[13px] transition-colors border border-transparent focus:border-[var(--border-strong)]"
             style={{
               backgroundColor: 'var(--bg-elevated)',
               color: 'var(--text-primary)',
@@ -87,109 +101,119 @@ export function SearchFilterBar({
           )}
         </div>
 
-        <div className="flex items-center gap-2 sm:ml-auto">
-          <div
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium"
+        {/* Optional Active Tag Chip (only appears if a user clicks a #mood tag in a row) */}
+        {moodFilter && (
+          <button
+            type="button"
+            onClick={() => onMoodChange(null)}
+            className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-semibold cursor-pointer shrink-0 transition-colors"
             style={{
-              backgroundColor: 'var(--chip-bg)',
-              color: 'var(--text-secondary)',
+              backgroundColor: 'rgba(var(--accent-rgb), 0.14)',
+              color: 'var(--accent)',
             }}
           >
-            <ArrowUpDown className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-muted)' }} />
-            <select
-              value={sortBy}
-              onChange={(e) => onSortChange(e.target.value as SortOption)}
-              aria-label="정렬 기준"
-              className="bg-transparent outline-none text-xs font-semibold cursor-pointer pr-1"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              <option value="recommended" style={{ backgroundColor: 'var(--bg-panel)' }}>
-                추천순
-              </option>
-              <option value="newest" style={{ backgroundColor: 'var(--bg-panel)' }}>
-                최신 추가순
-              </option>
-              <option value="title" style={{ backgroundColor: 'var(--bg-panel)' }}>
-                제목순
-              </option>
-              <option value="artist" style={{ backgroundColor: 'var(--bg-panel)' }}>
-                아티스트순
-              </option>
-            </select>
-          </div>
+            <span>#{moodFilter}</span>
+            <X className="w-3 h-3" />
+          </button>
+        )}
 
+        {/* Right Controls: Custom Elevated Sort Dropdown + Reset */}
+        <div className="flex items-center gap-2 ml-auto shrink-0">
           {hasActiveFilters && (
             <button
               type="button"
               onClick={onResetFilters}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer hover:bg-[var(--chip-hover)] whitespace-nowrap"
+              className="inline-flex items-center gap-1 h-9 px-3 rounded-full text-xs font-semibold transition-colors cursor-pointer hover:bg-[var(--chip-hover)] whitespace-nowrap"
               style={{
                 backgroundColor: 'var(--chip-bg)',
                 color: 'var(--accent)',
               }}
             >
               <RotateCcw className="w-3 h-3" />
-              <span>초기화</span>
+              <span className="hidden sm:inline">초기화</span>
             </button>
           )}
+
+          <div ref={sortMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setSortOpen((prev) => !prev)}
+              aria-haspopup="listbox"
+              aria-expanded={sortOpen}
+              aria-label="정렬 기준 선택"
+              className="inline-flex items-center gap-2 h-10 pl-3.5 pr-3 rounded-full text-xs font-bold border transition-[background-color,border-color,box-shadow] duration-150 cursor-pointer whitespace-nowrap hover:bg-[var(--chip-hover)]"
+              style={{
+                backgroundColor: sortOpen ? 'var(--bg-panel)' : 'var(--bg-elevated)',
+                borderColor: sortOpen ? 'rgba(var(--accent-rgb), 0.55)' : 'var(--border-subtle)',
+                color: 'var(--text-primary)',
+                boxShadow: sortOpen ? '0 4px 16px rgba(var(--accent-rgb), 0.14)' : undefined,
+              }}
+            >
+              <ArrowUpDown className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+              <span>{currentSort.label}</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
+                  sortOpen ? 'rotate-180' : ''
+                }`}
+                style={{ color: 'var(--text-muted)' }}
+              />
+            </button>
+
+            {sortOpen && (
+              <div
+                role="listbox"
+                aria-label="정렬 기준"
+                className="absolute right-0 mt-2 w-48 rounded-2xl p-1.5 border z-40 animate-modal-in"
+                style={{
+                  backgroundColor: 'var(--bg-panel)',
+                  borderColor: 'var(--border-strong)',
+                  boxShadow: 'var(--shadow-soft)',
+                }}
+              >
+                {SORT_OPTIONS.map((opt) => {
+                  const active = opt.value === sortBy;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      onClick={() => {
+                        onSortChange(opt.value);
+                        setSortOpen(false);
+                      }}
+                      className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer hover:bg-[var(--bg-hover)]"
+                      style={{
+                        backgroundColor: active ? 'rgba(var(--accent-rgb), 0.12)' : undefined,
+                      }}
+                    >
+                      <div className="min-w-0">
+                        <div
+                          className="text-xs font-bold leading-tight"
+                          style={{ color: active ? 'var(--accent)' : 'var(--text-primary)' }}
+                        >
+                          {opt.label}
+                        </div>
+                        <div
+                          className="text-[11px] mt-0.5 leading-tight"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          {opt.desc}
+                        </div>
+                      </div>
+                      {active && (
+                        <Check
+                          className="w-4 h-4 shrink-0 stroke-[2.5]"
+                          style={{ color: 'var(--accent)' }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-
-      {/* Spotify-Authentic Clean Pill Strip (Active = High-Contrast Neutral White/Charcoal) */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-6 [mask-image:linear-gradient(to_right,black_92%,transparent_100%)]">
-        {LANGUAGES.map((lang) => {
-          const active = languageFilter === lang;
-          return (
-            <button
-              key={lang}
-              type="button"
-              onClick={() => onLanguageChange(lang)}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap hover:bg-[var(--chip-hover)]"
-              style={{
-                backgroundColor: active ? activePillBg : 'var(--chip-bg)',
-                color: active ? activePillFg : 'var(--text-secondary)',
-              }}
-            >
-              {lang === 'ALL' ? '전체' : LANGUAGE_LABELS[lang]}
-            </button>
-          );
-        })}
-
-        {STATUSES.map((st) => {
-          const active = statusFilter === st;
-          return (
-            <button
-              key={st}
-              type="button"
-              onClick={() => onStatusChange(active ? 'ALL' : st)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap hover:bg-[var(--chip-hover)]"
-              style={{
-                backgroundColor: active ? activePillBg : 'var(--chip-bg)',
-                color: active ? activePillFg : 'var(--text-secondary)',
-              }}
-            >
-              {STATUS_META[st].shortLabel}
-            </button>
-          );
-        })}
-
-        {availableMoods.slice(0, 7).map((mood) => {
-          const active = moodFilter === mood;
-          return (
-            <button
-              key={mood}
-              type="button"
-              onClick={() => onMoodChange(active ? null : mood)}
-              className="px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap hover:bg-[var(--chip-hover)]"
-              style={{
-                backgroundColor: active ? activePillBg : 'var(--chip-bg)',
-                color: active ? activePillFg : 'var(--text-muted)',
-              }}
-            >
-              #{mood}
-            </button>
-          );
-        })}
       </div>
     </div>
   );

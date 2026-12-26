@@ -179,10 +179,15 @@ export function TrackTable({
                     </span>
                     {fresh && (
                       <span
-                        className="shrink-0 w-1.5 h-1.5 rounded-full"
-                        style={{ backgroundColor: 'var(--accent)' }}
+                        className="shrink-0 px-1.5 py-[1px] rounded text-[10px] font-extrabold tracking-wide leading-tight"
+                        style={{
+                          backgroundColor: 'rgba(var(--accent-rgb), 0.16)',
+                          color: 'var(--accent)',
+                        }}
                         title="최근 추가된 곡"
-                      />
+                      >
+                        NEW
+                      </span>
                     )}
                   </div>
 
@@ -201,7 +206,7 @@ export function TrackTable({
                         className="md:hidden text-[11px] tabular-nums shrink-0"
                         style={{ color: song.price >= 5000 ? 'var(--accent)' : 'var(--text-muted)' }}
                       >
-                        · {song.price.toLocaleString()}원
+                        · {song.price.toLocaleString()}🧀
                       </span>
                     ) : null}
                   </div>
@@ -243,7 +248,7 @@ export function TrackTable({
                         : 'var(--text-muted)',
                 }}
               >
-                {song.price ? `${song.price.toLocaleString()}원` : '-'}
+                {song.price ? `${song.price.toLocaleString()}🧀` : '-'}
               </div>
 
               {/* Column 5: Minimal Restrained Actions with Sparkle Heart Burst */}

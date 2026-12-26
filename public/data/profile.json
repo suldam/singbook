@@ -6,48 +6,20 @@
   "bannerUrl": "./images/hero-gray.jpg",
   "copyToastTemplate": "『{title}』 신청 문구를 복사했어요",
   "theme": {
-    "defaultMode": "dark",
-    "accentColor": "#F49AC1",
-    "secondaryColor": "#C9B6FF"
+    "defaultMode": "light",
+    "accentColor": "#DF5A94",
+    "secondaryColor": "#9B7BF7"
   },
   "links": [
-    {
-      "label": "치지직",
-      "type": "chzzk",
-      "url": "https://chzzk.naver.com"
-    },
-    {
-      "label": "유튜브",
-      "type": "youtube",
-      "url": "https://youtube.com"
-    },
-    {
-      "label": "X (@suldam)",
-      "type": "x",
-      "url": "https://x.com/suldam"
-    },
-    {
-      "label": "팬카페",
-      "type": "cafe",
-      "url": "https://cafe.naver.com"
-    }
+    { "label": "치지직", "type": "chzzk", "url": "https://chzzk.naver.com" },
+    { "label": "유튜브", "type": "youtube", "url": "https://youtube.com" },
+    { "label": "X (@suldam)", "type": "x", "url": "https://x.com/suldam" },
+    { "label": "팬카페", "type": "cafe", "url": "https://cafe.naver.com" }
   ],
   "requestFormats": [
-    {
-      "id": "chat",
-      "label": "채팅 신청",
-      "template": "!신청 {artist} - {title}"
-    },
-    {
-      "id": "donate",
-      "label": "치즈 후원",
-      "template": "[노래신청] {title} - {artist}"
-    },
-    {
-      "id": "simple",
-      "label": "곡명만",
-      "template": "{title} - {artist}"
-    }
+    { "id": "chat", "label": "채팅 신청", "template": "!신청 {artist} - {title}" },
+    { "id": "donate", "label": "치즈 후원", "template": "[노래신청] {title} - {artist}" },
+    { "id": "simple", "label": "곡명만", "template": "{title} - {artist}" }
   ],
   "rules": [
     "노래책 신청: 기본 2,000치즈 · 스페셜/고난도 곡은 5,000~10,000치즈로 표기된 금액을 확인해 주세요.",
@@ -62,10 +34,7 @@
       "title": "전체 노래책",
       "subtitle": "담이와 포롱이의 모든 레퍼토리",
       "icon": "music",
-      "gradient": [
-        "#3B3D46",
-        "#23252C"
-      ],
+      "gradient": ["#3B3D46", "#23252C"],
       "filter": {}
     },
     {
@@ -73,97 +42,48 @@
       "title": "K-POP",
       "subtitle": "설담의 대표 K-POP 노래 모음",
       "icon": "sparkles",
-      "gradient": [
-        "#8E3A63",
-        "#3B1C2D"
-      ],
-      "filter": {
-        "genre": "K-POP"
-      }
+      "gradient": ["#8E3A63", "#3B1C2D"],
+      "filter": { "genre": "K-POP" }
     },
     {
       "id": "hiphop",
       "title": "랩 · 힙합",
       "subtitle": "텐션 올리는 리듬감 있는 랩 & 힙합",
       "icon": "flame",
-      "gradient": [
-        "#6E3040",
-        "#2B171D"
-      ],
-      "filter": {
-        "genre": "랩/힙합"
-      }
+      "gradient": ["#6E3040", "#2B171D"],
+      "filter": { "genre": "랩/힙합" }
     },
     {
       "id": "ballad",
       "title": "발라드 · 새벽감성",
       "subtitle": "잔잔하고 촉촉한 감성 발라드",
       "icon": "moon",
-      "gradient": [
-        "#3B4272",
-        "#1B1E34"
-      ],
-      "filter": {
-        "genre": "발라드"
-      }
+      "gradient": ["#3B4272", "#1B1E34"],
+      "filter": { "genre": "발라드" }
     },
     {
       "id": "jpop",
       "title": "J-POP",
       "subtitle": "청량한 일본 밴드 사운드와 감성 J-POP",
-      "icon": "cherry",
-      "gradient": [
-        "#7C3A5A",
-        "#2C1824"
-      ],
-      "filter": {
-        "genre": "J-POP"
-      }
+      "icon": "mic",
+      "gradient": ["#7C3A5A", "#2C1824"],
+      "filter": { "genre": "J-POP" }
     },
     {
       "id": "indie",
       "title": "인디 · R&B · POP",
       "subtitle": "인디, R&B, POP, OST, 재즈 감성 선곡",
       "icon": "music",
-      "gradient": [
-        "#563E73",
-        "#231A30"
-      ],
-      "filter": {
-        "genres": [
-          "인디",
-          "R&B",
-          "POP",
-          "OST",
-          "재즈"
-        ]
-      }
+      "gradient": ["#563E73", "#231A30"],
+      "filter": { "genres": ["인디", "R&B", "POP", "OST", "재즈"] }
     },
     {
       "id": "special",
       "title": "스페셜 · 애교곡",
       "subtitle": "5,000~10,000치즈 스페셜 & 애교곡",
       "icon": "heart",
-      "gradient": [
-        "#9A456F",
-        "#381B2B"
-      ],
-      "filter": {
-        "status": "special"
-      }
-    },
-    {
-      "id": "mr",
-      "title": "가라오케 MR 있음",
-      "subtitle": "유튜브 반주(MR)가 바로 연결된 노래",
-      "icon": "mic",
-      "gradient": [
-        "#404659",
-        "#1E212B"
-      ],
-      "filter": {
-        "hasMr": true
-      }
+      "gradient": ["#9A456F", "#381B2B"],
+      "filter": { "status": "special" }
     }
   ]
 }

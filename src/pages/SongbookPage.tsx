@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   PorongiMood,
   Song,
-  SongLanguage,
-  SongStatus,
   SortOption,
   ThemeMode,
   VtuberProfile,
@@ -17,7 +15,7 @@ import { MobileNav } from '../components/layout/MobileNav';
 import { Sidebar } from '../components/layout/Sidebar';
 import { HeroBanner } from '../components/songbook/HeroBanner';
 import { RandomPickerModal } from '../components/songbook/RandomPickerModal';
-import { RulesModal } from '../components/songbook/RulesModal';
+import { RulesModal, type GuideModalMode } from '../components/songbook/RulesModal';
 import { SearchFilterBar } from '../components/songbook/SearchFilterBar';
 import { TrackTable } from '../components/songbook/TrackTable';
 import { YoutubePreviewModal } from '../components/songbook/YoutubePreviewModal';
@@ -53,8 +51,6 @@ export function SongbookPage({
 }: SongbookPageProps) {
   const [activePlaylistId, setActivePlaylistId] = useState<string>(initialPlaylistId || 'all');
   const [query, setQuery] = useState<string>(initialQuery || '');
-  const [languageFilter, setLanguageFilter] = useState<SongLanguage | 'ALL'>('ALL');
-  const [statusFilter, setStatusFilter] = useState<SongStatus | 'ALL'>('ALL');
   const [moodFilter, setMoodFilter] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<SortOption>('recommended');
 
@@ -67,7 +63,7 @@ export function SongbookPage({
   const [toast, setToast] = useState<{ message: string; variant: 'copy' | 'info'; mood: PorongiMood } | null>(null);
 
   const [randomOpen, setRandomOpen] = useState(false);
-  const [rulesOpen, setRulesOpen] = useState(false);
+  const [guideModal, setGuideModal] = useState<GuideModalMode | null>(null);
   const [previewSong, setPreviewSong] = useState<Song | null>(null);
   const [mobilePlaylistOpen, setMobilePlaylistOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -118,32 +114,6 @@ export function SongbookPage({
     [songs],
   );
 
-  // Extract top moods or genres across current songbook for filter chips
-  const availableMoods = useMemo(() => {
-    const moodFreq = new Map<string, number>();
-    for (const song of songs) {
-      for (const mood of song.moods ?? []) {
-        moodFreq.set(mood, (moodFreq.get(mood) ?? 0) + 1);
-      }
-    }
-    if (moodFreq.size > 0) {
-      return [...moodFreq.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 8)
-        .map(([mood]) => mood);
-    }
-    const genreFreq = new Map<string, number>();
-    for (const song of songs) {
-      for (const genre of song.genres) {
-        genreFreq.set(genre, (genreFreq.get(genre) ?? 0) + 1);
-      }
-    }
-    return [...genreFreq.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([genre]) => genre);
-  }, [songs]);
-
   const filteredSongs = useMemo(() => {
     let list = songs;
 
@@ -154,12 +124,6 @@ export function SongbookPage({
       list = list.filter((s) => matchesPlaylistFilter(s, activePlaylist.filter));
     }
 
-    if (languageFilter !== 'ALL') {
-      list = list.filter((s) => s.language === languageFilter);
-    }
-    if (statusFilter !== 'ALL') {
-      list = list.filter((s) => s.status === statusFilter);
-    }
     if (moodFilter) {
       list = list.filter(
         (s) => (s.moods ?? []).includes(moodFilter) || s.genres.includes(moodFilter),
@@ -175,8 +139,6 @@ export function SongbookPage({
     isFavoritesView,
     favoriteIds,
     activePlaylist,
-    languageFilter,
-    statusFilter,
     moodFilter,
     query,
     sortBy,
@@ -187,23 +149,15 @@ export function SongbookPage({
     [songs, selectedSongId],
   );
 
-  const hasActiveFilters =
-    Boolean(query.trim()) ||
-    languageFilter !== 'ALL' ||
-    statusFilter !== 'ALL' ||
-    moodFilter !== null;
+  const hasActiveFilters = Boolean(query.trim()) || moodFilter !== null;
 
   const handleResetFilters = useCallback(() => {
     setQuery('');
-    setLanguageFilter('ALL');
-    setStatusFilter('ALL');
     setMoodFilter(null);
   }, []);
 
   const handleSelectPlaylist = useCallback((id: string) => {
     setActivePlaylistId(id);
-    setLanguageFilter('ALL');
-    setStatusFilter('ALL');
     setMoodFilter(null);
     mainScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -301,7 +255,7 @@ export function SongbookPage({
           onSelectPlaylist={handleSelectPlaylist}
           onFocusSearch={handleFocusSearch}
           onToggleTheme={onToggleTheme}
-          onOpenRules={() => setRulesOpen(true)}
+          onOpenRules={() => setGuideModal('homework')}
         />
 
         {/* Center Viewport */}
@@ -330,7 +284,8 @@ export function SongbookPage({
               showQuickPicks={!hasActiveFilters}
               onSelectPlaylist={handleSelectPlaylist}
               onOpenRandom={() => setRandomOpen(true)}
-              onOpenRules={() => setRulesOpen(true)}
+              onOpenHomework={() => setGuideModal('homework')}
+              onOpenGuide={() => setGuideModal('guide')}
               onShareUrl={handleShareUrl}
               onToggleTheme={onToggleTheme}
               onBoopPorongi={handleBoopPorongi}
@@ -341,16 +296,10 @@ export function SongbookPage({
               searchInputRef={searchInputRef}
               query={query}
               onQueryChange={setQuery}
-              languageFilter={languageFilter}
-              onLanguageChange={setLanguageFilter}
-              statusFilter={statusFilter}
-              onStatusChange={setStatusFilter}
               moodFilter={moodFilter}
               onMoodChange={setMoodFilter}
-              availableMoods={availableMoods}
               sortBy={sortBy}
               onSortChange={setSortBy}
-              mode={mode}
               elevated={isScrolled}
               hasActiveFilters={hasActiveFilters}
               onResetFilters={handleResetFilters}
@@ -434,10 +383,10 @@ export function SongbookPage({
       />
 
       <RulesModal
-        open={rulesOpen}
+        modalMode={guideModal}
         profile={profile}
         mode={mode}
-        onClose={() => setRulesOpen(false)}
+        onClose={() => setGuideModal(null)}
       />
 
       <YoutubePreviewModal

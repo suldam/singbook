@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   BadgeCheck,
+  BookOpen,
   Heart,
   Moon,
   Play,
@@ -25,7 +26,8 @@ interface HeroBannerProps {
   showQuickPicks: boolean;
   onSelectPlaylist: (id: string) => void;
   onOpenRandom: () => void;
-  onOpenRules: () => void;
+  onOpenHomework: () => void;
+  onOpenGuide: () => void;
   onShareUrl: () => void;
   onToggleTheme: () => void;
   onBoopPorongi?: () => void;
@@ -45,7 +47,8 @@ export function HeroBanner({
   showQuickPicks,
   onSelectPlaylist,
   onOpenRandom,
-  onOpenRules,
+  onOpenHomework,
+  onOpenGuide,
   onShareUrl,
   onToggleTheme,
   onBoopPorongi,
@@ -281,12 +284,12 @@ export function HeroBanner({
         {/* Large, Unmistakable Prominent Homework Request Button */}
         <button
           type="button"
-          onClick={onOpenRules}
+          onClick={onOpenHomework}
           className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-extrabold transition-[transform,background-color,box-shadow] duration-150 hover:scale-[1.02] enabled:active:scale-[0.96] cursor-pointer"
           style={{
-            backgroundColor: 'rgba(var(--accent-rgb), 0.16)',
+            backgroundColor: 'rgba(var(--accent-rgb), 0.14)',
             color: 'var(--accent)',
-            border: '1.5px solid rgba(var(--accent-rgb), 0.5)',
+            border: '1.5px solid rgba(var(--accent-rgb), 0.45)',
             boxShadow: '0 4px 16px rgba(var(--accent-rgb), 0.14)',
           }}
         >
@@ -301,6 +304,21 @@ export function HeroBanner({
           >
             안내
           </span>
+        </button>
+
+        {/* Dedicated General Songbook Request Guide Button Right Next to Homework CTA */}
+        <button
+          type="button"
+          onClick={onOpenGuide}
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-full text-sm font-bold transition-[transform,background-color] duration-150 hover:bg-[var(--chip-hover)] enabled:active:scale-[0.96] cursor-pointer border"
+          style={{
+            backgroundColor: 'var(--chip-bg)',
+            color: 'var(--text-primary)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          <BookOpen className="w-4 h-4 shrink-0" style={{ color: 'var(--text-secondary)' }} />
+          <span>일반 신청 안내</span>
         </button>
 
         <div className="flex items-center gap-2 ml-auto">

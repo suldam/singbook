@@ -74,10 +74,17 @@ export function sortSongs(songs: Song[], sortBy: SortOption): Song[] {
   switch (sortBy) {
     case 'recommended':
       return copy.sort((a, b) => {
-        const recDiff = Number(Boolean(b.isRecommended)) - Number(Boolean(a.isRecommended));
-        if (recDiff !== 0) return recDiff;
+        // Newly added songs appear first so both streamer and viewers immediately see fresh additions
         const newDiff = Number(isSongNew(b)) - Number(isSongNew(a));
         if (newDiff !== 0) return newDiff;
+        if (isSongNew(a) && isSongNew(b)) {
+          const dateA = a.addedAt ?? '0000-00-00';
+          const dateB = b.addedAt ?? '0000-00-00';
+          if (dateA !== dateB) return dateB.localeCompare(dateA);
+          return 0; // Keep insertion order (most recently added on top)
+        }
+        const recDiff = Number(Boolean(b.isRecommended)) - Number(Boolean(a.isRecommended));
+        if (recDiff !== 0) return recDiff;
         return a.title.localeCompare(b.title, 'ko-KR');
       });
     case 'newest':
@@ -85,7 +92,9 @@ export function sortSongs(songs: Song[], sortBy: SortOption): Song[] {
         const dateA = a.addedAt ?? '0000-00-00';
         const dateB = b.addedAt ?? '0000-00-00';
         if (dateA !== dateB) return dateB.localeCompare(dateA);
-        return a.title.localeCompare(b.title, 'ko-KR');
+        const newDiff = Number(isSongNew(b)) - Number(isSongNew(a));
+        if (newDiff !== 0) return newDiff;
+        return 0;
       });
     case 'artist':
       return copy.sort((a, b) => {

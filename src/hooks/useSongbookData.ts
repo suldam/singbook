@@ -24,9 +24,10 @@ export function useSongbookData() {
   const loadData = useCallback(async (ignoreDraft = false) => {
     setState((prev) => ({ ...prev, loading: true, error: null }));
     try {
+      const bust = Date.now();
       const [profileRes, songsRes] = await Promise.all([
-        fetch('./data/profile.json', { cache: 'no-cache' }),
-        fetch('./data/songs.json', { cache: 'no-cache' }),
+        fetch(`./data/profile.json?v=${bust}`, { cache: 'no-store' }),
+        fetch(`./data/songs.json?v=${bust}`, { cache: 'no-store' }),
       ]);
 
       if (!profileRes.ok) throw new Error(`profile.json을 불러오지 못했습니다 (${profileRes.status})`);
@@ -99,10 +100,20 @@ export function useSongbookData() {
     await loadData(true);
   }, [loadData]);
 
+  const markPublished = useCallback(() => {
+    localStorage.removeItem(DRAFT_PROFILE_KEY);
+    localStorage.removeItem(DRAFT_SONGS_KEY);
+    setState((prev) => ({
+      ...prev,
+      hasLocalDraft: false,
+    }));
+  }, []);
+
   return {
     ...state,
     reload: loadData,
     saveDraft,
     clearDraft,
+    markPublished,
   };
 }

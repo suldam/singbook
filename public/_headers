@@ -1,2 +1,2 @@
-/data/*.json
-  Cache-Control: public, max-age=60, must-revalidate
+/data/*
+  Cache-Control: no-store, no-cache, must-revalidate

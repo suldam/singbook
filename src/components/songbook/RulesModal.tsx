@@ -1,11 +1,13 @@
-import { AlertTriangle, ExternalLink, Sparkles, X } from 'lucide-react';
+import { AlertTriangle, BookOpen, ExternalLink, Sparkles, X } from 'lucide-react';
 import type { SongStatus, ThemeMode, VtuberProfile } from '../../types/songbook';
 import { STATUS_META } from '../../types/songbook';
 import { PorongiSticker } from '../common/PorongiSticker';
 import { StatusBadge } from '../common/StatusBadge';
 
+export type GuideModalMode = 'homework' | 'guide';
+
 interface RulesModalProps {
-  open: boolean;
+  modalMode: GuideModalMode | null;
   profile: VtuberProfile;
   mode: ThemeMode;
   onClose: () => void;
@@ -26,12 +28,14 @@ const HOMEWORK_STEPS = [
 
 const ALL_STATUSES: SongStatus[] = ['ready', 'one_verse', 'practicing', 'special'];
 
-export function RulesModal({ open, profile, mode, onClose }: RulesModalProps) {
-  if (!open) return null;
+export function RulesModal({ modalMode, profile, mode, onClose }: RulesModalProps) {
+  if (!modalMode) return null;
+
+  const isHomework = modalMode === 'homework';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
       onClick={onClose}
     >
       <div
@@ -52,9 +56,9 @@ export function RulesModal({ open, profile, mode, onClose }: RulesModalProps) {
               className="w-9 h-9 rounded-full overflow-hidden shrink-0 flex items-center justify-center"
               style={{ background: 'radial-gradient(circle at 35% 30%, #fff8fc, #ead9f6)' }}
             >
-              <PorongiSticker mood="cheese" className="w-8 h-8" />
+              <PorongiSticker mood={isHomework ? 'cheese' : 'idle'} className="w-8 h-8" />
             </span>
-            <span>숙제곡 신청하기</span>
+            <span>{isHomework ? '숙제곡 신청하기' : '노래책 신청 안내'}</span>
           </div>
           <button
             type="button"
@@ -68,159 +72,198 @@ export function RulesModal({ open, profile, mode, onClose }: RulesModalProps) {
         </div>
 
         <div className="flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
-          {/* Homework Cheese Pricing Grid */}
-          <section className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-extrabold flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
-                <Sparkles className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-                <span>숙제곡 치즈 안내</span>
-              </h3>
-              <span
-                className="text-xs font-semibold px-2.5 py-1 rounded-full"
-                style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-secondary)' }}
-              >
-                추가 조건 중복 합산
-              </span>
-            </div>
+          {isHomework ? (
+            <>
+              {/* Homework Cheese Pricing Grid */}
+              <section className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-extrabold flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                    <Sparkles className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                    <span>숙제곡 치즈 안내</span>
+                  </h3>
+                  <span
+                    className="text-xs font-semibold px-2.5 py-1 rounded-full"
+                    style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-secondary)' }}
+                  >
+                    추가 조건 중복 합산
+                  </span>
+                </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {HOMEWORK_PRICES.map((item) => (
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {HOMEWORK_PRICES.map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-xl p-3.5 space-y-2 border"
+                      style={{
+                        backgroundColor: item.primary
+                          ? 'rgba(var(--accent-rgb), 0.14)'
+                          : 'var(--bg-panel-alt)',
+                        borderColor: item.primary
+                          ? 'rgba(var(--accent-rgb), 0.4)'
+                          : 'var(--border-subtle)',
+                      }}
+                    >
+                      <span
+                        className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full"
+                        style={{
+                          backgroundColor: item.primary ? 'var(--accent)' : 'var(--chip-bg)',
+                          color: item.primary ? 'var(--accent-on)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        {item.badge}
+                      </span>
+                      <div>
+                        <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                          {item.label}
+                        </div>
+                        <div
+                          className="text-base font-extrabold mt-0.5 tabular-nums"
+                          style={{ color: item.primary ? 'var(--accent)' : 'var(--text-primary)' }}
+                        >
+                          {item.value}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* 3-Step Request Process */}
+              <section className="space-y-2.5">
+                <h3 className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
+                  신청 방법 (3단계)
+                </h3>
+                <ol className="space-y-2">
+                  {HOMEWORK_STEPS.map((step, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-center gap-3 text-sm font-medium px-4 py-3 rounded-xl"
+                      style={{ backgroundColor: 'var(--bg-panel-alt)', color: 'var(--text-primary)' }}
+                    >
+                      <span
+                        className="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums"
+                        style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-on)' }}
+                      >
+                        {idx + 1}
+                      </span>
+                      <span className="leading-snug">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+
+                {/* Clear High-Visibility Warning */}
                 <div
-                  key={item.label}
-                  className="rounded-xl p-3.5 space-y-2 border"
+                  className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-bold border"
                   style={{
-                    backgroundColor: item.primary
-                      ? 'rgba(var(--accent-rgb), 0.14)'
-                      : 'var(--bg-panel-alt)',
-                    borderColor: item.primary
-                      ? 'rgba(var(--accent-rgb), 0.4)'
-                      : 'var(--border-subtle)',
+                    backgroundColor: 'rgba(244, 63, 94, 0.12)',
+                    borderColor: 'rgba(244, 63, 94, 0.35)',
+                    color: mode === 'light' ? '#be123c' : '#fda4af',
                   }}
                 >
-                  <span
-                    className="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full"
+                  <AlertTriangle className="w-4 h-4 shrink-0" />
+                  <span>OK 사인 전에 먼저 주신 치즈는 그대로 쌀먹합니다!</span>
+                </div>
+              </section>
+            </>
+          ) : (
+            <>
+              {/* General Songbook Request Guide */}
+              <section className="space-y-3">
+                <h3 className="text-sm font-extrabold flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <BookOpen className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                  <span>노래책 일반 신청 안내</span>
+                </h3>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div
+                    className="rounded-xl p-4 border space-y-1"
                     style={{
-                      backgroundColor: item.primary ? 'var(--accent)' : 'var(--chip-bg)',
-                      color: item.primary ? 'var(--accent-on)' : 'var(--text-secondary)',
+                      backgroundColor: 'var(--bg-panel-alt)',
+                      borderColor: 'var(--border-subtle)',
                     }}
                   >
-                    {item.badge}
-                  </span>
-                  <div>
-                    <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
-                      {item.label}
+                    <div className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
+                      기본 노래책 곡
                     </div>
-                    <div
-                      className="text-base font-extrabold mt-0.5 tabular-nums"
-                      style={{ color: item.primary ? 'var(--accent)' : 'var(--text-primary)' }}
-                    >
-                      {item.value}
+                    <div className="text-lg font-extrabold tabular-nums" style={{ color: 'var(--text-primary)' }}>
+                      2,000치즈 🧀
+                    </div>
+                  </div>
+                  <div
+                    className="rounded-xl p-4 border space-y-1"
+                    style={{
+                      backgroundColor: 'rgba(var(--accent-rgb), 0.12)',
+                      borderColor: 'rgba(var(--accent-rgb), 0.35)',
+                    }}
+                  >
+                    <div className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                      스페셜 · 애교곡
+                    </div>
+                    <div className="text-lg font-extrabold tabular-nums" style={{ color: 'var(--accent)' }}>
+                      5,000~10,000치즈 🧀
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
 
-          {/* 3-Step Request Process */}
-          <section className="space-y-2.5">
-            <h3 className="text-sm font-extrabold" style={{ color: 'var(--text-primary)' }}>
-              신청 방법 (3단계)
-            </h3>
-            <ol className="space-y-2">
-              {HOMEWORK_STEPS.map((step, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-center gap-3 text-sm font-medium px-4 py-3 rounded-xl"
-                  style={{ backgroundColor: 'var(--bg-panel-alt)', color: 'var(--text-primary)' }}
-                >
-                  <span
-                    className="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums"
-                    style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-on)' }}
-                  >
-                    {idx + 1}
-                  </span>
-                  <span className="leading-snug">{step}</span>
-                </li>
-              ))}
-            </ol>
-
-            {/* Clear High-Visibility Warning */}
-            <div
-              className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-sm font-bold border"
-              style={{
-                backgroundColor: 'rgba(244, 63, 94, 0.12)',
-                borderColor: 'rgba(244, 63, 94, 0.35)',
-                color: mode === 'light' ? '#be123c' : '#fda4af',
-              }}
-            >
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span>OK 사인 전에 먼저 주신 치즈는 그대로 쌀먹합니다!</span>
-            </div>
-          </section>
-
-          {/* General Songbook Rules */}
-          <section className="space-y-2.5">
-            <h3 className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
-              노래책 일반 신청 안내
-            </h3>
-            <div
-              className="rounded-xl p-4 text-sm leading-relaxed space-y-1.5"
-              style={{ backgroundColor: 'var(--bg-panel-alt)', color: 'var(--text-secondary)' }}
-            >
-              <p>
-                • 기본 노래책 곡은 <strong style={{ color: 'var(--text-primary)' }}>2,000치즈</strong>, 스페셜·애교곡은{' '}
-                <strong style={{ color: 'var(--accent)' }}>5,000~10,000치즈</strong>로 곡 옆 금액을 확인해 주세요.
-              </p>
-              <p>• 고음 곡이나 당일 목 컨디션에 따라 키 조절 또는 1절 진행이 될 수 있어요.</p>
-            </div>
-          </section>
-
-          {/* Status Legend */}
-          <section className="space-y-2">
-            <h3 className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
-              곡 상태 표기 안내
-            </h3>
-            <div className="grid grid-cols-2 gap-2">
-              {ALL_STATUSES.map((st) => (
                 <div
-                  key={st}
-                  className="p-3 rounded-xl space-y-1"
-                  style={{ backgroundColor: 'var(--bg-panel-alt)' }}
+                  className="rounded-xl p-4 text-sm leading-relaxed space-y-2"
+                  style={{ backgroundColor: 'var(--bg-panel-alt)', color: 'var(--text-secondary)' }}
                 >
-                  <StatusBadge status={st} isLight={mode === 'light'} />
-                  <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                    {STATUS_META[st].description}
+                  <p>
+                    • 기본 노래책 곡은 <strong style={{ color: 'var(--text-primary)' }}>2,000치즈</strong>, 스페셜·애교곡은{' '}
+                    <strong style={{ color: 'var(--accent)' }}>5,000~10,000치즈</strong>로 곡 옆 금액을 확인해 주세요.
                   </p>
+                  <p>• 고음 곡이나 당일 목 컨디션에 따라 키 조절 또는 1절 진행이 될 수 있어요.</p>
                 </div>
-              ))}
-            </div>
-          </section>
+              </section>
 
-          {profile.links.length > 0 && (
-            <section>
-              <h3 className="text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
-                채널 · 커뮤니티
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {profile.links.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors hover:bg-[var(--chip-hover)]"
-                    style={{
-                      backgroundColor: 'var(--chip-bg)',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    <span>{link.label}</span>
-                    <ExternalLink className="w-3 h-3 opacity-70" />
-                  </a>
-                ))}
-              </div>
-            </section>
+              {/* Status Legend */}
+              <section className="space-y-2">
+                <h3 className="text-xs font-bold" style={{ color: 'var(--text-muted)' }}>
+                  곡 상태 표기 안내
+                </h3>
+                <div className="grid grid-cols-2 gap-2">
+                  {ALL_STATUSES.map((st) => (
+                    <div
+                      key={st}
+                      className="p-3 rounded-xl space-y-1"
+                      style={{ backgroundColor: 'var(--bg-panel-alt)' }}
+                    >
+                      <StatusBadge status={st} isLight={mode === 'light'} />
+                      <p className="text-[11px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                        {STATUS_META[st].description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {profile.links.length > 0 && (
+                <section>
+                  <h3 className="text-xs font-bold mb-2" style={{ color: 'var(--text-muted)' }}>
+                    채널 · 커뮤니티
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {profile.links.map((link) => (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors hover:bg-[var(--chip-hover)]"
+                        style={{
+                          backgroundColor: 'var(--chip-bg)',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        <span>{link.label}</span>
+                        <ExternalLink className="w-3 h-3 opacity-70" />
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </>
           )}
         </div>
       </div>

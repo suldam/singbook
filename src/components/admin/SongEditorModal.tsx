@@ -336,7 +336,7 @@ export function SongEditorModal({
             {/* Cheese Price */}
             <div className="space-y-1.5">
               <span className="text-xs font-semibold block" style={{ color: 'var(--text-secondary)' }}>
-                치즈 가격 (원) 🧀
+                치즈 🧀
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 {PRICE_PRESETS.map((p) => {
@@ -356,7 +356,7 @@ export function SongEditorModal({
                         color: active ? 'var(--accent-on)' : 'var(--text-secondary)',
                       }}
                     >
-                      {p.toLocaleString()}원
+                      {p.toLocaleString()}🧀
                     </button>
                   );
                 })}
@@ -380,7 +380,7 @@ export function SongEditorModal({
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] pointer-events-none"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    원
+                    🧀
                   </span>
                 </div>
               </div>
