@@ -345,6 +345,103 @@
   animation: confettiPop 820ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes winnerPop {
+  0% {
+    transform: scale(0.92);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  75% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes winnerHalo {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes cardSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes winnerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spinWobble {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(4deg);
+  }
+}
+
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(18deg);
+  }
+}
+
+.animate-winner-pop {
+  animation: winnerPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-winner-halo {
+  animation: winnerHalo 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-sheen {
+  animation: cardSheen 760ms cubic-bezier(0.2, 0, 0.2, 1) forwards;
+}
+
+.animate-winner-reveal {
+  animation: winnerReveal 380ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-spin-wobble {
+  animation: spinWobble 0.42s ease-in-out infinite;
+}
+
+.animate-sparkle-float {
+  animation: sparkleFloat 2.1s ease-in-out infinite;
+}
+
 .eq-bar-1 {
   animation: eqPulse 0.82s ease-in-out infinite;
   transform-origin: bottom;
@@ -375,6 +472,12 @@
   .animate-spark-ring,
   .animate-dock-shimmer,
   .animate-confetti-pop,
+  .animate-winner-pop,
+  .animate-winner-halo,
+  .animate-card-sheen,
+  .animate-winner-reveal,
+  .animate-spin-wobble,
+  .animate-sparkle-float,
   .eq-bar-1,
   .eq-bar-2,
   .eq-bar-3,
