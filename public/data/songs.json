@@ -381,12 +381,13 @@
     ],
     "status": "ready",
     "key": "원키",
-    "price": 1999,
+    "price": 2000,
     "difficulty": 4,
     "isRecommended": false,
     "isNew": false,
     "mrUrl": "https://youtu.be/nxZE2fWiEKw?si=GtHrQPHHqOiHANFG",
-    "coverUrl": "https://i.ytimg.com/vi/Nbc8d2vdLmw/maxresdefault.jpg"
+    "coverUrl": "https://i.ytimg.com/vi/Nbc8d2vdLmw/maxresdefault.jpg",
+    "addedAt": "2026-12-26"
   },
   {
     "id": "drowning-드라우닝-woodz",
