@@ -21,16 +21,16 @@
     "id": "christopher-bad-c5jh",
     "title": "Bad",
     "artist": "Christopher",
-    "aliases": [
-      "Under The Surface"
-    ],
     "language": "EN",
     "genres": [
       "R&B"
     ],
-    "status": "ready",
+    "aliases": [
+      "Under The Surface"
+    ],
+    "status": "special",
     "key": "원키",
-    "price": 2000,
+    "price": 5000,
     "difficulty": 4,
     "isRecommended": false,
     "isNew": true,
