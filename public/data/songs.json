@@ -1,5 +1,23 @@
 [
   {
+    "id": "디핵-d-hack-pateko-파테코-ohayo-my-night-no5m",
+    "title": "OHAYO MY NIGHT",
+    "artist": "디핵(D-Hack), PATEKO(파테코)",
+    "language": "KR",
+    "genres": [
+      "랩/힙합"
+    ],
+    "status": "ready",
+    "key": "+3",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/4KjCSKpjjIw?si=ljaI7d-zAySF2lnV",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/004/600/4600177.jpg?type=r480Fll&v=20230331151423",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "christopher-bad-c5jh",
     "title": "Bad",
     "artist": "Christopher",
