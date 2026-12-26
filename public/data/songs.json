@@ -1,5 +1,27 @@
 [
   {
+    "id": "lay-bn-ko6i",
+    "title": "℃",
+    "artist": "Lay.bn",
+    "aliases": [
+      "ay.bn ℃",
+      "Diving - Single"
+    ],
+    "language": "KR",
+    "genres": [
+      "K-POP"
+    ],
+    "status": "ready",
+    "key": "-1",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/q7FCCMnI_X0?si=7Cq9TiuctwvzzP_0",
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/bc/7a/a5bc7acd-bc8f-a82e-6304-59075e61cc77/cover_KM0023006_1.jpg/600x600bb.jpg",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "d-ark-디아크-genius-feat-창모-ish7",
     "title": "GENIUS (Feat. 창모)",
     "artist": "D.Ark(디아크)",
