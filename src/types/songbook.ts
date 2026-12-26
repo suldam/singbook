@@ -102,14 +102,6 @@ export interface VtuberProfile {
   playlists: PlaylistRule[];
 }
 
-export interface GitHubConfig {
-  owner: string;
-  repo: string;
-  branch: string;
-  token: string;
-  rememberToken: boolean;
-}
-
 export const LANGUAGE_LABELS: Record<SongLanguage, string> = {
   KR: '한국어',
   JP: '일본어',
