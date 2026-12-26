@@ -6,24 +6,27 @@ import {
   Library,
   Moon,
   Search,
-  Shuffle,
   Sparkles,
   Sun,
 } from 'lucide-react';
-import type { PlaylistRule, ThemeMode, VtuberProfile } from '../../types/songbook';
+import type { PlaylistRule, Song, ThemeMode, VtuberProfile } from '../../types/songbook';
 import { PlaylistIcon } from '../common/PlaylistIcon';
+import { SidebarRoulette } from './SidebarRoulette';
 
 interface SidebarProps {
   profile: VtuberProfile;
   activePlaylistId: string;
   playlistCounts: Record<string, number>;
   favoritesCount: number;
+  roulettePool: Song[];
+  roulettePoolLabel: string;
   mode: ThemeMode;
   onSelectPlaylist: (id: string) => void;
-  onOpenRandom: () => void;
   onFocusSearch: () => void;
   onToggleTheme: () => void;
   onOpenRules: () => void;
+  onCopySong: (song: Song) => void;
+  onInspectSong: (song: Song) => void;
 }
 
 export function Sidebar({
@@ -31,12 +34,15 @@ export function Sidebar({
   activePlaylistId,
   playlistCounts,
   favoritesCount,
+  roulettePool,
+  roulettePoolLabel,
   mode,
   onSelectPlaylist,
-  onOpenRandom,
   onFocusSearch,
   onToggleTheme,
   onOpenRules,
+  onCopySong,
+  onInspectSong,
 }: SidebarProps) {
   return (
     <aside className="hidden lg:flex flex-col w-[264px] shrink-0 gap-2 h-full min-h-0 select-none">
@@ -59,16 +65,6 @@ export function Sidebar({
         >
           <Home className="w-5 h-5 shrink-0" />
           <span>홈 · 전체 노래책</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={onOpenRandom}
-          className="w-full flex items-center gap-3.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer hover:bg-[var(--bg-hover)]"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          <Shuffle className="w-5 h-5 shrink-0" style={{ color: 'var(--accent)' }} />
-          <span>랜덤 뽑기</span>
         </button>
 
         <button
@@ -262,6 +258,15 @@ export function Sidebar({
           )}
         </div>
       </div>
+
+      {/* Embedded Vertical Slot-Machine Random Roulette directly under Genre Menu */}
+      <SidebarRoulette
+        pool={roulettePool}
+        poolLabel={roulettePoolLabel}
+        mode={mode}
+        onCopySong={onCopySong}
+        onInspectSong={onInspectSong}
+      />
     </aside>
   );
 }

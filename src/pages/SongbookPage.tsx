@@ -250,12 +250,15 @@ export function SongbookPage({
           activePlaylistId={activePlaylistId}
           playlistCounts={playlistCounts}
           favoritesCount={favoriteIds.length}
+          roulettePool={filteredSongs.length > 0 ? filteredSongs : songs}
+          roulettePoolLabel={filteredSongs.length > 0 ? poolLabel : '전체 노래책'}
           mode={mode}
           onSelectPlaylist={handleSelectPlaylist}
-          onOpenRandom={() => setRandomOpen(true)}
           onFocusSearch={handleFocusSearch}
           onToggleTheme={onToggleTheme}
           onOpenRules={() => setGuideModal('homework')}
+          onCopySong={handleCopySong}
+          onInspectSong={handleSelectSong}
         />
 
         {/* Center Viewport */}

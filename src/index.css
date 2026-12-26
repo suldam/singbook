@@ -442,6 +442,20 @@
   animation: sparkleFloat 2.1s ease-in-out infinite;
 }
 
+@keyframes tickerTick {
+  0%,
+  100% {
+    transform: translateX(0) scale(1);
+  }
+  50% {
+    transform: translateX(2.5px) scale(1.15);
+  }
+}
+
+.animate-ticker-tick {
+  animation: tickerTick 140ms ease-in-out infinite;
+}
+
 .eq-bar-1 {
   animation: eqPulse 0.82s ease-in-out infinite;
   transform-origin: bottom;
