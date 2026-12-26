@@ -1,5 +1,49 @@
 [
   {
+    "id": "이하이-어려워-ehs4",
+    "title": "어려워",
+    "artist": "이하이",
+    "aliases": [
+      "이하이 어려워",
+      "4 ONLY"
+    ],
+    "language": "KR",
+    "genres": [
+      "발라드"
+    ],
+    "status": "ready",
+    "key": "원키",
+    "price": 2000,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/N5t6kIz_3Lg?si=ve6Twplt05FcinYs",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/006/391/6391867.jpg?type=r480Fll&v=20260805112904",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "id": "에이토-향수-z275",
+    "title": "향수 (香水)",
+    "artist": "에이토",
+    "aliases": [
+      "에이토 향수",
+      "香水",
+      "瑛人",
+      "香水 - Single"
+    ],
+    "language": "JP",
+    "genres": [
+      "J-POP"
+    ],
+    "status": "ready",
+    "key": "+1",
+    "price": 2000,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/UJaQ3puXnfk?si=BuvfncuVfF3noE7U",
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/28/44/41/28444162-b661-75d4-da6f-deaf578c8fb6/ANTCD-A0000002161.jpg/600x600bb.jpg",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "잘지내길바래-김승민",
     "title": "잘지내길바래",
     "artist": "김승민",
@@ -5341,12 +5385,13 @@
     ],
     "status": "special",
     "key": "원키",
-    "price": 10000,
+    "price": 5000,
     "difficulty": 5,
     "isRecommended": true,
     "isNew": false,
     "mrUrl": "https://youtu.be/DiYKLCa7ypQ?si=RA08hxy5pfEV9rvG",
-    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/63/6f/79/636f796b-7657-2fef-af92-a1df12c934f4/8809492028545.jpg/600x600bb.jpg"
+    "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/63/6f/79/636f796b-7657-2fef-af92-a1df12c934f4/8809492028545.jpg/600x600bb.jpg",
+    "addedAt": "2026-12-26"
   },
   {
     "id": "퇴근송-모찌멜로디",
