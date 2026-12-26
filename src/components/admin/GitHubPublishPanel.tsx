@@ -1,12 +1,25 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, CloudUpload, ExternalLink, KeyRound, ShieldCheck } from 'lucide-react';
+import {
+  CheckCircle2,
+  Cloud,
+  CloudUpload,
+  ExternalLink,
+  KeyRound,
+  ShieldCheck,
+} from 'lucide-react';
 import type { GitHubConfig, Song, VtuberProfile } from '../../types/songbook';
+import {
+  publishViaCloudflareServer,
+  type AdminAuthState,
+} from '../../utils/adminAuth';
 import { commitJsonToGitHub, testGitHubConnection } from '../../utils/githubApi';
 
 interface GitHubPublishPanelProps {
   profile: VtuberProfile;
   songs: Song[];
+  authState: AdminAuthState;
   onPublished: () => void;
+  onSessionExpired: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -17,18 +30,24 @@ const TOKEN_SESSION_KEY = 'vtuber_songbook_gh_pat_session_v1';
 export function GitHubPublishPanel({
   profile,
   songs,
+  authState,
   onPublished,
+  onSessionExpired,
   onNotify,
 }: GitHubPublishPanelProps) {
+  const [defaultOwner = 'suldam', defaultRepo = 'singbook'] = (
+    authState.repo || 'suldam/singbook'
+  ).split('/');
+
   const [config, setConfig] = useState<GitHubConfig>(() => {
-    let owner = '';
-    let repo = '';
-    let branch = 'main';
+    let owner = defaultOwner;
+    let repo = defaultRepo;
+    let branch = authState.branch || 'main';
     try {
       const savedMeta = JSON.parse(localStorage.getItem(META_STORAGE_KEY) ?? '{}');
-      owner = savedMeta.owner ?? '';
-      repo = savedMeta.repo ?? '';
-      branch = savedMeta.branch ?? 'main';
+      owner = savedMeta.owner || defaultOwner;
+      repo = savedMeta.repo || defaultRepo;
+      branch = savedMeta.branch || authState.branch || 'main';
     } catch {
       // Ignore malformed storage
     }
@@ -46,12 +65,14 @@ export function GitHubPublishPanel({
 
   const [testing, setTesting] = useState(false);
   const [publishing, setPublishing] = useState(false);
+  const [serverPublishing, setServerPublishing] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ ok: boolean; text: string; url?: string } | null>(
     null,
   );
-  const [commitMsg, setCommitMsg] = useState(
-    `노래책 업데이트 (${songs.length}곡)`,
+  const [serverStatus, setServerStatus] = useState<{ ok: boolean; text: string; url?: string } | null>(
+    null,
   );
+  const [commitMsg, setCommitMsg] = useState(`노래책 업데이트 (${songs.length}곡)`);
 
   useEffect(() => {
     localStorage.setItem(
@@ -69,6 +90,34 @@ export function GitHubPublishPanel({
       sessionStorage.removeItem(TOKEN_SESSION_KEY);
     }
   }, [config]);
+
+  const handleServerPublish = async () => {
+    setServerPublishing(true);
+    setServerStatus(null);
+    const msg = commitMsg.trim() || `노래책 업데이트 (${songs.length}곡)`;
+    const res = await publishViaCloudflareServer(profile, songs, msg);
+    setServerPublishing(false);
+
+    if (res.unauthorized) {
+      onSessionExpired();
+      return;
+    }
+
+    if (res.ok) {
+      setServerStatus({
+        ok: true,
+        text: 'Cloudflare 서버로 GitHub 커밋 완료! 약 20~40초 뒤 시청자 노래책이 자동 갱신됩니다.',
+        url: res.commitUrl,
+      });
+      onPublished();
+      onNotify('Cloudflare 서버로 저장 & 배포 요청 완료!');
+    } else {
+      setServerStatus({
+        ok: false,
+        text: res.error || '서버 저장에 실패했어요.',
+      });
+    }
+  };
 
   const handleTest = async () => {
     setTesting(true);
@@ -104,34 +153,138 @@ export function GitHubPublishPanel({
 
   return (
     <div className="space-y-6">
+      {/* Cloudflare Server-Side 1-Click Publish (Active when hosted on Cloudflare Pages) */}
+      {authState.mode === 'cloudflare' && (
+        <section
+          className="rounded-2xl border p-5 space-y-4"
+          style={{
+            backgroundColor: 'rgba(var(--accent-rgb), 0.08)',
+            borderColor: 'rgba(var(--accent-rgb), 0.3)',
+          }}
+        >
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2 text-base font-extrabold" style={{ color: 'var(--accent)' }}>
+              <Cloud className="w-5 h-5" />
+              <span>Cloudflare 서버 .env 원클릭 저장 & 배포</span>
+            </div>
+            <span
+              className="text-[11px] font-bold px-2.5 py-1 rounded-full"
+              style={{ backgroundColor: 'var(--bg-panel)', color: 'var(--text-secondary)' }}
+            >
+              대상: {authState.repo} ({authState.branch})
+            </span>
+          </div>
+
+          {authState.canPublish ? (
+            <>
+              <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Cloudflare 서버에 암호화 저장된 <code>GITHUB_TOKEN</code>으로 안전하게 커밋합니다.
+                브라우저에 토큰을 입력할 필요 없이 버튼 한 번으로 바로 반영돼요!
+              </p>
+
+              <label className="block space-y-1">
+                <span className="text-xs font-semibold" style={{ color: 'var(--text-secondary)' }}>
+                  업데이트 기록 메모 (커밋 메시지)
+                </span>
+                <input
+                  type="text"
+                  value={commitMsg}
+                  onChange={(e) => setCommitMsg(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl text-sm border"
+                  style={{
+                    backgroundColor: 'var(--bg-panel)',
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--text-primary)',
+                  }}
+                />
+              </label>
+
+              {serverStatus && (
+                <div
+                  className={`p-3.5 rounded-xl text-xs font-medium border flex items-start gap-2 ${
+                    serverStatus.ok
+                      ? 'bg-emerald-500/12 text-emerald-300 border-emerald-400/30'
+                      : 'bg-rose-500/12 text-rose-300 border-rose-400/30'
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <div>{serverStatus.text}</div>
+                    {serverStatus.url && (
+                      <a
+                        href={serverStatus.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 underline font-bold"
+                      >
+                        <span>GitHub 커밋 내역 확인</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="button"
+                disabled={serverPublishing}
+                onClick={() => void handleServerPublish()}
+                className="w-full py-3.5 px-5 rounded-full text-sm font-extrabold flex items-center justify-center gap-2 transition-transform enabled:active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-on)',
+                  boxShadow: 'var(--shadow-glow)',
+                }}
+              >
+                <CloudUpload className="w-4 h-4" />
+                <span>
+                  {serverPublishing
+                    ? 'Cloudflare 서버에서 GitHub에 저장 중...'
+                    : `토큰 입력 없이 바로 저장 & 배포 (${songs.length}곡)`}
+                </span>
+              </button>
+            </>
+          ) : (
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              Cloudflare Pages → <strong>Settings → Variables and Secrets</strong>에{' '}
+              <code>GITHUB_TOKEN</code> (Fine-grained PAT, <code>Contents: Read and write</code>) 시크릿을 추가하면
+              브라우저에 토큰을 입력하지 않고도 여기서 1클릭 저장이 가능해집니다!
+            </p>
+          )}
+        </section>
+      )}
+
       {/* Free Hosting Summary Banner */}
       <section
         className="rounded-2xl border p-5 space-y-2.5"
         style={{
-          backgroundColor: 'rgba(var(--accent-rgb), 0.08)',
-          borderColor: 'rgba(var(--accent-rgb), 0.25)',
+          backgroundColor: 'var(--bg-panel)',
+          borderColor: 'var(--border-subtle)',
         }}
       >
         <div className="flex items-center gap-2 text-sm font-bold" style={{ color: 'var(--accent)' }}>
           <ShieldCheck className="w-4 h-4" />
-          <span>서버 비용 0원 · 원클릭 자동 반영 구조</span>
+          <span>서버 비용 0원 · Cloudflare Pages 서버 .env & GitHub 자동 반영</span>
         </div>
         <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          <strong>Cloudflare Pages</strong>(무제한 트래픽 · 상업 방송 허용 · 무료) 또는{' '}
-          <strong>GitHub Pages</strong>에 이 저장소를 한 번만 연결해 두면, 아래 버튼 한 번으로{' '}
-          <code>public/data/songs.json</code>과 <code>profile.json</code>이 자동 커밋되어 시청자 페이지가 갱신됩니다.
-          입력한 토큰은 소스코드에 절대 저장되지 않고 <strong>지금 사용 중인 본인 브라우저</strong>에서만 사용됩니다.
+          <strong>Cloudflare Pages</strong>에 <code>suldam/singbook</code> 저장소를 연결하고{' '}
+          <code>ADMIN_PASSWORD</code>, <code>GITHUB_TOKEN</code> 시크릿을 설정하면 비밀번호와 토큰이
+          브라우저에 전혀 노출되지 않는 안전한 개인 노래책 서버가 월 0원으로 완성됩니다.
         </p>
       </section>
 
-      {/* GitHub API Connection Form */}
+      {/* Manual Browser PAT GitHub API Form (Always available as fallback) */}
       <section
         className="rounded-2xl border p-5 space-y-4"
         style={{ backgroundColor: 'var(--bg-panel)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="flex items-center gap-2 font-bold text-base" style={{ color: 'var(--text-primary)' }}>
           <KeyRound className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-          <span>GitHub 저장소 연동 설정</span>
+          <span>
+            {authState.mode === 'cloudflare'
+              ? '직접 GitHub 토큰으로 저장하기 (수동 방식)'
+              : 'GitHub 저장소 직접 연동 저장'}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -143,7 +296,7 @@ export function GitHubPublishPanel({
               type="text"
               value={config.owner}
               onChange={(e) => setConfig({ ...config, owner: e.target.value })}
-              placeholder="예: luna-vtuber"
+              placeholder="suldam"
               className="w-full px-3.5 py-2 rounded-xl text-sm border"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
@@ -161,7 +314,7 @@ export function GitHubPublishPanel({
               type="text"
               value={config.repo}
               onChange={(e) => setConfig({ ...config, repo: e.target.value })}
-              placeholder="예: vtuber-songbook"
+              placeholder="singbook"
               className="w-full px-3.5 py-2 rounded-xl text-sm border"
               style={{
                 backgroundColor: 'var(--bg-elevated)',
@@ -223,7 +376,7 @@ export function GitHubPublishPanel({
           <button
             type="button"
             disabled={testing}
-            onClick={handleTest}
+            onClick={() => void handleTest()}
             className="px-4 py-2 rounded-full text-xs font-semibold border cursor-pointer disabled:opacity-50"
             style={{
               backgroundColor: 'var(--bg-elevated)',
@@ -281,12 +434,21 @@ export function GitHubPublishPanel({
         <button
           type="button"
           disabled={publishing}
-          onClick={handlePublish}
-          className="w-full py-3 px-5 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-transform active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+          onClick={() => void handlePublish()}
+          className="w-full py-3 px-5 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-transform enabled:active:scale-[0.98] disabled:opacity-50 cursor-pointer"
           style={{
-            backgroundColor: 'var(--accent)',
-            color: 'var(--accent-on)',
-            boxShadow: 'var(--shadow-glow)',
+            backgroundColor:
+              authState.mode === 'cloudflare' && authState.canPublish
+                ? 'var(--chip-bg)'
+                : 'var(--accent)',
+            color:
+              authState.mode === 'cloudflare' && authState.canPublish
+                ? 'var(--text-primary)'
+                : 'var(--accent-on)',
+            boxShadow:
+              authState.mode === 'cloudflare' && authState.canPublish
+                ? undefined
+                : 'var(--shadow-glow)',
           }}
         >
           <CloudUpload className="w-4 h-4" />
@@ -311,12 +473,14 @@ export function GitHubPublishPanel({
             GitHub 로그인 → 우측 상단 프로필 → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong> 이동
           </li>
           <li>
-            <strong>Generate new token</strong> 클릭 → Repository access에서 <strong>Only select repositories</strong> 선택 후 노래책 저장소 1개만 지정
+            <strong>Generate new token</strong> 클릭 → Repository access에서 <strong>Only select repositories</strong> 선택 후 <code>singbook</code> 저장소 1개만 지정
           </li>
           <li>
             Permissions → Repository permissions에서 <strong>Contents</strong> 항목만 <strong>Read and write</strong>로 변경 후 발급
           </li>
-          <li>생성된 <code>github_pat_...</code> 문자열을 위 입력창에 붙여넣고 <strong>연결 테스트</strong> 클릭!</li>
+          <li>
+            발급받은 <code>github_pat_...</code> 문자열을 Cloudflare Pages 시크릿(<code>GITHUB_TOKEN</code>) 또는 위 입력창에 등록하면 끝!
+          </li>
         </ol>
       </section>
     </div>

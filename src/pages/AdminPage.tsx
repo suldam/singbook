@@ -1,23 +1,30 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Cloud,
   CloudUpload,
   Download,
   ExternalLink,
   FileSpreadsheet,
   ImagePlus,
   Loader2,
-  Lock,
+  LogOut,
   Music2,
   Palette,
   Pencil,
   RotateCcw,
   Search,
+  ShieldCheck,
   Star,
   Trash2,
 } from 'lucide-react';
 import type { Song, SongStatus, ThemeMode, VtuberProfile } from '../types/songbook';
 import { STATUS_META } from '../types/songbook';
+import {
+  logoutAdminSession,
+  probeAdminAuth,
+  type AdminAuthState,
+} from '../utils/adminAuth';
 import { downloadTextFile } from '../utils/csv';
 import { findBestCoverForSong } from '../utils/musicSearch';
 import { matchesSearch } from '../utils/search';
@@ -42,28 +49,32 @@ interface AdminPageProps {
 
 type AdminTab = 'songs' | 'csv' | 'profile' | 'publish';
 
-const ADMIN_UNLOCK_KEY = 'vtuber_songbook_admin_unlocked_v1';
-
 export default function AdminPage({
   profile,
   songs,
+  mode,
   hasLocalDraft,
   onSaveDraft,
   onClearDraft,
   onGoViewer,
 }: AdminPageProps) {
-  const expectedHash = profile.adminPassHash?.trim() ?? '';
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
-    if (!expectedHash) return true;
-    return sessionStorage.getItem(ADMIN_UNLOCK_KEY) === expectedHash;
-  });
-
+  const [authState, setAuthState] = useState<AdminAuthState | null>(null);
   const [tab, setTab] = useState<AdminTab>('songs');
   const [query, setQuery] = useState('');
   const [editingSong, setEditingSong] = useState<Song | null | undefined>(undefined);
   const [enrichProgress, setEnrichProgress] = useState<{ done: number; total: number } | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void probeAdminAuth().then((state) => {
+      if (alive) setAuthState(state);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const notify = (msg: string) => {
     setToastMsg(msg);
@@ -156,6 +167,12 @@ export default function AdminPage({
     onSaveDraft(profile, importMode === 'replace' ? imported : [...imported, ...songs]);
   };
 
+  const handleLogout = async () => {
+    if (!authState) return;
+    await logoutAdminSession(authState.mode);
+    setAuthState({ ...authState, authenticated: false });
+  };
+
   const tabs: Array<{ id: AdminTab; label: string; icon: React.ReactNode }> = [
     { id: 'songs', label: `노래 관리 (${songs.length})`, icon: <Music2 className="w-4 h-4" /> },
     { id: 'csv', label: '엑셀 · 백업', icon: <FileSpreadsheet className="w-4 h-4" /> },
@@ -163,15 +180,25 @@ export default function AdminPage({
     { id: 'publish', label: '무료 배포 · 저장', icon: <CloudUpload className="w-4 h-4" /> },
   ];
 
-  if (expectedHash && !unlocked) {
+  // Checking auth backend on mount
+  if (!authState) {
+    return (
+      <div
+        className="min-h-screen w-full flex flex-col items-center justify-center gap-3"
+        style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-muted)' }}
+      >
+        <Loader2 className="w-6 h-6 animate-spin" style={{ color: 'var(--accent)' }} />
+        <span className="text-xs font-semibold">관리자 인증 환경 확인 중...</span>
+      </div>
+    );
+  }
+
+  if (!authState.authenticated) {
     return (
       <AdminLockScreen
         vtuberName={profile.name}
-        expectedHash={expectedHash}
-        onUnlock={() => {
-          sessionStorage.setItem(ADMIN_UNLOCK_KEY, expectedHash);
-          setUnlocked(true);
-        }}
+        authState={authState}
+        onUnlock={(nextState) => setAuthState(nextState)}
         onGoViewer={onGoViewer}
       />
     );
@@ -199,10 +226,34 @@ export default function AdminPage({
               <span>노래책으로</span>
             </button>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="font-display font-bold text-base sm:text-lg">노래책 관리</h1>
+                {authState.mode === 'cloudflare' && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400">
+                    <Cloud className="w-3 h-3" />
+                    <span>서버 .env 인증됨</span>
+                  </span>
+                )}
+                {authState.mode === 'local' && (
+                  <span
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold"
+                    style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-secondary)' }}
+                  >
+                    <span>로컬 개발 모드</span>
+                  </span>
+                )}
+                {authState.mode === 'static-pat' && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-400">
+                    <ShieldCheck className="w-3 h-3" />
+                    <span>GitHub 인증됨</span>
+                  </span>
+                )}
                 {hasLocalDraft && (
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/18 text-amber-300">
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/18 ${
+                      mode === 'light' ? 'text-amber-800' : 'text-amber-300'
+                    }`}
+                  >
                     저장 전
                   </span>
                 )}
@@ -214,19 +265,16 @@ export default function AdminPage({
           </div>
 
           <div className="flex items-center gap-2">
-            {expectedHash && (
+            {authState.mode !== 'local' && (
               <button
                 type="button"
-                onClick={() => {
-                  sessionStorage.removeItem(ADMIN_UNLOCK_KEY);
-                  setUnlocked(false);
-                }}
-                title="관리자 화면 잠그기"
+                onClick={() => void handleLogout()}
+                title="관리자 로그아웃 및 잠금"
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold cursor-pointer hover:bg-[var(--chip-hover)]"
                 style={{ backgroundColor: 'var(--chip-bg)', color: 'var(--text-secondary)' }}
               >
-                <Lock className="w-3.5 h-3.5" />
-                <span>잠금</span>
+                <LogOut className="w-3.5 h-3.5" />
+                <span>로그아웃</span>
               </button>
             )}
             {hasLocalDraft && (
@@ -262,6 +310,34 @@ export default function AdminPage({
 
       {/* Main Workspace */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+        {hasLocalDraft && tab !== 'publish' && (
+          <div
+            className="rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+            style={{
+              backgroundColor: 'rgba(245, 158, 11, 0.1)',
+              borderColor: 'rgba(245, 158, 11, 0.35)',
+            }}
+          >
+            <p
+              className={`text-xs sm:text-sm font-medium leading-relaxed ${
+                mode === 'light' ? 'text-amber-900' : 'text-amber-200'
+              }`}
+            >
+              지금 수정한 내용은 <strong>내 브라우저 임시 미리보기</strong>에만 저장되어 있어요. 시청자 화면에 반영하려면{' '}
+              <strong>무료 배포 · 저장</strong>에서 GitHub로 전송(자동 커밋)해야 합니다!
+            </p>
+            <button
+              type="button"
+              onClick={() => setTab('publish')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold cursor-pointer shrink-0 transition-transform active:scale-[0.96]"
+              style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-on)' }}
+            >
+              <CloudUpload className="w-3.5 h-3.5" />
+              <span>저장 & 배포하러 가기</span>
+            </button>
+          </div>
+        )}
+
         {/* Clean Tab Bar */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {tabs.map((t) => {
@@ -364,7 +440,7 @@ export default function AdminPage({
                       </div>
                     </div>
 
-                    {/* Simple Inline Controls (No Modal Needed for Common Tweaks!) */}
+                    {/* Simple Inline Controls */}
                     <div className="flex items-center gap-1.5 shrink-0">
                       {song.mrUrl && (
                         <a
@@ -467,7 +543,9 @@ export default function AdminPage({
           <GitHubPublishPanel
             profile={profile}
             songs={songs}
+            authState={authState}
             onPublished={() => {}}
+            onSessionExpired={() => setAuthState({ ...authState, authenticated: false })}
             onNotify={notify}
           />
         )}

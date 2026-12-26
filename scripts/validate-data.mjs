@@ -24,7 +24,7 @@ try {
   if (!profile.name || !Array.isArray(profile.playlists) || !Array.isArray(profile.requestFormats)) {
     fail('profile.json 필수 필드(name, playlists, requestFormats)가 누락되었습니다.');
   } else {
-    console.log(`✅ profile.json 유효함 (버튜버: ${profile.name}, 플레이리스트 ${profile.playlists.length}개)`);
+    console.log(`✅ profile.json 유효함 (버튜버: ${profile.name}, 장르 ${profile.playlists.length}개)`);
   }
 } catch (err) {
   fail(`profile.json 파싱 실패: ${err.message}`);

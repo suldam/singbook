@@ -193,9 +193,9 @@ export function DetailPanel({
           >
             <div className="flex items-center gap-2.5">
               <span
-                className="w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center"
+                className="w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-white"
                 style={{
-                  boxShadow: 'inset 0 0 0 1px var(--img-ring)',
+                  boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)',
                 }}
               >
                 <img

@@ -1,30 +1,27 @@
-# 🎤 버튜버 노래책 (Spotify × 여자 버튜버 감성 · JSON 기반)
+# 🎤 설담 (Suldam) 노래책 — 담이와 포롱이의 노래책
 
-서버 비용 **월 0원**으로 운영할 수 있는 개인 여자 버튜버용 웹 노래책입니다.  
-시청자에게는 스포티파이처럼 익숙하고 감성적인 노래책 화면을 제공하고, 버튜버(또는 매니저)는 내장 관리 페이지(`/#/admin`)에서 JSON을 직접 건드리지 않고도 곡을 편하게 관리·배포할 수 있습니다.
+서버 비용 **월 0원**으로 운영하는 개인 버튜버 웹 노래책입니다.  
+시청자에게는 스포티파이 스타일의 깔끔한 노래책 화면을 제공하고, 관리 페이지(`/#/admin`)에서 JSON을 직접 건드리지 않고도 곡을 빠르게 검색·추가·배포할 수 있습니다.
 
 ---
 
 ## ✨ 주요 기능
 
 ### 시청자 화면 (`/#/`)
-- **스포티파이 감성 × 여자 버튜버 테마**: 기본 **미드나잇 로즈(다크)** + **크림 블러쉬(파스텔 라이트)** 전환 지원, `profile.json` 퍼스널 컬러 연동
-- **초고속 통합 검색**: 한글 **초성검색**(`ㅂㅍㅈ` → `밤편지`, `ㅅㄱㅇㅈㅍㅅ` → `사건의 지평선`) + 일본어 원제/영문명/애니 제목 별칭 동시 검색
-- **큐레이션 플레이리스트 & 필터**: 언어별·분위기별·가창 상태(`완곡` / `1절` / `연습중` / `스페셜`) 필터 및 정렬
-- **원클릭 신청 문구 복사**: 채팅 신청 / 후원 신청 / 곡명만 복사 포맷 전환 + 감성 토스트 알림
-- **랜덤 뽑기 (셔플 룰렛)**: 현재 보고 있는 플레이리스트/필터 범위에서 랜덤 1곡 추천
-- **내 찜 목록 (로컬 저장)** & **유튜브 커버/클립 미리듣기** & **URL 공유**
-- **모바일·방송 반창 최적화**: 스마트폰에서도 한 손으로 탐색·복사 가능
+- **깔끔한 스포티파이 스타일 UI**: 다크/라이트 모드 전환, `profile.json` 퍼스널 컬러 연동
+- **초고속 통합 검색**: 한글 **초성검색**(`ㅂㅍㅈ` → `밤편지`, `ㅅㄱㅇㅈㅍㅅ` → `사건의 지평선`) + 일본어 원제/영문명/별칭 동시 검색
+- **장르별 탐색 & 필터**: 장르 아이콘 목록, 언어별·가창 상태(`완곡` / `1절` / `연습중` / `스페셜`) 필터 및 정렬
+- **숙제곡 신청하기 안내 모달**: 치즈 금액표(한국곡 3만 / 외국곡·초고음곡·4분 이상곡 각 +1만)와 3단계 신청 방법 한눈에 보기
+- **원클릭 신청 문구 복사**: 채팅 신청 / 치즈 후원 / 곡명만 포맷 전환 + 포롱이 토스트 알림
+- **랜덤 뽑기 (셔플 룰렛)** & **내 찜 목록** & **유튜브 MR/미리듣기**
 
 ### 개인 노래 관리 스튜디오 (`/#/admin`)
-- 시청자 UI에는 링크가 노출되지 않으며, 주소 뒤에 `/#/admin`을 붙여 접속합니다.
-- **곡 추가 / 수정 / 복제 / 삭제**: **앨범 커버·곡 정보 무료 자동 검색**(iTunes 카탈로그 통합 검색으로 600×600 공식 정사각형 커버·제목·가수·장르 원클릭 입력), 커버 없는 곡 일괄 자동 채우기(`npm run enrich-covers`), 중복 곡 자동 경고
-- **엑셀 · 구글 시트 복붙 대량 이관 & CSV 백업**
-- **프로필 · 퍼스널 컬러 · 신청 포맷 · 규칙 실시간 편집**
-- **3가지 무료 저장/배포 방식 지원**:
-  1. **GitHub 원클릭 바로 저장 & 자동 배포** (본인 브라우저에서 Fine-grained PAT 입력)
-  2. **JSON 다운로드 후 GitHub 웹 드래그 업로드** (토큰 설정 없이 즉시 사용)
-  3. **로컬 VS Code 직접 편집** (`songs.schema.json` 자동완성 + `npm run validate` 검증)
+- **3초 자동완성 추가**: iTunes 공식 카탈로그 검색으로 600×600 앨범 커버·제목·가수·장르 자동 입력 + 유튜브 MR URL 모달
+- **엑셀 · CSV 복붙 대량 이관 & 백업**
+- **프로필 · 퍼스널 컬러 · 신청 포맷 · 안내문 실시간 편집**
+- **Cloudflare Pages 서버 `.env` 보안 인증**:
+  - `functions/api/auth.ts` + `functions/api/publish.ts`가 Cloudflare 서버에서 `ADMIN_PASSWORD`와 `GITHUB_TOKEN` 시크릿을 안전하게 처리합니다.
+  - 비밀번호나 토큰이 공개 `profile.json`이나 브라우저 JS 번들에 전혀 노출되지 않습니다.
 
 ---
 
@@ -36,43 +33,32 @@ npm run dev
 ```
 
 - 시청자 노래책: `http://localhost:5173/`
-- 노래 관리 스튜디오: `http://localhost:5173/#/admin`
+- 노래 관리 스튜디오: `http://localhost:5173/#/admin` (로컬 개발 시 바로 입장)
 - 데이터 유효성/중복 검사: `npm run validate`
 - 프로덕션 빌드: `npm run build`
 
 ---
 
-## ☁️ 무료 호스팅 배포 가이드 (월 0원)
+## ☁️ Cloudflare Pages 무료 배포 + 서버 `.env` 잠금 설정 (추천 ⭐)
 
-### 방법 1 · Cloudflare Pages (가장 추천 ⭐)
-> **무료 대역폭 무제한**, **수익 방송(치즈·별풍선·슈퍼챗) 상업 이용 허용**, 서울 CDN 초고속 로딩, 비공개(Private) GitHub 저장소 연결 가능
+> **무료 대역폭 무제한**, **수익 방송(치즈·슈퍼챗) 상업 이용 허용**, **서버 환경변수(Secret) 기반 관리자 로그인 & 1클릭 저장** 지원
 
-1. 이 폴더를 본인 GitHub 계정의 새 저장소(예: `my-songbook`)에 올립니다.
-2. [Cloudflare Dashboard](https://dash.cloudflare.com/) 가입 → **Workers & Pages → Create → Pages → Connect to Git** 클릭
-3. 방금 만든 GitHub 저장소 선택 후 아래처럼 입력:
+1. [Cloudflare Dashboard](https://dash.cloudflare.com/) 로그인 → **Workers & Pages → Create → Pages → Connect to Git**
+2. GitHub 저장소 `suldam/singbook` 선택 후 아래처럼 입력:
    - **Framework preset**: `Vite`
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
-4. **Save and Deploy** 클릭 → 약 1분 뒤 `https://my-songbook.pages.dev` 무료 주소가 생성됩니다!
-
-### 방법 2 · GitHub Pages (초간편 대안)
-1. GitHub 저장소 **Settings → Pages** 이동
-2. `npm run build`로 생성된 `dist` 폴더를 배포하거나 GitHub Actions Vite 워크플로우를 연결하면 `https://아이디.github.io/저장소명/` 주소로 무료 호스팅됩니다. (`vite.config.ts`에 `base: './'` 및 Hash 라우팅이 적용되어 코드 수정 없이 바로 동작합니다.)
-
----
-
-## 🎵 평소 노래 추가·수정하는 가장 편한 방법
-
-1. 배포된 내 노래책 주소 뒤에 **`/#/admin`**을 붙여 접속합니다. (예: `https://my-songbook.pages.dev/#/admin`)
-2. **곡 관리** 탭에서 노래를 추가하거나, **엑셀/CSV** 탭에서 구글 시트 목록을 복붙합니다.
-3. 저장은 두 가지 중 편한 방법을 쓰면 됩니다:
-   - **원클릭 배포**: **무료 배포 · GitHub 반영** 탭에서 이 저장소 전용 Fine-grained PAT(`Contents: Read and write` 권한만 부여)를 입력하고 **[GitHub에 바로 저장 & 배포]** 클릭 → 약 30초 뒤 시청자 사이트 자동 갱신!
-   - **수동 업로드**: 우측 상단 **[songs.json 저장]** 버튼으로 파일 다운로드 → GitHub 저장소의 `public/data/` 폴더에 드래그 앤 드롭!
+3. 배포 후 **Settings → Variables and Secrets**에서 아래 환경변수를 **Secret (암호화)** 타입으로 등록:
+   - `ADMIN_PASSWORD` *(필수)*: `/#/admin` 로그인에 사용할 관리자 비밀번호
+   - `GITHUB_TOKEN` *(추천 — 1클릭 배포용)*: `singbook` 저장소 전용 Fine-grained PAT (`Contents: Read and write` 권한)
+   - `GITHUB_REPO` *(선택, 기본값 `suldam/singbook`)*: 대상 저장소
+   - `GITHUB_BRANCH` *(선택, 기본값 `main`)*: 대상 브랜치
+4. **Deployments → Retry deployment** 한 번 눌러주면 완료!
+   - 이제 `https://내주소.pages.dev/#/admin`에서 설정한 비밀번호로 로그인하고, 브라우저에 토큰 입력 없이 1클릭으로 노래책을 업데이트할 수 있어요.
 
 ---
 
-## 🖼️ 내 버튜버 이미지로 교체하기
+## 📄 GitHub Pages 대안
 
-- `public/images/avatar.jpg` — 버튜버 프로필(1:1 정사각형 권장)
-- `public/images/banner.jpg` — 상단 Hero 배경(16:9 와이드 권장, 좌측이 어두우면 글자가 더 또렷합니다)
-- 같은 파일명으로 덮어쓰거나, `/#/admin`의 **프로필 · 테마 · 규칙** 탭에서 이미지 URL을 변경하면 바로 반영됩니다.
+`vite.config.ts`에 `base: './'` 및 Hash 라우팅이 적용되어 있어 GitHub Pages에서도 그대로 동작합니다.  
+GitHub Pages 같은 순수 정적 호스팅에서는 공개 해시를 쓰지 않고, 저장소 쓰기 권한이 있는 GitHub Fine-grained PAT를 통해 `/#/admin` 본인 인증을 수행합니다.

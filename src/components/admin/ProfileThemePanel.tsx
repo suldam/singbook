@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import { Check, KeyRound, Palette, Plus, Trash2 } from 'lucide-react';
+import { Palette, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import type { VtuberProfile } from '../../types/songbook';
-import { hashAdminPassword } from '../../utils/hash';
 
 interface ProfileThemePanelProps {
   profile: VtuberProfile;
@@ -18,32 +16,8 @@ const COLOR_PRESETS = [
 ];
 
 export function ProfileThemePanel({ profile, onChange }: ProfileThemePanelProps) {
-  const [newPass, setNewPass] = useState('');
-  const [confirmPass, setConfirmPass] = useState('');
-  const [passStatus, setPassStatus] = useState<{ ok: boolean; msg: string } | null>(null);
-
   const updateField = <K extends keyof VtuberProfile>(key: K, value: VtuberProfile[K]) => {
     onChange({ ...profile, [key]: value });
-  };
-
-  const handleUpdatePassword = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newPass.length < 4) {
-      setPassStatus({ ok: false, msg: '비밀번호는 4자 이상으로 입력해 주세요.' });
-      return;
-    }
-    if (newPass !== confirmPass) {
-      setPassStatus({ ok: false, msg: '비밀번호 확인이 일치하지 않습니다.' });
-      return;
-    }
-    const hash = await hashAdminPassword(newPass);
-    updateField('adminPassHash', hash);
-    setNewPass('');
-    setConfirmPass('');
-    setPassStatus({
-      ok: true,
-      msg: '새 비밀번호 해시가 적용되었어요! (상단 저장 또는 GitHub 배포를 누르면 영구 반영됩니다)',
-    });
   };
 
   return (
@@ -384,7 +358,7 @@ export function ProfileThemePanel({ profile, onChange }: ProfileThemePanelProps)
       >
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
-            노래 신청 규칙 안내문
+            숙제곡 · 노래 신청 안내문
           </h2>
           <button
             type="button"
@@ -434,66 +408,22 @@ export function ProfileThemePanel({ profile, onChange }: ProfileThemePanelProps)
         </div>
       </section>
 
-      {/* Admin Lock Password Settings */}
+      {/* Server-Side Security Notice */}
       <section
-        className="rounded-2xl border p-5 space-y-4"
+        className="rounded-2xl border p-5 space-y-2.5"
         style={{ backgroundColor: 'var(--bg-panel)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="flex items-center gap-2">
-          <KeyRound className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+          <ShieldCheck className="w-4 h-4" style={{ color: 'var(--accent)' }} />
           <h2 className="text-base font-bold" style={{ color: 'var(--text-primary)' }}>
-            관리자 잠금 비밀번호 변경 (SHA-256)
+            관리자 비밀번호 보안 안내 (서버 .env 방식)
           </h2>
         </div>
-        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-          비밀번호 원문은 저장되지 않고 암호화된 SHA-256 해시만 <code>profile.json</code>에 기록됩니다.
+        <p className="text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          보안을 위해 관리자 비밀번호(또는 해시)는 공개되는 <code>profile.json</code>에 전혀 저장하지 않습니다.
+          비밀번호를 설정하거나 바꾸려면 <strong>Cloudflare Pages → Settings → Variables and Secrets</strong>에서{' '}
+          <code>ADMIN_PASSWORD</code>(암호화 Secret) 값을 수정하고 재배포해 주세요.
         </p>
-
-        <form onSubmit={handleUpdatePassword} className="space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input
-              type="password"
-              value={newPass}
-              onChange={(e) => setNewPass(e.target.value)}
-              placeholder="새 비밀번호 (4자 이상)"
-              autoComplete="new-password"
-              className="px-3.5 py-2.5 rounded-xl text-sm border"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-            />
-            <input
-              type="password"
-              value={confirmPass}
-              onChange={(e) => setConfirmPass(e.target.value)}
-              placeholder="새 비밀번호 다시 입력"
-              autoComplete="new-password"
-              className="px-3.5 py-2.5 rounded-xl text-sm border"
-              style={{
-                backgroundColor: 'var(--bg-elevated)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-primary)',
-              }}
-            />
-          </div>
-
-          {passStatus && (
-            <p className={`text-xs font-semibold ${passStatus.ok ? 'text-emerald-400' : 'text-rose-400'}`}>
-              {passStatus.msg}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold cursor-pointer"
-            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-on)' }}
-          >
-            <Check className="w-3.5 h-3.5" />
-            <span>비밀번호 변경 적용</span>
-          </button>
-        </form>
       </section>
 
       {/* Broadcast & Social Links */}

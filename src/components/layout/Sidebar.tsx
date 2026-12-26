@@ -1,15 +1,16 @@
 import {
-  BookOpen,
+  ChevronRight,
   ExternalLink,
+  Heart,
   Home,
   Library,
   Moon,
   Search,
+  Sparkles,
   Sun,
 } from 'lucide-react';
 import type { PlaylistRule, ThemeMode, VtuberProfile } from '../../types/songbook';
 import { PlaylistIcon } from '../common/PlaylistIcon';
-import { PorongiSticker } from '../common/PorongiSticker';
 
 interface SidebarProps {
   profile: VtuberProfile;
@@ -36,9 +37,9 @@ export function Sidebar({
 }: SidebarProps) {
   return (
     <aside className="hidden lg:flex flex-col w-[264px] shrink-0 gap-2 h-full min-h-0 select-none">
-      {/* Spotify Top Navigation Card (Home + Search) */}
+      {/* Top Navigation Card (Home + Search + Prominent Homework CTA) */}
       <div
-        className="rounded-xl px-3 py-2.5 space-y-0.5"
+        className="rounded-xl px-3 py-2.5 space-y-1"
         style={{
           backgroundColor: 'var(--bg-panel)',
           boxShadow: mode === 'light' ? '0 1px 2px rgba(0,0,0,0.04)' : undefined,
@@ -66,9 +67,27 @@ export function Sidebar({
           <Search className="w-5 h-5 shrink-0" />
           <span>노래 검색하기</span>
         </button>
+
+        {/* Prominent Homework Song Request CTA */}
+        <button
+          type="button"
+          onClick={onOpenRules}
+          className="mt-1 w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-bold transition-[background-color,transform] duration-150 enabled:active:scale-[0.97] cursor-pointer"
+          style={{
+            backgroundColor: 'rgba(var(--accent-rgb), 0.14)',
+            color: 'var(--accent)',
+            border: '1px solid rgba(var(--accent-rgb), 0.32)',
+          }}
+        >
+          <span className="inline-flex items-center gap-2.5 min-w-0">
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span className="truncate">숙제곡 신청하기</span>
+          </span>
+          <ChevronRight className="w-4 h-4 shrink-0 opacity-80" />
+        </button>
       </div>
 
-      {/* Spotify "Your Library" Main Panel */}
+      {/* Genres Panel */}
       <div
         className="flex-1 min-h-0 rounded-xl flex flex-col overflow-hidden"
         style={{
@@ -76,33 +95,21 @@ export function Sidebar({
           boxShadow: mode === 'light' ? '0 1px 2px rgba(0,0,0,0.04)' : undefined,
         }}
       >
-        {/* Library Header */}
-        <div className="px-4 pt-3.5 pb-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-2.5 text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
-            <Library className="w-5 h-5" />
-            <span>내 노래책</span>
+        <div className="px-4 pt-3.5 pb-2 flex items-center justify-between">
+          <div className="flex items-center gap-2 text-sm font-bold" style={{ color: 'var(--text-secondary)' }}>
+            <Library className="w-4 h-4" />
+            <span>장르</span>
           </div>
-          <button
-            type="button"
-            onClick={onOpenRules}
-            title="노래 신청 규칙 보기"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer hover:bg-[var(--chip-hover)]"
-            style={{
-              backgroundColor: 'var(--chip-bg)',
-              color: 'var(--text-secondary)',
-            }}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>규칙</span>
-          </button>
+          <span className="text-[11px] font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+            {profile.playlists.filter((p) => p.id !== 'all').length}개
+          </span>
         </div>
 
-        {/* Scrollable Playlist List */}
         <nav
           className="flex-1 overflow-y-auto overscroll-contain px-2 pb-3 space-y-0.5"
-          aria-label="노래책 플레이리스트"
+          aria-label="노래책 장르"
         >
-          {/* Liked Songs pinned at top with bespoke Nano Banana cover */}
+          {/* Liked Songs with crisp Heart Icon */}
           <button
             type="button"
             onClick={() => onSelectPlaylist('favorites')}
@@ -112,21 +119,13 @@ export function Sidebar({
             }}
           >
             <span
-              className="w-10 h-10 rounded-[6px] flex items-center justify-center shrink-0 overflow-hidden"
+              className="w-10 h-10 rounded-[8px] flex items-center justify-center shrink-0 text-white transition-transform duration-200 group-hover:scale-[1.05]"
               style={{
-                background: 'linear-gradient(135deg, #f49ac1 0%, #8b5cf6 100%)',
-                boxShadow: 'inset 0 0 0 1px var(--img-ring)',
+                background: 'linear-gradient(135deg, var(--accent) 0%, #9b5cf6 100%)',
+                boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.14)',
               }}
             >
-              {profile.favoritesCoverUrl ? (
-                <img
-                  src={profile.favoritesCoverUrl}
-                  alt="내가 찜한 곡"
-                  className="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.08]"
-                />
-              ) : (
-                <PorongiSticker mood="heart" className="w-9 h-9" />
-              )}
+              <Heart className="w-4 h-4 fill-white" />
             </span>
             <div className="min-w-0 flex-1">
               <div
@@ -138,7 +137,7 @@ export function Sidebar({
                 내가 찜한 곡
               </div>
               <div className="text-xs truncate mt-0.5 tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                플레이리스트 · {favoritesCount}곡
+                찜 목록 · {favoritesCount}곡
               </div>
             </div>
           </button>
@@ -148,7 +147,7 @@ export function Sidebar({
             .map((pl: PlaylistRule) => {
               const isActive = activePlaylistId === pl.id;
               const count = playlistCounts[pl.id] ?? 0;
-              const [gFrom, gTo] = pl.gradient ?? ['#54233B', '#1A1217'];
+              const [gFrom, gTo] = pl.gradient ?? ['#4A4D57', '#262830'];
 
               return (
                 <button
@@ -161,24 +160,13 @@ export function Sidebar({
                   }}
                 >
                   <span
-                    className="w-10 h-10 rounded-[6px] flex items-center justify-center shrink-0 text-white/95 overflow-hidden"
+                    className="w-10 h-10 rounded-[8px] flex items-center justify-center shrink-0 text-white transition-transform duration-200 group-hover:scale-[1.05]"
                     style={{
                       background: `linear-gradient(145deg, ${gFrom} 0%, ${gTo} 100%)`,
-                      boxShadow: 'inset 0 0 0 1px var(--img-ring)',
+                      boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.1)',
                     }}
                   >
-                    {pl.coverImage ? (
-                      <img
-                        src={pl.coverImage}
-                        alt={pl.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.08]"
-                      />
-                    ) : pl.sticker ? (
-                      <PorongiSticker mood={pl.sticker} className="w-9 h-9" />
-                    ) : (
-                      <PlaylistIcon name={pl.icon} className="w-4 h-4" />
-                    )}
+                    <PlaylistIcon name={pl.icon} className="w-[18px] h-[18px]" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div
@@ -188,7 +176,7 @@ export function Sidebar({
                       {pl.title}
                     </div>
                     <div className="text-xs truncate mt-0.5 tabular-nums" style={{ color: 'var(--text-muted)' }}>
-                      컬렉션 · {count}곡
+                      장르 · {count}곡
                     </div>
                   </div>
                 </button>
@@ -196,7 +184,7 @@ export function Sidebar({
             })}
         </nav>
 
-        {/* Subtle Artist Profile & Theme Switcher Footer */}
+        {/* Artist Profile & Theme Switcher Footer */}
         <div
           className="px-3.5 py-3 border-t space-y-2.5 shrink-0"
           style={{ borderColor: 'var(--border-subtle)' }}
@@ -208,22 +196,13 @@ export function Sidebar({
               className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group"
             >
               <span
-                className="w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center"
-                style={{
-                  background: profile.avatarUrl.endsWith('.webp')
-                    ? 'radial-gradient(circle at 35% 30%, #fff8fc, #e9d8f7)'
-                    : undefined,
-                  boxShadow: 'inset 0 0 0 1px var(--img-ring)',
-                }}
+                className="w-8 h-8 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-white"
+                style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)' }}
               >
                 <img
                   src={profile.avatarUrl}
                   alt={profile.name}
-                  className={`w-full h-full ${
-                    profile.avatarUrl.endsWith('.webp')
-                      ? 'object-contain scale-[1.22] -translate-y-[4%]'
-                      : 'object-cover'
-                  }`}
+                  className="w-full h-full object-cover"
                 />
               </span>
               <div className="min-w-0">
