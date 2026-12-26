@@ -495,7 +495,8 @@
     "isRecommended": false,
     "isNew": false,
     "mrUrl": "https://youtu.be/P96JN88v0Ro?si=aI4PqohEaxmDhK4K",
-    "coverUrl": "https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FdoQ6rY%2FbtsHyQnIK5k%2FAAAAAAAAAAAAAAAAAAAAAPaTmfPYwDKpG8LYmsBcElAouC-Ua8a8NRHQ9YTBo-yB%2Fimg.jpg%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1780239599%26allow_ip%3D%26allow_referer%3D%26signature%3D1a1DqFAbnz4kZeVViSnz3F%252FRwQk%253D"
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/003/048/3048745.jpg?type=r480Fll&v=20230331152754",
+    "addedAt": "2026-12-26"
   },
   {
     "id": "die-4-you-딘",
@@ -2827,26 +2828,6 @@
     "coverUrl": "https://i.ytimg.com/vi/o9d8w_ZZW1E/maxresdefault.jpg"
   },
   {
-    "id": "눈싸움-睨めっ娘-토모나리-소라라",
-    "title": "눈싸움 (睨めっ娘)",
-    "artist": "토모나리 소라라",
-    "aliases": [
-      "睨めっ娘"
-    ],
-    "language": "JP",
-    "genres": [
-      "J-POP"
-    ],
-    "status": "ready",
-    "key": "원키",
-    "price": 2000,
-    "difficulty": 3,
-    "isRecommended": false,
-    "isNew": false,
-    "mrUrl": "https://youtu.be/xAYNwuDQWW8?si=c4tVEb8Y3wfqRWmv",
-    "coverUrl": "https://i.scdn.co/image/ab67616d0000b2736d25507be95b0e64fc4244a8"
-  },
-  {
     "id": "마녀가된이유-ns-윤지",
     "title": "마녀가된이유",
     "artist": "NS 윤지",
@@ -3021,23 +3002,6 @@
     "isNew": false,
     "mrUrl": "https://youtu.be/8Zd4HGf41Rw?si=H_MAssIK14iSFZx_",
     "coverUrl": "https://m.media-amazon.com/images/I/515lhvHD9+L._UF1000,1000_QL80_.jpg"
-  },
-  {
-    "id": "lost-stars-adam-levine-begin-again-ost",
-    "title": "Lost Stars",
-    "artist": "Adam Levine (Begin Again OST)",
-    "language": "KR",
-    "genres": [
-      "OST"
-    ],
-    "status": "ready",
-    "key": "원키",
-    "price": 2000,
-    "difficulty": 3,
-    "isRecommended": false,
-    "isNew": false,
-    "mrUrl": "https://youtu.be/U8t4o59xgM8?si=1H385NBs1un1txHj",
-    "coverUrl": "https://image.bugsm.co.kr/album/images/200/4398/439893.jpg?version=20250307154535"
   },
   {
     "id": "yours-데이먼스이어",
@@ -5193,23 +5157,6 @@
     "coverUrl": "https://i.scdn.co/image/ab67616d0000b273025ca42cde90441865b46400"
   },
   {
-    "id": "pet-10cm",
-    "title": "pet",
-    "artist": "10cm",
-    "language": "KR",
-    "genres": [
-      "K-POP"
-    ],
-    "status": "special",
-    "key": "원키",
-    "price": 10000,
-    "difficulty": 4,
-    "isRecommended": true,
-    "isNew": false,
-    "mrUrl": "https://youtu.be/NKDEICiRvss?si=t6TtGNfGmsfvlsHk",
-    "coverUrl": "https://i.scdn.co/image/ab67616d0000b273b6b49f0d0e5d33b707c041ef"
-  },
-  {
     "id": "어제-너는-나를-버렸어-10cm",
     "title": "어제 너는 나를 버렸어",
     "artist": "10cm",
@@ -5345,7 +5292,7 @@
   },
   {
     "id": "달이 예쁘다고 말해주고 싶어-카키자키 유타",
-    "title": "달이 예쁘다고 말해주고 싶어",
+    "title": "달이 아름답다고 말해줘!",
     "artist": "카키자키 유타",
     "language": "JP",
     "genres": [
@@ -5358,7 +5305,8 @@
     "isRecommended": false,
     "isNew": false,
     "mrUrl": "https://youtu.be/IcEtajJj1II?si=SOxTmWJfYQM0ouqp",
-    "coverUrl": "https://i.namu.wiki/i/A-n6FDD69RDmCkRis3G6Y7nNGWvVxEO52uAzKldmy-ui2ZN699H85nbRk5jAFLZUwYiGLL0KWc4MMnt4VxgQcZxHGBFbzDixZ5CEmvrKe-v-4Qg-EtUw2fgxUyR6gbmDax61PjFQlly8LX5T3vXnNg.webp"
+    "coverUrl": "https://i.namu.wiki/i/A-n6FDD69RDmCkRis3G6Y7nNGWvVxEO52uAzKldmy-ui2ZN699H85nbRk5jAFLZUwYiGLL0KWc4MMnt4VxgQcZxHGBFbzDixZ5CEmvrKe-v-4Qg-EtUw2fgxUyR6gbmDax61PjFQlly8LX5T3vXnNg.webp",
+    "addedAt": "2026-12-26"
   },
   {
     "id": "Pet-10cm",
