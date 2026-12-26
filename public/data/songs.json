@@ -45,15 +45,15 @@
     "id": "콜렉티브아츠-collective-arts-윤지영-나의-그늘-us9q",
     "title": "나의 그늘",
     "artist": "콜렉티브아츠(Collective Arts), 윤지영",
-    "aliases": [
-      "Note #2"
-    ],
     "language": "KR",
     "genres": [
       "인디"
     ],
+    "aliases": [
+      "Note #2"
+    ],
     "status": "ready",
-    "key": "+3",
+    "key": "-1",
     "price": 2000,
     "difficulty": 3,
     "isRecommended": false,
