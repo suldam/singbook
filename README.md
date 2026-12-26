@@ -1,113 +1,78 @@
-# 🎵 설담의 노래책
+# 🎤 버튜버 노래책 (Spotify × 여자 버튜버 감성 · JSON 기반)
 
-버튜버 노래책 사이트. 앨범 표지와 함께 노래를 모아두고, 룰렛으로 랜덤 뽑기를 할 수 있어요.
+서버 비용 **월 0원**으로 운영할 수 있는 개인 여자 버튜버용 웹 노래책입니다.  
+시청자에게는 스포티파이처럼 익숙하고 감성적인 노래책 화면을 제공하고, 버튜버(또는 매니저)는 내장 관리 페이지(`/#/admin`)에서 JSON을 직접 건드리지 않고도 곡을 편하게 관리·배포할 수 있습니다.
 
-Next.js (App Router) + TypeScript + Tailwind CSS로 만들어졌고, Vercel에 무료로 배포할 수 있어요.
+---
 
 ## ✨ 주요 기능
 
-- **노래책** (`/songs`): 앨범 표지 갤러리 + 장르(카테고리) 필터, 클릭하면 확대
-- **랜덤 뽑기** (`/roulette`): 룰렛 애니메이션으로 카테고리별 무작위 추천
-- **귀여운 파스텔 디자인**: 따뜻한 배경, 둥근 카드, 부드러운 애니메이션
-- **API 키 불필요**: 모든 곡 정보는 미리 JSON에 저장되어 있어, 방문객은 외부 API를 호출하지 않습니다.
+### 시청자 화면 (`/#/`)
+- **스포티파이 감성 × 여자 버튜버 테마**: 기본 **미드나잇 로즈(다크)** + **크림 블러쉬(파스텔 라이트)** 전환 지원, `profile.json` 퍼스널 컬러 연동
+- **초고속 통합 검색**: 한글 **초성검색**(`ㅂㅍㅈ` → `밤편지`, `ㅅㄱㅇㅈㅍㅅ` → `사건의 지평선`) + 일본어 원제/영문명/애니 제목 별칭 동시 검색
+- **큐레이션 플레이리스트 & 필터**: 언어별·분위기별·가창 상태(`완곡` / `1절` / `연습중` / `스페셜`) 필터 및 정렬
+- **원클릭 신청 문구 복사**: 채팅 신청 / 후원 신청 / 곡명만 복사 포맷 전환 + 감성 토스트 알림
+- **랜덤 뽑기 (셔플 룰렛)**: 현재 보고 있는 플레이리스트/필터 범위에서 랜덤 1곡 추천
+- **내 찜 목록 (로컬 저장)** & **유튜브 커버/클립 미리듣기** & **URL 공유**
+- **모바일·방송 반창 최적화**: 스마트폰에서도 한 손으로 탐색·복사 가능
+
+### 개인 노래 관리 스튜디오 (`/#/admin`)
+- 시청자 UI에는 링크가 노출되지 않으며, 주소 뒤에 `/#/admin`을 붙여 접속합니다.
+- **곡 추가 / 수정 / 복제 / 삭제**: **앨범 커버·곡 정보 무료 자동 검색**(iTunes 카탈로그 통합 검색으로 600×600 공식 정사각형 커버·제목·가수·장르 원클릭 입력), 커버 없는 곡 일괄 자동 채우기(`npm run enrich-covers`), 중복 곡 자동 경고
+- **엑셀 · 구글 시트 복붙 대량 이관 & CSV 백업**
+- **프로필 · 퍼스널 컬러 · 신청 포맷 · 규칙 실시간 편집**
+- **3가지 무료 저장/배포 방식 지원**:
+  1. **GitHub 원클릭 바로 저장 & 자동 배포** (본인 브라우저에서 Fine-grained PAT 입력)
+  2. **JSON 다운로드 후 GitHub 웹 드래그 업로드** (토큰 설정 없이 즉시 사용)
+  3. **로컬 VS Code 직접 편집** (`songs.schema.json` 자동완성 + `npm run validate` 검증)
+
+---
 
 ## 🚀 로컬에서 실행하기
 
 ```bash
-# 1. 의존성 설치
 npm install
-
-# 2. 개발 서버 실행
 npm run dev
-# → http://localhost:3000 열기
 ```
 
-빌드 확인:
-```bash
-npm run build
-npm run start
-```
+- 시청자 노래책: `http://localhost:5173/`
+- 노래 관리 스튜디오: `http://localhost:5173/#/admin`
+- 데이터 유효성/중복 검사: `npm run validate`
+- 프로덕션 빌드: `npm run build`
 
-## ➕ 노래 추가하기
+---
 
-두 가지 방법이 있어요.
+## ☁️ 무료 호스팅 배포 가이드 (월 0원)
 
-### 방법 1: iTunes에서 검색해서 추가 (`npm run add-song`)
+### 방법 1 · Cloudflare Pages (가장 추천 ⭐)
+> **무료 대역폭 무제한**, **수익 방송(치즈·별풍선·슈퍼챗) 상업 이용 허용**, 서울 CDN 초고속 로딩, 비공개(Private) GitHub 저장소 연결 가능
 
-iTunes에 있는 곡은 검색으로 바로 추가할 수 있어요. 앨범 표지와 메타데이터를 자동으로 가져옵니다.
+1. 이 폴더를 본인 GitHub 계정의 새 저장소(예: `my-songbook`)에 올립니다.
+2. [Cloudflare Dashboard](https://dash.cloudflare.com/) 가입 → **Workers & Pages → Create → Pages → Connect to Git** 클릭
+3. 방금 만든 GitHub 저장소 선택 후 아래처럼 입력:
+   - **Framework preset**: `Vite`
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+4. **Save and Deploy** 클릭 → 약 1분 뒤 `https://my-songbook.pages.dev` 무료 주소가 생성됩니다!
 
-```bash
-# 대화형 (검색어/장르를 직접 입력)
-npm run add-song
+### 방법 2 · GitHub Pages (초간편 대안)
+1. GitHub 저장소 **Settings → Pages** 이동
+2. `npm run build`로 생성된 `dist` 폴더를 배포하거나 GitHub Actions Vite 워크플로우를 연결하면 `https://아이디.github.io/저장소명/` 주소로 무료 호스팅됩니다. (`vite.config.ts`에 `base: './'` 및 Hash 라우팅이 적용되어 코드 수정 없이 바로 동작합니다.)
 
-# 인자로 바로 전달
-npm run add-song "봄날"
-npm run add-song "봄날 방탄소년단" 발라드
-```
+---
 
-실행 흐름:
-1. iTunes에서 검색 → 결과 목록 출력
-2. 번호로 곡 선택
-3. 장르(카테고리) 입력 — 예: 발라드, 댄스, J-POP, 애니, 보카로, R&B, OST
-4. **난이도 입력** (1~5 별점, 기본 3)
-5. `data/songs.json`에 자동 추가 (커버는 600×600 고해상도로 저장)
+## 🎵 평소 노래 추가·수정하는 가장 편한 방법
 
-### 방법 2: 직접 수동 등록 (`npm run add-manual`)
+1. 배포된 내 노래책 주소 뒤에 **`/#/admin`**을 붙여 접속합니다. (예: `https://my-songbook.pages.dev/#/admin`)
+2. **곡 관리** 탭에서 노래를 추가하거나, **엑셀/CSV** 탭에서 구글 시트 목록을 복붙합니다.
+3. 저장은 두 가지 중 편한 방법을 쓰면 됩니다:
+   - **원클릭 배포**: **무료 배포 · GitHub 반영** 탭에서 이 저장소 전용 Fine-grained PAT(`Contents: Read and write` 권한만 부여)를 입력하고 **[GitHub에 바로 저장 & 배포]** 클릭 → 약 30초 뒤 시청자 사이트 자동 갱신!
+   - **수동 업로드**: 우측 상단 **[songs.json 저장]** 버튼으로 파일 다운로드 → GitHub 저장소의 `public/data/` 폴더에 드래그 앤 드롭!
 
-iTunes에 없는 곡(자작곡, 비공개 커버 등)은 직접 입력으로 등록할 수 있어요.
+---
 
-```bash
-npm run add-manual
-```
+## 🖼️ 내 버튜버 이미지로 교체하기
 
-**커버 이미지 준비**: 먼저 이미지 파일을 `public/covers/` 폴더에 넣어주세요.
-```
-public/covers/my-cover.jpg   ← 이미지 파일을 여기에
-```
-그 다음 스크립트에서 커버 경로를 `/covers/my-cover.jpg` 처럼 입력하면 됩니다.
-
-실행 흐름:
-1. 곡 제목, 아티스트, 장르 입력
-2. 난이도 입력 (1~5)
-3. 커버 경로 입력 (`/covers/파일명.jpg`)
-4. 원곡자(커버곡 경우), 메모 (선택)
-5. `data/songs.json`에 추가
-
-> 팁: 장르는 자유 문자열이라 새 카테고리를 그냥 입력해도 됩니다. 사이트 필터는 등록된 장르를 자동으로 보여줘요.
-
-## ⭐ 난이도
-
-각 곡마다 1~5 별점 난이도가 있어요. 노래책 카드와 상세 모달에 표시되고, 사이드바(데스크톱) 또는 상단 칩(모바일)에서 난이도별로 필터링할 수 있어요. 룰렛 뽑기에서도 난이도를 고를 수 있습니다.
-
-## 📦 Vercel에 무료 배포하기
-
-1. GitHub에 이 프로젝트를 push 합니다.
-2. [vercel.com](https://vercel.com) 에서 **Add New → Project** → 레포 선택.
-3. Framework Preset이 **Next.js**로 자동 인식됩니다. 그대로 **Deploy**.
-4. 끝! 환경 변수 설정이나 API 키가 필요 없어요.
-
-이후 노래를 추가할 때마다 `data/songs.json`을 커밋·push 하면 자동으로 다시 배포됩니다.
-
-## 📁 구조
-
-```
-app/                # 페이지 (App Router)
-  page.tsx          # 홈
-  songs/page.tsx    # 노래책
-  roulette/page.tsx # 랜덤 뽑기
-components/         # 재사용 UI 컴포넌트
-lib/                # 데이터 로직, 타입, iTunes 유틸
-scripts/add-song.ts # 곡 추가 CLI
-data/songs.json     # 노래 데이터 (이 파일만 편집/추가하면 됨)
-```
-
-## 🎨 커스터마이즈
-
-- **색 테마**: `tailwind.config.ts`의 `peach/mint/lavender/butter` 팔레트 수정
-- **제목/이름**: `app/layout.tsx`의 `metadata`, `app/page.tsx`의 히어로 텍스트
-- **데이터 직접 편집**: `data/songs.json`을 텍스트 에디터로 직접 고쳐도 됩니다.
-
-## 📝 라이선스/출처
-
-- 앨범 표지는 [iTunes Search API](https://performance-partners.apple.com/search-api)에서 제공받았습니다. 하단에 출처를 표시하고 있어요.
-- 이 프로젝트 코드는 개인 용도로 자유롭게 사용하세요.
+- `public/images/avatar.jpg` — 버튜버 프로필(1:1 정사각형 권장)
+- `public/images/banner.jpg` — 상단 Hero 배경(16:9 와이드 권장, 좌측이 어두우면 글자가 더 또렷합니다)
+- 같은 파일명으로 덮어쓰거나, `/#/admin`의 **프로필 · 테마 · 규칙** 탭에서 이미지 URL을 변경하면 바로 반영됩니다.

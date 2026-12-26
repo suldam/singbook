@@ -1,0 +1,106 @@
+{
+  "name": "설담 (Seoldam)",
+  "handle": "@suldam",
+  "tagline": "벚꽃 정자 아래에서 포롱이들과 함께 부르는 노래책",
+  "avatarUrl": "./images/covers/porongi-idol.jpg",
+  "bannerUrl": "./images/seoldam-banner.jpg",
+  "favoritesCoverUrl": "./images/covers/pl-favorites.jpg",
+  "copyToastTemplate": "『{title}』 신청 문구를 복사했어요",
+  "theme": {
+    "defaultMode": "dark",
+    "accentColor": "#F49AC1",
+    "secondaryColor": "#C9B6FF"
+  },
+  "links": [
+    { "label": "치지직", "type": "chzzk", "url": "https://chzzk.naver.com" },
+    { "label": "유튜브", "type": "youtube", "url": "https://youtube.com" },
+    { "label": "X (@suldam)", "type": "x", "url": "https://x.com/suldam" },
+    { "label": "팬카페", "type": "cafe", "url": "https://cafe.naver.com" }
+  ],
+  "requestFormats": [
+    { "id": "chat", "label": "채팅 신청", "template": "!신청 {artist} - {title}" },
+    { "id": "donate", "label": "치즈 후원", "template": "[노래신청] {title} - {artist}" },
+    { "id": "simple", "label": "곡명만", "template": "{title} - {artist}" }
+  ],
+  "rules": [
+    "노래책 신청: 기본 2,000치즈 · 스페셜/고난도 곡은 5,000~10,000치즈로 표기된 금액을 확인해 주세요.",
+    "숙제곡 신청(기본 한국곡): 3만 치즈 / 추가 조건(외국곡 +1만, 초고음곡 +1만, 4분 이상곡 +1만 — 중복 합산)",
+    "숙제곡 순서: ① 라이브 채팅으로 “숙제곡 신청하고 싶어요!” 말하기 → ② 설담이 들어본 뒤 OK 대기 → ③ OK 사인 후 치즈 후원!",
+    "⚠️ OK 사인 전에 먼저 주신 치즈는 그대로 쌀먹합니다!",
+    "고음 곡이나 목 컨디션에 따라 키 조절 또는 1절 진행이 될 수 있어요."
+  ],
+  "playlists": [
+    {
+      "id": "all",
+      "title": "전체 노래책",
+      "subtitle": "설담이 부를 수 있는 모든 레퍼토리",
+      "icon": "music",
+      "coverImage": "./images/covers/porongi-idol.jpg",
+      "gradient": ["#5C2B46", "#1D1521"],
+      "filter": {}
+    },
+    {
+      "id": "kpop",
+      "title": "K-POP",
+      "subtitle": "설담의 대표 K-POP 플레이리스트",
+      "icon": "sparkles",
+      "coverImage": "./images/covers/pl-recommended.jpg",
+      "gradient": ["#7D345B", "#291826"],
+      "filter": { "genre": "K-POP" }
+    },
+    {
+      "id": "hiphop",
+      "title": "랩 · 힙합",
+      "subtitle": "텐션 올리는 리듬감 있는 랩 & 힙합 모음",
+      "icon": "flame",
+      "coverImage": "./images/covers/pl-hype.jpg",
+      "gradient": ["#7A2C43", "#26141C"],
+      "filter": { "genre": "랩/힙합" }
+    },
+    {
+      "id": "ballad",
+      "title": "발라드 · 새벽감성",
+      "subtitle": "달빛 정자 아래 어울리는 촉촉한 발라드",
+      "icon": "moon",
+      "coverImage": "./images/covers/pl-dawn.jpg",
+      "gradient": ["#2E335E", "#151726"],
+      "filter": { "genre": "발라드" }
+    },
+    {
+      "id": "jpop",
+      "title": "J-POP",
+      "subtitle": "청량한 일본 밴드 사운드와 감성 J-POP",
+      "icon": "cherry",
+      "coverImage": "./images/covers/pl-jpop.jpg",
+      "gradient": ["#723151", "#241620"],
+      "filter": { "genre": "J-POP" }
+    },
+    {
+      "id": "indie",
+      "title": "인디 · R&B · POP",
+      "subtitle": "인디, R&B, POP, OST, 재즈 감성 선곡",
+      "icon": "heart",
+      "coverImage": "./images/covers/pl-kpop.jpg",
+      "gradient": ["#57335D", "#1E1624"],
+      "filter": { "genres": ["인디", "R&B", "POP", "OST", "재즈"] }
+    },
+    {
+      "id": "special",
+      "title": "스페셜 · 애교곡",
+      "subtitle": "5,000~10,000치즈 스페셜 & 귀여운 애교곡 모음",
+      "icon": "clock",
+      "coverImage": "./images/covers/pl-new.jpg",
+      "gradient": ["#4F386E", "#1D1829"],
+      "filter": { "status": "special" }
+    },
+    {
+      "id": "mr",
+      "title": "가라오케 MR 있음",
+      "subtitle": "유튜브 반주(MR)가 바로 연결된 노래 모음",
+      "icon": "mic",
+      "coverImage": "./images/covers/pl-covers.jpg",
+      "gradient": ["#3B2E58", "#181524"],
+      "filter": { "hasMr": true }
+    }
+  ]
+}

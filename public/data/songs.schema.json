@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VTuber Songbook Songs Data",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "title", "artist", "language", "genres", "status"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1, "description": "고유 식별자 (영문/숫자/하이픈 권장)" },
+      "title": { "type": "string", "minLength": 1, "description": "곡 제목" },
+      "artist": { "type": "string", "minLength": 1, "description": "원곡자 / 아티스트" },
+      "aliases": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "검색 별칭 (일본어 원제, 영어 제목, 애니메이션명, 약칭 등)"
+      },
+      "language": {
+        "type": "string",
+        "enum": ["KR", "JP", "EN", "ETC"],
+        "description": "언어 구분"
+      },
+      "genres": {
+        "type": "array",
+        "items": { "type": "string" },
+        "minItems": 1,
+        "description": "장르 목록"
+      },
+      "moods": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "분위기 태그 목록"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["ready", "one_verse", "practicing", "special"],
+        "description": "가창 상태 (ready: 완곡, one_verse: 1절만, practicing: 연습중, special: 스페셜)"
+      },
+      "key": { "type": "string", "description": "가창 키 (예: 원키, +2, -1)" },
+      "price": { "type": "number", "description": "치즈 신청 금액 (원)" },
+      "difficulty": { "type": "number", "minimum": 1, "maximum": 5, "description": "난이도 (1~5)" },
+      "isRecommended": { "type": "boolean", "description": "입덕 추천곡 여부" },
+      "isNew": { "type": "boolean", "description": "신곡 강조 여부" },
+      "note": { "type": "string", "description": "버튜버 한줄 코멘트" },
+      "mrUrl": { "type": "string", "description": "유튜브 MR(반주) 링크" },
+      "youtubeUrl": { "type": "string", "description": "유튜브 커버 또는 클립 링크" },
+      "coverUrl": { "type": "string", "description": "커스텀 커버 이미지 URL" },
+      "addedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "추가 날짜 (YYYY-MM-DD)" }
+    },
+    "additionalProperties": false
+  }
+}
