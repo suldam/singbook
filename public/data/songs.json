@@ -1,5 +1,26 @@
 [
   {
+    "id": "우원재-호불호-feat-기리보이-prod-by-gray-5bf7",
+    "title": "호불호 (Feat. 기리보이) (Prod. By GRAY)",
+    "artist": "우원재",
+    "aliases": [
+      "호불호"
+    ],
+    "language": "KR",
+    "genres": [
+      "랩/힙합"
+    ],
+    "status": "ready",
+    "key": "+1",
+    "price": 2000,
+    "difficulty": 3,
+    "isRecommended": false,
+    "isNew": true,
+    "mrUrl": "https://youtu.be/JP1GSooynyw?si=WyOESEF0JT4gIXd5",
+    "coverUrl": "https://musicmeta-phinf.pstatic.net/album/002/920/2920326.jpg?type=r480Fll&v=20260708203022",
+    "addedAt": "2026-12-26"
+  },
+  {
     "id": "효린-너-밖에-몰라-one-way-love-qpct",
     "title": "너 밖에 몰라 (One Way Love)",
     "artist": "효린",
@@ -5661,7 +5682,7 @@
   },
   {
     "id": "괴수의 꽃노래-Vandy",
-    "title": "괴수의 꽃노래",
+    "title": "괴수의 꽃노래 (미숙)",
     "artist": "Vandy",
     "language": "JP",
     "genres": [
@@ -5674,7 +5695,8 @@
     "isRecommended": false,
     "isNew": false,
     "mrUrl": "https://youtu.be/y7iYzzty0EM?si=O3fKJZQELnDHjN-t",
-    "coverUrl": "https://mblogthumb-phinf.pstatic.net/MjAyMzA2MDZfMTQx/MDAxNjg2MDM0NjMzMDc5.KUzzgxXqd5LOCEbRku1qDIyw0yHxUv54Z7ER2z3ysV4g.Hen5wvx5ASup9zgrhFQ3cDO1IPodkPEtPDmhXmtdgIEg.JPEG.jiho8908/SE-897e72cf-6189-4061-b145-09b4dab400ed.jpg?type=w800"
+    "coverUrl": "https://mblogthumb-phinf.pstatic.net/MjAyMzA2MDZfMTQx/MDAxNjg2MDM0NjMzMDc5.KUzzgxXqd5LOCEbRku1qDIyw0yHxUv54Z7ER2z3ysV4g.Hen5wvx5ASup9zgrhFQ3cDO1IPodkPEtPDmhXmtdgIEg.JPEG.jiho8908/SE-897e72cf-6189-4061-b145-09b4dab400ed.jpg?type=w800",
+    "addedAt": "2027-01-02"
   },
   {
     "id": "도망가지마(에이틴OST)-모트",
@@ -5695,26 +5717,6 @@
     "isNew": false,
     "mrUrl": "https://youtu.be/9SOzcz6cQn4?si=XAUXd6GW0BgMR7BQ",
     "coverUrl": "https://image.bugsm.co.kr/album/images/200/201944/20194472.jpg?version=20210421044912"
-  },
-  {
-    "id": "괴수의 꽃노래(미숙)-Vaunday",
-    "title": "괴수의 꽃노래(미숙)",
-    "artist": "Vaunday",
-    "aliases": [
-      "미숙"
-    ],
-    "language": "JP",
-    "genres": [
-      "J-POP"
-    ],
-    "status": "special",
-    "key": "원키",
-    "price": 5000,
-    "difficulty": 5,
-    "isRecommended": false,
-    "isNew": false,
-    "mrUrl": "https://youtu.be/y7iYzzty0EM?si=DyzFAOug7Ff6IIQu",
-    "coverUrl": "https://image.bugsm.co.kr/album/images/200/203293/20329388.jpg?version=20240601013749"
   },
   {
     "id": "Lost Stars (비긴어게인 OST)-Adam Levine",
